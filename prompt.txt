@@ -1,0 +1,413 @@
+Build a complete desktop chess learning application called “Chess Teacher” / “מורה לשחמט”.
+
+This is a private project for my personal use. Do not publish, deploy, upload, or distribute it. Do not create an itch.io page or add monetization, advertisements, telemetry, or mandatory accounts.
+
+I want a serious, polished chess teacher that helps me progress from an absolute beginner to an advanced club player through structured lessons, exercises, guided games, analysis, and regular practice.
+
+## 1. Technology and target platforms
+
+- Write the application in FreeBASIC.
+- Target Linux x86_64, particularly MX Linux based on Debian, and Windows x86 32-bit.
+- Use BASS for optional music and sound effects.
+- Verify current FreeBASIC, BASS, graphics, networking, and chess-engine compatibility before choosing dependencies.
+- Check dependency licenses and document any restrictions. Do not describe BASS as open source or assume that all usage is unrestricted.
+- Prefer maintained dependencies with clear licenses.
+- Use only assets that are free and legally usable for this project. Prefer CC0 or public-domain assets; include attribution when required.
+- Missing audio devices, music files, or optional integrations must not prevent the program from starting.
+- Avoid unnecessary dependencies and avoid requiring a web browser or an Electron environment.
+
+Choose a suitable FreeBASIC-compatible graphics and text-rendering approach after checking actual availability. Explain significant technical choices briefly, then implement them.
+
+Do not substitute another primary programming language without asking me.
+
+## 2. A working program, developed in complete stages
+
+Implement the application rather than only producing a proposal.
+
+Start by inspecting the current workspace and any relevant project instructions. If an existing project is present, preserve its work and assess what can safely be reused.
+
+I already have another application called Beginner Chess with online multiplayer. Do not assume its source is present. Do not modify that application or connect to its server unless I explicitly authorize it.
+
+Create a concise implementation plan and a persistent progress checklist. Then develop in manageable milestones, with a runnable, verified application at each milestone.
+
+Do not present placeholder buttons, empty lesson pages, invented engine results, or unimplemented features as finished work. Clearly distinguish completed features from remaining work.
+
+When an execution limit is reached, save the current state and document the exact next steps.
+
+## 3. Complete Hebrew and English support
+
+The entire application must support both Hebrew and English:
+
+- Menus, dialogs, settings, tooltips, notifications, help, and error messages.
+- Lessons, exercises, explanations, hints, historical notes, and annotations.
+- Tournament screens, progress reports, and analysis.
+- Optional AI tutor conversations and responses.
+
+Provide a clearly visible language selector and allow switching languages without restarting or losing the current position, lesson, or game.
+
+Implement proper Unicode text rendering, Hebrew right-to-left layout, and bidirectional handling of mixed Hebrew, English, numbers, chess notation, and punctuation.
+
+Do not reverse Hebrew strings as a substitute for proper bidirectional rendering.
+
+Keep SAN/PGN notation and other inherently left-to-right technical text readable within Hebrew screens. Use an appropriate Unicode font with a compatible license.
+
+Do not assume a legacy CPI font alone can provide the full text-rendering system.
+
+Store translations in organized resources rather than scattering hardcoded strings throughout the source. Ship genuine Hebrew and English content; do not leave the Hebrew course dependent on live translation or an API.
+
+## 4. Clear, scalable interface
+
+Create an attractive, calm interface suitable for long study sessions.
+
+Include:
+
+- Resizable windows.
+- Windowed and fullscreen modes.
+- Multiple supported window sizes.
+- UI scaling and adjustable text size.
+- A board that scales with the available space.
+- Readable layouts on common laptop displays, including 1366×768 and 1920×1080.
+- Scrolling where needed, without clipped buttons or overlapping text.
+- Several board palettes and readable piece sets.
+- Light and dark themes.
+- Optional coordinates, last-move highlighting, legal-move indicators, and teaching arrows.
+- Keyboard and mouse operation.
+- Click-to-move and drag-and-drop.
+- A clearly visible side-to-move indicator.
+
+Do not rely exclusively on color to communicate important information.
+
+Use a classic chess atmosphere with optional visual themes inspired by Romantic, Classical, and modern chess. Keep text and board clarity the priority.
+
+## 5. Correct chess rules and data
+
+Implement or integrate a dependable chess rules layer supporting:
+
+- Legal moves and king safety.
+- Check, checkmate, and stalemate.
+- Castling and its restrictions.
+- En passant.
+- All promotion choices.
+- Resignation and agreed draws.
+- Threefold repetition and fifty-move draw claims.
+- Automatic fivefold repetition and seventy-five-move draws.
+- Dead-position handling, with any implementation limits explicitly documented.
+- Correct interaction between checkmate and applicable draw rules.
+- Optional clocks with increments and correct timeout adjudication.
+
+Use a reliable reference for the rules and document the chosen ruleset.
+
+Support:
+
+- FEN import and export.
+- PGN import and export.
+- Move navigation, variations, and comments.
+- Position setup with validation.
+- Save and resume for games, lessons, training sessions, and tournaments.
+
+Do not use language-model output to decide whether a move is legal.
+
+## 6. Chess engine and opponent levels
+
+Integrate a strong local chess engine through UCI, preferably Stockfish if suitable binaries exist for both target platforms.
+
+Verify actual Linux 64-bit and Windows 32-bit compatibility. If the preferred engine cannot support Windows 32-bit, investigate a compatible UCI alternative and explain the tradeoff.
+
+Keep engine integration modular, configurable, and separate from the UI.
+
+Provide:
+
+- Beginner through advanced opponent settings.
+- Verified engine strength controls where supported.
+- Adjustable thinking time and resource limits.
+- Cancellation of analysis.
+- Responsive UI while the engine runs.
+- Safe handling of engine failure or missing executables.
+- A setup screen for selecting an engine binary.
+
+Do not invent exact Elo claims. Mark approximate difficulty labels and local training ratings appropriately.
+
+Beginner opponents should provide a useful learning experience. Avoid implementing lower difficulty solely as arbitrary illegal or nonsensical play.
+
+## 7. Structured course from beginner to advanced
+
+Create a progressive curriculum with modules, prerequisites, learning objectives, lessons, exercises, review, and assessments.
+
+Cover at least:
+
+A. Foundations:
+Board coordinates, pieces, movement, captures, legal moves, check, mate, stalemate, castling, promotion, en passant, and basic notation.
+
+B. Beginner play:
+Piece values, undefended pieces, safe moves, development, central control, king safety, and a practical thinking checklist.
+
+C. Tactics:
+Forks, pins, skewers, discovered attacks, double checks, removal of defenders, deflection, decoys, interference, zwischenzug, mating patterns, calculation, and defensive tactics.
+
+D. Strategy:
+Pawn structures, weak squares, open files, outposts, good and bad bishops, bishop pair, space, initiative, exchanges, prophylaxis, planning, and positional evaluation.
+
+E. Openings:
+Teach ideas before memorization. Include open, semi-open, closed, and flank openings, typical plans, common mistakes, model positions, and manageable repertoire practice for both colors.
+
+F. Endgames:
+Basic mating techniques, king and pawn endings, opposition, key squares, pawn races, rook activity, Lucena and Philidor positions, basic minor-piece endings, and practical conversions and defenses.
+
+G. Historical schools and styles:
+Romantic attacking chess, Classical principles, Hypermodern ideas, and modern dynamic and engine-informed chess.
+
+Explain these as overlapping approaches rather than a simplistic historical ladder where every later school invalidates earlier ideas.
+
+H. Practical improvement:
+Candidate moves, calculation discipline, time management, defensive thinking, reviewing losses, preparation, and converting advantages.
+
+Each lesson should include:
+
+- A clear objective.
+- A short, readable explanation.
+- Interactive board examples.
+- Guided practice.
+- Independent exercises.
+- Feedback explaining mistakes.
+- A brief assessment.
+- A saved completion state and review recommendation.
+
+Allow placement assessment, optional skipping, replaying lessons, and free exploration.
+
+Build curriculum content as expandable data, separate from application logic. Deliver real content progressively; do not fill the course with repeated generic text.
+
+## 8. Daily practice and study schedule
+
+Provide a local study planner with selectable session lengths, such as 10, 20, 30, or 60 minutes.
+
+Combine:
+
+- Reviewing previous mistakes.
+- Tactical puzzles.
+- One lesson or lesson segment.
+- Endgame or opening practice.
+- A training game or analysis exercise.
+
+Track completed work and adapt future recommendations to demonstrated weaknesses.
+
+Use spaced review for missed exercises. Allow rescheduling and rest days without punitive messages.
+
+Include an optional local reminder only if practical. Do not create external calendar events or system services without my explicit request.
+
+## 9. Teaching games against the computer
+
+Provide a teaching mode that can:
+
+- Explain opening plans and strategic goals.
+- Ask me to identify threats and candidate moves.
+- Warn about a likely blunder when the selected assistance level allows it.
+- Explain why a move is weak.
+- Demonstrate a better continuation.
+- Let me retry a position.
+- Offer takebacks in training.
+- Review the game afterward.
+
+Offer distinct assistance settings:
+
+- Guided learning.
+- Hints on request.
+- Independent practice.
+- Tournament conditions with assistance disabled.
+
+Make the assistance setting obvious.
+
+Also include local human-versus-human play on the same computer.
+
+## 10. Hints and analysis
+
+Provide several hint levels:
+
+1. A small conceptual clue.
+2. The relevant piece, area, threat, or tactical motif.
+3. Candidate moves.
+4. The recommended move with explanation and a verified continuation.
+
+Support current-position and full-game analysis.
+
+Show:
+
+- Evaluation with a consistent, clearly stated perspective.
+- Candidate moves and principal variations.
+- Critical moments.
+- Missed tactical opportunities.
+- Opening, middlegame, and endgame observations.
+- A readable postgame report.
+- Training recommendations based on recurring mistakes.
+
+Treat move classifications as analysis heuristics. Document how inaccuracies, mistakes, and blunders are determined. Avoid pretending that shallow analysis gives definitive judgments.
+
+## 11. Famous games and historical learning
+
+Include a curated collection of famous games spanning the historical styles taught in the course.
+
+Provide:
+
+- Step-by-step replay.
+- Autoplay with adjustable speed.
+- Move and position navigation.
+- Original educational commentary in Hebrew and English.
+- “Guess the move” exercises.
+- Critical-position questions.
+- The ability to explore variations and return to the original game.
+
+Verify players, event, date, result, and moves against reliable sources.
+
+Use legally reusable game data. Do not copy copyrighted annotations or paid course content. Write original explanations and record sources and licenses.
+
+Prefer a smaller accurate, carefully annotated initial collection over a large unverified database.
+
+## 12. Tournaments, ranks, and progress
+
+Include offline tournaments against computer opponents:
+
+- Round-robin.
+- Elimination.
+- Swiss if implemented and verified correctly.
+
+Support tournament persistence, standings, pairing rules, tie-break explanations, colors, and results.
+
+Create opponent profiles with distinct training strengths or styles where feasible. Do not claim that a profile precisely reproduces a historical player.
+
+Provide:
+
+- A clearly labeled local training rating.
+- Skill progress by topic.
+- Personal statistics.
+- Training milestones.
+- A history of games, lessons, puzzles, and tournaments.
+
+Do not present local ratings as official FIDE ratings or infer a meaningful rating from a tiny sample.
+
+## 13. Optional AI tutor
+
+The complete core program must work offline without any language-model service.
+
+Optionally support:
+
+- OpenAI through a user-supplied API key.
+- Anthropic through a user-supplied API key.
+- Local models through Ollama or a configurable compatible local endpoint.
+
+Verify current official API documentation and actual capabilities before implementing providers. Keep model identifiers configurable. Do not invent endpoints or assume all compatible services support the same requests.
+
+Allow selecting provider, model, endpoint, tutor language, and response length.
+
+The AI tutor may explain engine-verified positions, answer chess questions, summarize games, and adapt the wording of feedback.
+
+The chess engine and rules layer remain authoritative for legal moves and analysis. Validate any move suggested by a language model before displaying it as playable.
+
+Supply the tutor with structured context such as FEN, move history, side to move, relevant engine variations, and learner level.
+
+If a generated explanation cannot be verified, distinguish it from engine-backed facts. Do not fabricate variations or historical information.
+
+Protect API keys:
+
+- Never hardcode them or commit them.
+- Never print them in logs.
+- Prefer supported OS credential storage.
+- If secure storage is unavailable, offer session-only entry and clearly explain any alternative.
+- Keep cloud use explicitly opt-in.
+- Explain what game data is sent to the selected provider.
+- Provide request timeouts, cancellation, and useful error messages.
+- Do not promise free API access; provider charges may apply.
+
+A failed or unavailable provider must not interrupt chess play or offline lessons.
+
+## 14. Offline tutor without a language model
+
+Implement an effective built-in tutor using:
+
+- Authored bilingual explanations.
+- Lesson objectives.
+- Tactical-pattern detection.
+- Engine-backed alternatives.
+- Contextual feedback templates.
+- Links from common mistakes to relevant lessons.
+
+The offline tutor must be useful on its own. It must not consist primarily of messages asking the user to configure an API key.
+
+## 15. Audio, assets, and privacy
+
+Provide separate music and sound volume controls, mute options, and remembered preferences. Keep music unobtrusive and optional.
+
+Maintain an asset manifest with each asset’s source, license, and required attribution.
+
+Store learning progress locally in a documented location. Support backup, export, and restore. Save safely so that an interrupted write does not destroy the previous valid progress file.
+
+No telemetry, account registration, or unsolicited network activity.
+
+## 16. Online multiplayer is optional and deferred
+
+Prioritize the complete offline learning experience.
+
+Design the project so online multiplayer could be added later, but do not let it delay the course, teaching engine, or local tournaments.
+
+Do not contact or change my existing VPS. Request server details only if I later choose to implement online play.
+
+## 17. Architecture and verification
+
+Use clear modules for:
+
+- Application lifecycle and settings.
+- UI, scaling, and input.
+- Localization and text layout.
+- Chess rules and notation.
+- UCI engine processes.
+- Course content and lesson execution.
+- Training and scheduling.
+- Game analysis.
+- Tournaments.
+- Optional AI providers.
+- Audio.
+- Persistence.
+
+Verify important behavior with meaningful tests:
+
+- Known perft positions and special chess rules.
+- FEN and PGN round trips.
+- Draw conditions.
+- UCI communications and failure handling.
+- Progress save/load and corruption recovery.
+- Tournament pairing and standings.
+- Lesson grading.
+- Hebrew and English layout at different window sizes.
+
+Inspect actual rendered Hebrew screens; checking only the underlying strings is insufficient.
+
+Build and test on the environments actually available. Clearly distinguish a successful native build, a cross-build, and an untested target. Do not claim Windows execution was tested if it was not.
+
+## 18. Deliverables and workflow
+
+Provide:
+
+- Complete FreeBASIC source.
+- Organized lesson, translation, and asset data.
+- Build scripts and dependency instructions for both target platforms.
+- A runnable build for each platform that can actually be built here.
+- A bilingual user guide.
+- Engine and optional AI setup instructions.
+- License and attribution records.
+- A concise progress checklist and known-limitations document.
+
+Recommended development order:
+
+1. Workspace inspection, dependency verification, architecture, and build setup.
+2. A playable board with correct rules, save/load, scalable UI, and verified Hebrew/English rendering.
+3. UCI integration and computer play.
+4. A complete initial learning path, exercises, and teaching mode.
+5. Analysis, daily practice, and progress tracking.
+6. Expanded curriculum and famous games.
+7. Tournaments and local ratings.
+8. Optional AI providers.
+9. Final usability, packaging, and cross-platform verification.
+
+Build toward the whole specification, while keeping each milestone usable.
+
+Make routine implementation decisions independently. Ask only when a missing fact materially blocks progress or a major change requires my choice.
+
+Begin by inspecting the workspace, verifying the essential dependencies, and implementing the first working milestone.

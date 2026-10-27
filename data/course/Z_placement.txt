@@ -1,0 +1,181 @@
+# Placement test: each item lists the lessons it covers ("covers").
+# A lesson counts as known when all items covering it were answered correctly.
+
+module PLACE
+title.en = Placement test
+title.he = מבחן מיון
+desc.en = A short test that finds out which lessons you already know, so you can skip them.
+desc.he = מבחן קצר שמברר אילו שיעורים אתם כבר יודעים, כדי שתוכלו לדלג עליהם.
+
+test PLACEMENT
+title.en = Placement test
+title.he = מבחן מיון
+
+step square
+fen = k7/8/8/8/8/8/8/7K w - - 0 1
+expect = c6
+covers = A1
+text.en = Click the square `c6`.
+text.he = לחצו על המשבצת `c6`.
+
+step move
+fen = 7k/8/8/8/R1p1b3/8/8/K7 w - - 0 1
+expect = a4c4
+covers = A2
+text.en = Capture a black piece with the rook.
+text.he = הכו כלי שחור בעזרת הצריח.
+
+step move
+fen = k7/r7/8/8/8/8/8/2B4K w - - 0 1
+expect = c1e3
+covers = A3
+text.en = Attack the rook with the bishop.
+text.he = תקפו את הצריח בעזרת הרץ.
+
+step square
+fen = k7/8/8/8/8/5N2/8/7K w - - 0 1
+expect = d2 d4 e1 e5 g1 g5 h2 h4
+covers = A5
+text.en = Click every square the knight can move to.
+text.he = לחצו על כל המשבצות שהפרש יכול לזוז אליהן.
+
+step move
+fen = k7/8/8/4p3/3P4/8/8/7K w - - 0 1
+expect = d4e5
+covers = A7
+text.en = Capture with the pawn.
+text.he = הכו בעזרת הרגלי.
+
+step move
+fen = 4r1k1/8/8/8/8/8/8/2B1K3 w - - 0 1
+expect = c1e3
+covers = A8 A6
+text.en = Block the check.
+text.he = חסמו את השח.
+
+step move
+fen = 6k1/5ppp/8/8/8/8/8/2R3K1 w - - 0 1
+expect = mate
+covers = A9 A14
+text.en = Checkmate in one.
+text.he = מט במסע אחד.
+
+step choice
+fen = k7/2Q5/1K6/8/8/8/8/8 b - - 0 1
+covers = A9
+text.en = Black to move. What is it?
+text.he = תור שחור. מה זה?
+opt.en = Checkmate | Stalemate | Neither
+opt.he = מט | פט | אף אחד מהם
+answer = 2
+
+step move
+fen = r3k2r/8/8/8/2b5/8/8/R3K2R w KQkq - 0 1
+expect = e1c1
+covers = A10
+text.en = Castle - if it is allowed on that side.
+text.he = הצריחו - לצד שבו מותר.
+
+step move
+fen = 8/4P1q1/3k4/8/8/8/7P/7K w - - 0 1
+expect = e7e8n
+covers = A11
+text.en = Promote in the way that wins the black queen.
+text.he = הכתירו כך שתזכו במלכה השחורה.
+
+step move
+fen = k7/8/8/3pP3/8/8/8/7K w - d6 0 1
+expect = e5d6
+covers = A12
+text.en = Black has just played `d7-d5`. Capture it.
+text.he = שחור שיחק זה עתה `d7-d5`. הכו אותו.
+
+step choice
+covers = A13
+text.en = What does `Nxe5+` mean?
+text.he = מה פירוש `Nxe5+`?
+opt.en = A knight captures on `e5` with check | A pawn captures on `e5` | The king moves to `e5`
+opt.he = פרש מכה ב-`e5` עם שח | רגלי מכה ב-`e5` | המלך זז ל-`e5`
+answer = 1
+
+step move
+fen = k7/8/8/2n1r3/3Q4/8/8/7K w - - 0 1
+expect = d4e5
+covers = B1 B2
+text.en = Win material with the queen.
+text.he = זכו בחומר בעזרת המלכה.
+
+step move
+fen = 7k/8/2rp4/8/8/3N4/8/6K1 w - - 0 1
+expect = d3b4
+covers = B3
+text.en = Attack the rook with the knight from a safe square.
+text.he = תקפו את הצריח בעזרת הפרש ממשבצת בטוחה.
+
+step move
+fen = r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+expect = f1c4, f1b5
+covers = B4 B5
+text.en = Develop a bishop to an active square.
+text.he = פתחו רץ למשבצת פעילה.
+
+step move
+fen = r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+expect = g7g6, d8e7, d8f6
+covers = B8 B6
+text.en = You are Black. Stop the threat.
+text.he = אתם בשחור. עצרו את האיום.
+
+step move
+fen = 2q1k3/8/8/1N6/8/8/8/4K3 w - - 0 1
+expect = b5d6
+covers = B7
+text.en = Win the queen.
+text.he = זכו במלכה.
+
+step move
+fen = r3k3/pp3ppp/8/1N6/8/8/PP3PPP/4K3 w - - 0 1
+expect = b5c7
+verify = best
+covers = C1
+text.en = Win material.
+text.he = זכו בחומר.
+
+step move
+fen = r3k3/pp3ppp/4b3/8/3P4/8/PP4PP/R3R1K1 w - - 0 1
+expect = d4d5
+verify = best
+covers = C2
+text.en = Win a piece.
+text.he = זכו בכלי.
+
+step move
+fen = 2r3k1/5ppp/8/8/8/8/2Q2PPP/2R3K1 w - - 0 1
+expect = c2c8
+verify = best
+covers = C7
+text.en = Mate in one.
+text.he = מט במסע אחד.
+
+step square
+fen = r4rk1/pp3ppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 0 1
+expect = d5
+covers = D2
+text.en = Click the best outpost for the white knight.
+text.he = לחצו על המאחז הטוב ביותר לפרש הלבן.
+
+step move
+fen = rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5
+expect = f3e5
+verify = best
+covers = E2
+text.en = Punish Black's last move.
+text.he = הענישו את המסע האחרון של שחור.
+
+step move
+fen = 4k3/8/8/4K3/4P3/8/8/8 b - - 0 1
+expect = e8e7
+verify = best
+covers = F4
+text.en = You are Black. Find the only drawing move.
+text.he = אתם שחור. מצאו את המסע היחיד שמשיג תיקו.

@@ -1,0 +1,865 @@
+# Module A - Foundations / יסודות
+# Format: docs/COURSE_FORMAT.md. All positions and moves are checked by tests/test_course.
+
+module A
+title.en = Foundations
+title.he = יסודות
+desc.en = The board, how every piece moves, check, checkmate and the special rules - everything you need to play a correct game.
+desc.he = הלוח, איך כל כלי זז, שח, מט והחוקים המיוחדים - כל מה שצריך כדי לשחק משחק נכון.
+
+# ------------------------------------------------------------------
+lesson A1
+title.en = The board and its squares
+title.he = הלוח והמשבצות
+objective.en = Find any square by its name, like `e4`, and set the board up the right way.
+objective.he = למצוא כל משבצת לפי שמה, למשל `e4`, ולהניח את הלוח בכיוון הנכון.
+topic = board
+
+step text
+fen = k7/8/8/8/8/8/8/7K w - - 0 1
+labels = 1
+text.en = The chessboard has 64 squares in 8 rows and 8 columns. The columns are called **files** and are named with the letters `a` to `h`. The rows are called **ranks** and are numbered `1` to `8`. Every square has a name: the file letter and then the rank number, for example `e4`.
+text.he = ללוח השחמט יש 64 משבצות: 8 שורות ו-8 טורים. הטורים נקראים **קווים** ומסומנים באותיות `a` עד `h`. השורות נקראות **שורות** וממוספרות מ-`1` עד `8`. לכל משבצת יש שם: אות הקו ואחריה מספר השורה, למשל `e4`.
+
+step text
+fen = start
+text.en = Place the board so that each player has a **light square in the right-hand corner**. White's pieces start on ranks `1` and `2`, Black's pieces on ranks `7` and `8`. White always moves first.
+text.he = מניחים את הלוח כך שלכל שחקן יש **משבצת בהירה בפינה הימנית**. הכלים של לבן מתחילים בשורות `1` ו-`2`, והכלים של שחור בשורות `7` ו-`8`. לבן תמיד מתחיל.
+
+step square
+fen = k7/8/8/8/8/8/8/7K w - - 0 1
+expect = e4
+text.en = Click the square `e4`. Find the file `e` first, then go up to rank `4`.
+text.he = לחצו על המשבצת `e4`. מצאו קודם את הקו `e`, ואז עלו לשורה `4`.
+hint.en = The file letters are written along the bottom edge, the rank numbers along the left edge.
+hint.he = אותיות הקווים כתובות לאורך הצלע התחתונה, ומספרי השורות לאורך הצלע השמאלית.
+ok.en = Right, that is `e4`.
+ok.he = נכון, זו `e4`.
+
+step square
+fen = k7/8/8/8/8/8/8/7K w - - 0 1
+expect = d5
+graded = 1
+text.en = Now click `d5`.
+text.he = עכשיו לחצו על `d5`.
+ok.en = Well done.
+ok.he = כל הכבוד.
+wrong.en = That is another square. `d` is the fourth file from the left, `5` the fifth rank from the bottom.
+wrong.he = זו משבצת אחרת. `d` הוא הקו הרביעי משמאל, ו-`5` היא השורה החמישית מלמטה.
+
+step square
+fen = k7/8/8/8/8/8/8/7K w - - 0 1
+expect = d4 e4 d5 e5
+graded = 1
+text.en = The four squares in the middle of the board are called the **centre**. Click all four of them.
+text.he = ארבע המשבצות שבאמצע הלוח נקראות **המרכז**. לחצו על ארבען.
+hint.en = They are `d4`, `e4`, `d5` and `e5`.
+hint.he = אלה `d4`, `e4`, `d5` ו-`e5`.
+ok.en = Exactly - pieces in the centre control many squares, so the centre is important.
+ok.he = בדיוק - כלים במרכז שולטים בהרבה משבצות, ולכן המרכז חשוב.
+
+step choice
+fen = start
+graded = 1
+text.en = Seen from White's side, which square is in the bottom-right corner?
+text.he = מהצד של לבן, איזו משבצת נמצאת בפינה הימנית התחתונה?
+opt.en = `a1` | `h1` | `h8`
+opt.he = `a1` | `h1` | `h8`
+answer = 2
+explain.en = `h1` - a light square, as the rule "light square on the right" says.
+explain.he = `h1` - משבצת בהירה, בדיוק לפי הכלל "משבצת בהירה מימין".
+
+step square
+fen = start
+expect = d1
+graded = 1
+text.en = Click the square where White's queen stands at the start.
+text.he = לחצו על המשבצת שבה עומדת המלכה הלבנה בתחילת המשחק.
+hint.en = The queen stands next to the king, on a square of her own colour: the white queen on a light square.
+hint.he = המלכה עומדת ליד המלך, על משבצת בצבע שלה: המלכה הלבנה על משבצת בהירה.
+ok.en = Yes, `d1`. Black's queen stands opposite her on `d8`.
+ok.he = כן, `d1`. המלכה השחורה עומדת מולה ב-`d8`.
+
+step choice
+graded = 1
+text.en = How many squares does a chessboard have?
+text.he = כמה משבצות יש בלוח שחמט?
+opt.en = 32 | 64 | 100
+opt.he = 32 | 64 | 100
+answer = 2
+explain.en = 8 files times 8 ranks = 64 squares.
+explain.he = 8 קווים כפול 8 שורות = 64 משבצות.
+
+# ------------------------------------------------------------------
+lesson A2
+title.en = The rook
+title.he = הצריח
+objective.en = Move the rook along files and ranks and capture with it.
+objective.he = להזיז את הצריח לאורך קווים ושורות ולהכות בעזרתו.
+requires = A1
+topic = pieces
+
+step text
+fen = k7/8/8/8/3R4/8/8/7K w - - 0 1
+arrows = d4d8:g d4d1:g d4a4:g d4h4:g
+text.en = The **rook** moves in straight lines - up, down, left or right - as many squares as it likes. It may not jump over other pieces.
+text.he = **הצריח** נע בקווים ישרים - למעלה, למטה, ימינה או שמאלה - כמה משבצות שהוא רוצה. אסור לו לדלג מעל כלים אחרים.
+
+step move
+fen = k7/8/8/8/3R4/8/8/7K w - - 0 1
+expect = d4d8
+text.en = Move the rook from `d4` to `d8` in one move.
+text.he = הזיזו את הצריח מ-`d4` ל-`d8` במסע אחד.
+hint.en = Click the rook, then click `d8`. You can also drag the rook.
+hint.he = לחצו על הצריח ואחר כך על `d8`. אפשר גם לגרור את הצריח.
+ok.en = The rook travelled four squares in a single move.
+ok.he = הצריח עבר ארבע משבצות במסע אחד.
+
+step move
+fen = k7/8/8/8/3R2n1/8/8/7K w - - 0 1
+expect = d4g4
+graded = 1
+text.en = A piece **captures** by moving onto the square of an enemy piece, which is then removed. Capture the black knight.
+text.he = כלי **מכה** כשהוא נכנס למשבצת של כלי של היריב, והכלי של היריב יוצא מהלוח. הכו את הפרש השחור.
+ok.en = Captured! The knight leaves the board.
+ok.he = הכיתם! הפרש יצא מהלוח.
+wrong.en = The knight on `g4` is on the same rank as your rook. Move the rook straight to it.
+wrong.he = הפרש ב-`g4` נמצא באותה שורה כמו הצריח שלכם. הזיזו את הצריח ישר אליו.
+
+step move
+fen = 7k/8/8/8/R1p1b3/8/8/K7 w - - 0 1
+expect = a4c4
+graded = 1
+text.en = The rook cannot jump. Capture the black piece that it can really reach.
+text.he = הצריח אינו יכול לדלג. הכו את הכלי השחור שהוא באמת יכול להגיע אליו.
+ok.en = Correct. The bishop on `e4` was hidden behind the pawn.
+ok.he = נכון. הרץ ב-`e4` היה מוסתר מאחורי הרגלי.
+wrong.en = The rook stops at the first piece in its way.
+wrong.he = הצריח נעצר ליד הכלי הראשון שבדרכו.
+
+step move
+fen = 4k3/8/8/8/8/8/8/R5K1 w - - 0 1
+expect = check
+graded = 1
+text.en = When a piece attacks the enemy king, that is **check**. Give check with the rook.
+text.he = כשכלי תוקף את המלך של היריב, זה **שח**. תנו שח בעזרת הצריח.
+hint.en = The black king is on `e8`. Which file or rank leads to it?
+hint.he = המלך השחור נמצא ב-`e8`. איזה קו או איזו שורה מובילים אליו?
+ok.en = Check! The rook attacks the king along a straight line.
+ok.he = שח! הצריח תוקף את המלך בקו ישר.
+
+step choice
+fen = k7/8/8/8/3R4/8/8/7K w - - 0 1
+graded = 1
+text.en = Can the rook on `d4` move to `e5`?
+text.he = האם הצריח ב-`d4` יכול לזוז ל-`e5`?
+opt.en = Yes | No
+opt.he = כן | לא
+answer = 2
+explain.en = No: `e5` is diagonal from `d4`, and the rook only moves in straight lines.
+explain.he = לא: `e5` נמצאת באלכסון מ-`d4`, והצריח זז רק בקווים ישרים.
+
+# ------------------------------------------------------------------
+lesson A3
+title.en = The bishop
+title.he = הרץ
+objective.en = Move the bishop diagonally and know that it always stays on one colour.
+objective.he = להזיז את הרץ באלכסון ולדעת שהוא תמיד נשאר על אותו צבע.
+requires = A1
+topic = pieces
+
+step text
+fen = k7/8/8/8/3B4/8/8/7K w - - 0 1
+arrows = d4a7:g d4h8:g d4a1:g d4g1:g
+text.en = The **bishop** moves diagonally, as far as it likes. A bishop that starts on a dark square stays on dark squares for the whole game. Each player has one light-squared and one dark-squared bishop.
+text.he = **הרץ** נע באלכסון, כמה משבצות שהוא רוצה. רץ שמתחיל על משבצת כהה נשאר על משבצות כהות כל המשחק. לכל שחקן יש רץ אחד של משבצות בהירות ורץ אחד של משבצות כהות.
+
+step move
+fen = k7/8/8/5n2/8/3B4/8/7K w - - 0 1
+expect = d3f5
+graded = 1
+text.en = Capture the knight with the bishop.
+text.he = הכו את הפרש בעזרת הרץ.
+ok.en = Good - the knight was on the same diagonal.
+ok.he = טוב - הפרש היה באותו אלכסון.
+
+step move
+fen = k7/r7/8/8/8/8/8/2B4K w - - 0 1
+expect = c1e3
+graded = 1
+text.en = Move the bishop to a square from which it attacks the black rook.
+text.he = הזיזו את הרץ למשבצת שממנה הוא תוקף את הצריח השחור.
+hint.en = Follow the diagonal from the rook on `a7` down to the right.
+hint.he = עקבו אחרי האלכסון שיורד מהצריח ב-`a7` ימינה.
+ok.en = From `e3` the bishop looks along the diagonal all the way to `a7`.
+ok.he = מ-`e3` הרץ מביט לאורך האלכסון עד `a7`.
+wrong.en = From there the bishop does not reach `a7`. The rook stands on the diagonal `a7`-`b6`-`c5`-`d4`-`e3`.
+wrong.he = משם הרץ אינו מגיע ל-`a7`. הצריח עומד על האלכסון `a7`-`b6`-`c5`-`d4`-`e3`.
+
+step choice
+fen = k7/8/8/8/3B4/8/8/7K w - - 0 1
+graded = 1
+text.en = The bishop on `d4` stands on a dark square. Can it ever reach the light square `d5`?
+text.he = הרץ ב-`d4` עומד על משבצת כהה. האם הוא יוכל אי פעם להגיע למשבצת הבהירה `d5`?
+opt.en = Yes, in two moves | No, never
+opt.he = כן, בשני מסעים | לא, אף פעם
+answer = 2
+explain.en = Moving diagonally never changes the colour of the square.
+explain.he = תנועה באלכסון אף פעם לא משנה את צבע המשבצת.
+
+# ------------------------------------------------------------------
+lesson A4
+title.en = The queen
+title.he = המלכה
+objective.en = Use the queen, which moves like a rook and a bishop together.
+objective.he = להשתמש במלכה, שזזה כמו צריח וכמו רץ גם יחד.
+requires = A2 A3
+topic = pieces
+
+step text
+fen = k7/8/8/8/3Q4/8/8/7K w - - 0 1
+arrows = d4d8:g d4h8:g d4h4:g d4g1:g d4d1:g d4a1:g d4a4:g d4a7:g
+text.en = The **queen** combines the rook and the bishop: she moves in straight lines and diagonally, as far as she likes. She is the strongest piece.
+text.he = **המלכה** משלבת את הצריח ואת הרץ: היא זזה בקווים ישרים ובאלכסון, כמה משבצות שהיא רוצה. זה הכלי החזק ביותר.
+
+step move
+fen = k7/8/3n4/8/8/8/8/3Q3K w - - 0 1
+expect = d1d6
+graded = 1
+text.en = Capture the knight with the queen.
+text.he = הכו את הפרש בעזרת המלכה.
+ok.en = The queen used her rook move.
+ok.he = המלכה השתמשה בתנועת הצריח שלה.
+
+step move
+fen = 4k3/8/8/8/8/8/8/3QK3 w - - 0 1
+expect = check+safe
+graded = 1
+text.en = Give check with the queen - but choose a square where the black king cannot simply capture her.
+text.he = תנו שח בעזרת המלכה - אבל בחרו משבצת שבה המלך השחור אינו יכול פשוט להכות אותה.
+hint.en = A queen right next to the king can be taken. Check from a distance, for example along a diagonal.
+hint.he = מלכה שעומדת ממש ליד המלך אפשר להכות. תנו שח מרחוק, למשל לאורך אלכסון.
+ok.en = A safe check.
+ok.he = שח בטוח.
+wrong.en = That is not a safe check: the king could capture the queen, or it is not check at all.
+wrong.he = זה אינו שח בטוח: המלך יכול להכות את המלכה, או שזה בכלל לא שח.
+wrong.d1d8.en = Check, but the king takes the queen: `Kxd8`. Nothing protects her on `d8`.
+wrong.d1d8.he = שח, אבל המלך מכה את המלכה: `Kxd8`. שום דבר לא מגן עליה ב-`d8`.
+wrong.d1d7.en = Check, but the king simply takes the queen on `d7`.
+wrong.d1d7.he = שח, אבל המלך פשוט מכה את המלכה ב-`d7`.
+
+step choice
+graded = 1
+text.en = Which pieces does the queen move like?
+text.he = כמו אילו כלים זזה המלכה?
+opt.en = Like a rook only | Like a bishop only | Like a rook and a bishop together | Like a knight
+opt.he = כמו צריח בלבד | כמו רץ בלבד | כמו צריח ורץ יחד | כמו פרש
+answer = 3
+explain.en = Straight lines (rook) plus diagonals (bishop).
+explain.he = קווים ישרים (צריח) ועוד אלכסונים (רץ).
+
+# ------------------------------------------------------------------
+lesson A5
+title.en = The knight
+title.he = הפרש
+objective.en = Move the knight in its L-shape and use its jumping power.
+objective.he = להזיז את הפרש בצורת L ולנצל את היכולת שלו לדלג.
+requires = A1
+topic = pieces
+
+step text
+fen = k7/8/8/8/3N4/8/8/7K w - - 0 1
+marks = b3:g b5:g c2:g c6:g e2:g e6:g f3:g f5:g
+text.en = The **knight** moves in an "L": two squares in a straight line and then one square to the side. It is the only piece that can **jump** over other pieces. A knight always lands on a square of the other colour.
+text.he = **הפרש** נע בצורת "L": שתי משבצות בקו ישר ואז משבצת אחת הצידה. זה הכלי היחיד שיכול **לדלג** מעל כלים אחרים. פרש תמיד נוחת על משבצת בצבע השני.
+
+step square
+fen = k7/8/8/8/3N4/8/8/7K w - - 0 1
+expect = b3 b5 c2 c6 e2 e6 f3 f5
+graded = 1
+text.en = Click all eight squares the knight on `d4` can jump to.
+text.he = לחצו על כל שמונה המשבצות שהפרש ב-`d4` יכול לקפוץ אליהן.
+hint.en = Two squares up and one left gives `c6`. Try every direction this way.
+hint.he = שתי משבצות למעלה ואחת שמאלה נותן `c6`. נסו כך כל כיוון.
+ok.en = All eight - a knight in the centre is very active.
+ok.he = כל השמונה - פרש במרכז פעיל מאוד.
+wrong.en = That square is not an L-shaped jump away from `d4`.
+wrong.he = המשבצת הזאת אינה במרחק קפיצת L מ-`d4`.
+
+step move
+fen = start
+expect = b1c3, b1a3, g1f3, g1h3
+text.en = In the starting position only the knights can move before any pawn has moved - they jump over the pawns. Move a knight.
+text.he = בעמדת הפתיחה רק הפרשים יכולים לזוז לפני שזז רגלי כלשהו - הם קופצים מעל הרגלים. הזיזו פרש.
+ok.en = The knight jumped over its own pawns.
+ok.he = הפרש קפץ מעל הרגלים שלו.
+wrong.en = That is fine as a move, but this exercise is about the knight.
+wrong.he = זה מסע חוקי, אבל התרגיל הזה עוסק בפרש.
+
+step move
+fen = k7/8/4r3/8/3N4/8/8/7K w - - 0 1
+expect = d4e6
+graded = 1
+text.en = Capture the rook with the knight.
+text.he = הכו את הצריח בעזרת הפרש.
+ok.en = An L-shaped capture.
+ok.he = הכאה בצורת L.
+
+# ------------------------------------------------------------------
+lesson A6
+title.en = The king
+title.he = המלך
+objective.en = Move the king one square at a time and never into check.
+objective.he = להזיז את המלך משבצת אחת בכל פעם ואף פעם לא לתוך שח.
+requires = A2
+topic = pieces
+
+step text
+fen = k7/8/8/8/3K4/8/8/8 w - - 0 1
+marks = c3:g c4:g c5:g d3:g d5:g e3:g e4:g e5:g
+text.en = The **king** moves one square in any direction. The king is never captured - the whole game is about attacking it. A king may never move to a square that an enemy piece attacks, and the two kings may never stand next to each other.
+text.he = **המלך** זז משבצת אחת לכל כיוון. את המלך לא מכים אף פעם - כל המשחק סובב סביב התקפה עליו. אסור למלך לזוז למשבצת שכלי של היריב תוקף, ושני המלכים לעולם אינם עומדים זה ליד זה.
+
+step move
+fen = k7/8/8/8/8/8/6r1/7K w - - 0 1
+expect = h1g2
+graded = 1
+text.en = The black rook controls the `g`-file and the 2nd rank. Find the only king move.
+text.he = הצריח השחור שולט בקו `g` ובשורה השנייה. מצאו את מסע המלך היחיד.
+hint.en = `g1` and `h2` are attacked. But is the rook itself protected?
+hint.he = `g1` ו-`h2` מותקפות. אבל האם הצריח עצמו מוגן?
+ok.en = The king captured the unprotected rook.
+ok.he = המלך הכה את הצריח הלא מוגן.
+
+step choice
+fen = 8/8/8/3k4/8/3K4/8/8 w - - 0 1
+graded = 1
+text.en = May the white king move to `d4`?
+text.he = האם המלך הלבן רשאי לזוז ל-`d4`?
+opt.en = Yes | No
+opt.he = כן | לא
+answer = 2
+explain.en = On `d4` it would stand next to the black king. Kings may never touch.
+explain.he = ב-`d4` הוא היה עומד ליד המלך השחור. מלכים לעולם אינם נוגעים זה בזה.
+
+# ------------------------------------------------------------------
+lesson A7
+title.en = The pawn
+title.he = הרגלי
+objective.en = Move pawns forward, use the double step and capture diagonally.
+objective.he = להזיז רגלים קדימה, להשתמש בצעד הכפול ולהכות באלכסון.
+requires = A1
+topic = pieces
+
+step text
+fen = k7/8/8/8/3p4/8/4P3/7K w - - 0 1
+arrows = e2e3:g e2e4:g
+text.en = The **pawn** moves straight forward one square. From its starting square it may also move two squares. It never moves backwards. Unlike the other pieces, the pawn **captures diagonally forward**, one square.
+text.he = **הרגלי** זז קדימה בקו ישר משבצת אחת. ממשבצת המוצא שלו הוא יכול לזוז גם שתי משבצות. הוא לעולם אינו זז אחורה. בשונה משאר הכלים, הרגלי **מכה באלכסון קדימה**, משבצת אחת.
+
+step move
+fen = start
+expect = e2e4
+text.en = Move the `e`-pawn two squares forward.
+text.he = הזיזו את הרגלי של הקו `e` שתי משבצות קדימה.
+ok.en = `e4` - one of the most popular first moves.
+ok.he = `e4` - אחד ממסעי הפתיחה הפופולריים ביותר.
+wrong.e2e3.en = That is one square. From the starting square a pawn may go two.
+wrong.e2e3.he = זו משבצת אחת. ממשבצת המוצא רגלי יכול ללכת שתיים.
+wrong.en = Move the pawn in front of the king, on `e2`.
+wrong.he = הזיזו את הרגלי שעומד לפני המלך, ב-`e2`.
+
+step move
+fen = k7/8/8/3p4/4P3/8/8/7K w - - 0 1
+expect = e4d5
+graded = 1
+text.en = Capture the black pawn with your pawn.
+text.he = הכו את הרגלי השחור בעזרת הרגלי שלכם.
+ok.en = Right - pawns capture diagonally.
+ok.he = נכון - רגלים מכים באלכסון.
+wrong.e4e5.en = That moves straight on. A pawn captures only diagonally.
+wrong.e4e5.he = זה מסע ישר קדימה. רגלי מכה רק באלכסון.
+
+step move
+fen = k7/8/8/4p3/4P3/8/3P4/7K w - - 0 1
+expect = from:d2
+graded = 1
+text.en = The pawn on `e4` is blocked by the pawn in front of it - pawns cannot capture straight ahead. Make a pawn move that is possible.
+text.he = הרגלי ב-`e4` חסום על ידי הרגלי שלפניו - רגלים אינם מכים ישר קדימה. עשו מסע רגלי אפשרי.
+ok.en = Correct, the `d`-pawn is free to move.
+ok.he = נכון, הרגלי של הקו `d` חופשי לזוז.
+wrong.en = Look for the pawn that is not blocked.
+wrong.he = חפשו את הרגלי שאינו חסום.
+
+step choice
+graded = 1
+text.en = A pawn can move...
+text.he = רגלי יכול לזוז...
+opt.en = forward and backward | only forward | in any direction
+opt.he = קדימה ואחורה | רק קדימה | לכל כיוון
+answer = 2
+explain.en = Pawns never move backwards - so think before pushing them.
+explain.he = רגלים אף פעם לא זזים אחורה - לכן חשבו לפני שאתם מקדמים אותם.
+
+# ------------------------------------------------------------------
+lesson A8
+title.en = Check and how to escape it
+title.he = שח ואיך יוצאים ממנו
+objective.en = Get out of check in the three possible ways: move the king, capture the attacker, or block.
+objective.he = לצאת משח בשלוש הדרכים האפשריות: להזיז את המלך, להכות את התוקף, או לחסום.
+requires = A2 A3 A6
+topic = check
+
+step text
+fen = 4r1k1/8/8/8/8/8/3P1P2/4K3 w - - 0 1
+arrows = e8e1:r
+text.en = The black rook attacks the white king: White is **in check**. You must get out of check immediately. There are three ways: **move** the king to a safe square, **capture** the attacking piece, or **block** the line between them.
+text.he = הצריח השחור תוקף את המלך הלבן: לבן **בשח**. חובה לצאת מהשח מיד. יש שלוש דרכים: **להזיז** את המלך למשבצת בטוחה, **להכות** את הכלי התוקף, או **לחסום** את הקו ביניהם.
+
+step move
+fen = 4r1k1/8/8/8/8/8/3P1P2/4K3 w - - 0 1
+expect = from:e1
+graded = 1
+text.en = Here you cannot capture or block. Move the king out of check.
+text.he = כאן אי אפשר להכות או לחסום. הזיזו את המלך אל מחוץ לשח.
+ok.en = The king stepped off the attacked file.
+ok.he = המלך יצא מהקו המותקף.
+
+step move
+fen = 6k1/8/8/8/8/8/4q3/3RK3 w - - 0 1
+expect = e1e2
+graded = 1
+text.en = The black queen gives check. Get out of check by capturing her.
+text.he = המלכה השחורה נותנת שח. צאו מהשח על ידי הכאתה.
+hint.en = Which of your pieces attacks `e2`?
+hint.he = איזה מהכלים שלכם תוקף את `e2`?
+ok.en = The king may capture an unprotected piece next to it.
+ok.he = המלך רשאי להכות כלי לא מוגן שנמצא לידו.
+
+step move
+fen = 4r1k1/8/8/8/8/8/8/2B1K3 w - - 0 1
+expect = c1e3
+graded = 1
+text.en = Block the check: put a piece between the rook and your king.
+text.he = חסמו את השח: הציבו כלי בין הצריח לבין המלך שלכם.
+hint.en = The bishop can reach a square on the `e`-file.
+hint.he = הרץ יכול להגיע למשבצת בקו `e`.
+ok.en = The bishop on `e3` blocks the line.
+ok.he = הרץ ב-`e3` חוסם את הקו.
+wrong.en = That also escapes, but in this exercise practise blocking with the bishop.
+wrong.he = גם זה יוצא מהשח, אבל בתרגיל הזה תרגלו חסימה בעזרת הרץ.
+
+step choice
+graded = 1
+text.en = Your king is in check. Which of these is **not** allowed?
+text.he = המלך שלכם בשח. איזו מהאפשרויות הבאות **אסורה**?
+opt.en = Moving the king | Capturing the checking piece | Blocking the check | Making any other move and ignoring the check
+opt.he = להזיז את המלך | להכות את הכלי שנותן שח | לחסום את השח | לעשות מסע אחר ולהתעלם מהשח
+answer = 4
+explain.en = A check must always be answered. The program only lets you play legal moves.
+explain.he = חייבים תמיד לענות על שח. התוכנה מאפשרת רק מסעים חוקיים.
+
+# ------------------------------------------------------------------
+lesson A9
+title.en = Checkmate and stalemate
+title.he = מט ופט
+objective.en = Recognise checkmate (the goal of the game) and stalemate (a draw).
+objective.he = לזהות מט (מטרת המשחק) ופט (תיקו).
+requires = A8
+topic = mate
+mistakes = missedmate
+
+step text
+fen = 3R2k1/5ppp/8/8/8/8/8/6K1 b - - 1 1
+arrows = d8g8:r
+text.en = **Checkmate**: the king is in check and there is no way out - no safe square, no capture, no block. The game is over and the side that gave mate wins. Here Black is checkmated: the king is trapped behind its own pawns.
+text.he = **מט**: המלך בשח ואין שום דרך לצאת - אין משבצת בטוחה, אין הכאה ואין חסימה. המשחק נגמר, ומי שנתן מט מנצח. כאן שחור במט: המלך כלוא מאחורי הרגלים שלו.
+
+step move
+fen = 6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1
+expect = mate
+verify = best
+graded = 1
+text.en = Give checkmate in one move.
+text.he = תנו מט במסע אחד.
+hint.en = The black king's own pawns take away its escape squares.
+hint.he = הרגלים של המלך השחור עצמו לוקחים לו את משבצות המילוט.
+ok.en = Checkmate! This pattern is called the **back-rank mate**.
+ok.he = מט! הדגם הזה נקרא **מט שורה אחורית**.
+
+step choice
+fen = 7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
+graded = 1
+text.en = Black to move. Black is not in check, but every king move is forbidden. What is this?
+text.he = תור שחור. שחור אינו בשח, אבל כל מסעי המלך אסורים. מה זה?
+opt.en = Checkmate - White wins | Stalemate - a draw | Nothing special
+opt.he = מט - לבן מנצח | פט - תיקו | שום דבר מיוחד
+answer = 2
+explain.en = No legal move and no check is **stalemate**: the game ends in a draw, even though White has a queen more.
+explain.he = אין מסע חוקי ואין שח - זה **פט**: המשחק נגמר בתיקו, אף על פי שללבן יש מלכה יותר.
+
+step move
+fen = 7k/8/6K1/8/8/8/8/5Q2 w - - 0 1
+expect = mate
+verify = best
+graded = 1
+text.en = Give checkmate in one - and be careful not to stalemate the black king!
+text.he = תנו מט במסע אחד - והיזהרו לא להכניס את המלך השחור לפט!
+hint.en = The queen must give check from a square the king cannot reach.
+hint.he = המלכה צריכה לתת שח ממשבצת שהמלך אינו יכול להגיע אליה.
+ok.en = Checkmate!
+ok.he = מט!
+wrong.f1f7.en = Careful: after `Qf7` Black has no legal move but is not in check - that is stalemate, a draw!
+wrong.f1f7.he = זהירות: אחרי `Qf7` לשחור אין מסע חוקי, אבל הוא לא בשח - זה פט, תיקו!
+wrong.en = Not mate yet. Look for a check that leaves the king no square at all.
+wrong.he = זה עדיין לא מט. חפשו שח שלא משאיר למלך שום משבצת.
+
+# ------------------------------------------------------------------
+lesson A10
+title.en = Castling
+title.he = הצרחה
+objective.en = Castle on both sides and know when castling is not allowed.
+objective.he = להצריח לשני הצדדים ולדעת מתי אסור להצריח.
+requires = A6 A2
+topic = rules
+mistakes = kingsafety
+
+step text
+fen = r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1
+arrows = e1g1:g h1f1:b
+text.en = **Castling** is a special move of king and rook together: the king moves **two** squares towards a rook, and that rook jumps to the square on the other side of the king. Short castling is written `O-O`, long castling `O-O-O`. It brings the king to safety and the rook into play.
+text.he = **הצרחה** היא מסע מיוחד של המלך והצריח יחד: המלך זז **שתי** משבצות לכיוון צריח, והצריח קופץ למשבצת שבצד השני של המלך. הצרחה קצרה נכתבת `O-O`, והצרחה ארוכה `O-O-O`. היא מביאה את המלך למקום בטוח ואת הצריח למשחק.
+
+step move
+fen = r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1
+expect = e1g1
+text.en = Castle short (kingside). Move the king two squares towards the rook on `h1`.
+text.he = הצריחו הצרחה קצרה (לצד המלך). הזיזו את המלך שתי משבצות לכיוון הצריח ב-`h1`.
+ok.en = The king is on `g1` and the rook on `f1`.
+ok.he = המלך ב-`g1` והצריח ב-`f1`.
+
+step move
+fen = r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1
+expect = e1c1
+graded = 1
+text.en = Now castle long (queenside).
+text.he = עכשיו הצריחו הצרחה ארוכה (לצד המלכה).
+ok.en = `O-O-O`: king on `c1`, rook on `d1`.
+ok.he = `O-O-O`: המלך ב-`c1` והצריח ב-`d1`.
+
+step text
+text.en = Castling is **not** allowed if: the king or that rook has already moved; there are pieces between them; the king is in check; or the king would pass through or land on an attacked square.
+text.he = **אסור** להצריח אם: המלך או אותו צריח כבר זזו; יש כלים ביניהם; המלך בשח; או שהמלך יעבור דרך משבצת מותקפת או ינחת עליה.
+
+step choice
+fen = r3k2r/8/8/8/2b5/8/8/R3K2R w KQkq - 0 1
+graded = 1
+text.en = Which castling is allowed for White here?
+text.he = איזו הצרחה מותרת ללבן כאן?
+opt.en = Only short | Only long | Both | None
+opt.he = רק קצרה | רק ארוכה | שתיהן | אף אחת
+answer = 2
+explain.en = The bishop on `c4` attacks `f1`. In short castling the king would pass through `f1`, so only long castling is allowed.
+explain.he = הרץ ב-`c4` תוקף את `f1`. בהצרחה קצרה המלך היה עובר דרך `f1`, ולכן מותרת רק הצרחה ארוכה.
+
+step move
+fen = r3k2r/8/8/8/2b5/8/8/R3K2R w KQkq - 0 1
+expect = e1c1
+graded = 1
+text.en = Castle to the side where it is allowed.
+text.he = הצריחו לצד שבו מותר.
+ok.en = Correct.
+ok.he = נכון.
+
+# ------------------------------------------------------------------
+lesson A11
+title.en = Promotion
+title.he = הכתרה
+objective.en = Promote a pawn and choose the best new piece.
+objective.he = להכתיר רגלי ולבחור את הכלי החדש הטוב ביותר.
+requires = A7
+topic = rules
+
+step text
+fen = 8/P6k/8/8/8/8/8/K7 w - - 0 1
+arrows = a7a8:g
+text.en = When a pawn reaches the last rank, it **must** be exchanged for a queen, rook, bishop or knight of the same colour. This is **promotion**. Almost always the queen is chosen.
+text.he = כשרגלי מגיע לשורה האחרונה, **חובה** להחליף אותו במלכה, צריח, רץ או פרש באותו צבע. זו **הכתרה**. כמעט תמיד בוחרים מלכה.
+
+step move
+fen = 8/P6k/8/8/8/8/8/K7 w - - 0 1
+expect = promote:q
+graded = 1
+text.en = Promote the pawn to a queen.
+text.he = הכתירו את הרגלי למלכה.
+ok.en = A new queen!
+ok.he = מלכה חדשה!
+wrong.en = A queen is the strongest choice here.
+wrong.he = מלכה היא הבחירה החזקה ביותר כאן.
+
+step move
+fen = 8/4P1q1/3k4/8/8/8/7P/7K w - - 0 1
+expect = e7e8n
+verify = best
+graded = 1
+text.en = Sometimes another piece is better. Find the promotion that wins the black queen.
+text.he = לפעמים כלי אחר טוב יותר. מצאו את ההכתרה שזוכה במלכה השחורה.
+hint.en = Which piece could give check and attack the queen at the same time?
+hint.he = איזה כלי יכול לתת שח ולתקוף את המלכה בבת אחת?
+ok.en = `e8=N+` - check and an attack on the queen. After the king moves, `Nxg7` wins her.
+ok.he = `e8=N+` - שח והתקפה על המלכה. אחרי שהמלך זז, `Nxg7` זוכה בה.
+wrong.e7e8q.en = A new queen is tempting, but Black also keeps a queen. Look for a promotion with check that attacks `g7`.
+wrong.e7e8q.he = מלכה חדשה מפתה, אבל גם לשחור נשארת מלכה. חפשו הכתרה עם שח שתוקפת את `g7`.
+
+# ------------------------------------------------------------------
+lesson A12
+title.en = En passant
+title.he = הכאה דרך הילוכו (אן פסאן)
+objective.en = Capture en passant and know when it is possible.
+objective.he = להכות דרך הילוכו ולדעת מתי זה אפשרי.
+requires = A7
+topic = rules
+
+step text
+fen = k7/8/8/3pP3/8/8/8/7K w - d6 0 1
+arrows = d7d5:b e5d6:g
+text.en = **En passant** ("in passing"): if an enemy pawn makes the two-square step and lands right beside your pawn, your pawn may capture it as if it had moved only one square. This is allowed **only on the very next move**. Here Black has just played `d7-d5`.
+text.he = **הכאה דרך הילוכו** (אן פסאן): אם רגלי של היריב עושה צעד כפול ונוחת בדיוק ליד הרגלי שלכם, הרגלי שלכם רשאי להכות אותו כאילו זז רק משבצת אחת. זה מותר **רק במסע הבא מיד**. כאן שחור שיחק זה עתה `d7-d5`.
+
+step move
+fen = k7/8/8/3pP3/8/8/8/7K w - d6 0 1
+expect = e5d6
+graded = 1
+text.en = Capture en passant.
+text.he = הכו דרך הילוכו.
+hint.en = Your pawn goes diagonally to `d6`, the square the black pawn passed over.
+hint.he = הרגלי שלכם הולך באלכסון ל-`d6`, המשבצת שהרגלי השחור עבר מעליה.
+ok.en = The pawn on `d5` is removed even though your pawn landed on `d6`.
+ok.he = הרגלי ב-`d5` יוצא מהלוח אף על פי שהרגלי שלכם נחת ב-`d6`.
+
+step move
+fen = k7/8/8/8/4Pp2/8/8/7K b - e3 0 1
+expect = f4e3
+graded = 1
+text.en = Now you play Black. White has just played `e2-e4`. Capture en passant.
+text.he = עכשיו אתם משחקים בשחור. לבן שיחק זה עתה `e2-e4`. הכו דרך הילוכו.
+ok.en = Correct.
+ok.he = נכון.
+
+step choice
+graded = 1
+text.en = Your opponent made a two-square pawn move beside your pawn, and you played something else. Can you still capture en passant one move later?
+text.he = היריב עשה צעד כפול ליד הרגלי שלכם, ואתם שיחקתם מסע אחר. האם תוכלו עדיין להכות דרך הילוכו מסע אחד מאוחר יותר?
+opt.en = Yes | No
+opt.he = כן | לא
+answer = 2
+explain.en = En passant must be played immediately or the chance is gone.
+explain.he = את ההכאה דרך הילוכו חייבים לבצע מיד, אחרת ההזדמנות הולכת.
+
+# ------------------------------------------------------------------
+lesson A13
+title.en = Writing moves (notation)
+title.he = רישום מסעים (כתב שחמט)
+objective.en = Read and write moves in algebraic notation such as `Nf3`, `exd5` and `O-O`.
+objective.he = לקרוא ולכתוב מסעים בכתב האלגברי, כמו `Nf3`, `exd5` ו-`O-O`.
+requires = A1 A10
+topic = notation
+
+step text
+text.en = Every move is written with the piece letter and the target square: `K` king, `Q` queen, `R` rook, `B` bishop, `N` knight. Pawn moves have no letter: `e4`. A capture adds `x`: `Bxf7`, and a pawn capture gives the file it came from: `exd5`. `+` means check, `#` checkmate, `O-O` and `O-O-O` castling. These letters are international and are also used in Hebrew books.
+text.he = כל מסע נכתב עם אות הכלי ומשבצת היעד: `K` מלך, `Q` מלכה, `R` צריח, `B` רץ, `N` פרש. במסעי רגלי אין אות: `e4`. בהכאה מוסיפים `x`: `Bxf7`, ובהכאה של רגלי כותבים את הקו שממנו הגיע: `exd5`. `+` פירושו שח, `#` מט, ו-`O-O` ו-`O-O-O` הן הצרחות. האותיות האלה בינלאומיות, ומשתמשים בהן גם בספרים בעברית.
+
+step choice
+graded = 1
+text.en = What does `Nf3` mean?
+text.he = מה פירוש `Nf3`?
+opt.en = A knight moves to `f3` | A pawn moves to `f3` | The king moves to `f3`
+opt.he = פרש זז ל-`f3` | רגלי זז ל-`f3` | המלך זז ל-`f3`
+answer = 1
+explain.en = `N` is the knight (`K` is already used for the king).
+explain.he = `N` הוא הפרש (האות `K` כבר שמורה למלך).
+
+step move
+fen = r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+expect = Bb5
+graded = 1
+text.en = Play `Bb5`.
+text.he = שחקו `Bb5`.
+ok.en = That is the famous Spanish Opening (Ruy Lopez).
+ok.he = זו הפתיחה הספרדית המפורסמת (רואי לופס).
+wrong.en = `B` is the bishop, and `b5` the target square.
+wrong.he = `B` הוא הרץ, ו-`b5` היא משבצת היעד.
+
+step move
+fen = rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2
+expect = exd5
+graded = 1
+text.en = Play `exd5`.
+text.he = שחקו `exd5`.
+ok.en = The `e`-pawn captured on `d5`.
+ok.he = הרגלי של הקו `e` הכה ב-`d5`.
+
+step choice
+graded = 1
+text.en = What does `Qxf7#` mean?
+text.he = מה פירוש `Qxf7#`?
+opt.en = The queen captures on `f7` and gives checkmate | The queen moves to `f7` and gives check | The king captures on `f7`
+opt.he = המלכה מכה ב-`f7` ונותנת מט | המלכה זזה ל-`f7` ונותנת שח | המלך מכה ב-`f7`
+answer = 1
+explain.en = `x` = capture, `#` = checkmate.
+explain.he = `x` = הכאה, `#` = מט.
+
+step move
+fen = rnbqk2r/pppp1ppp/5n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+expect = O-O
+graded = 1
+text.en = Play `O-O`.
+text.he = שחקו `O-O`.
+ok.en = Short castling.
+ok.he = הצרחה קצרה.
+
+# ------------------------------------------------------------------
+lesson A14
+title.en = Your first checkmates
+title.he = המטים הראשונים שלכם
+objective.en = Find checkmate in one in the most common patterns.
+objective.he = למצוא מט במסע אחד בדגמים הנפוצים ביותר.
+requires = A9
+topic = mate
+mistakes = missedmate allowsmate
+
+step text
+text.en = Five positions, five checkmates in one move. Before you move, ask: which checks do I have? Where can the king escape after each check?
+text.he = חמש עמדות, חמישה מטים במסע אחד. לפני שאתם זזים, שאלו: אילו שחים יש לי? לאן המלך יכול לברוח אחרי כל שח?
+
+step move
+fen = 6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1
+expect = mate
+verify = best
+graded = 1
+text.en = Back-rank mate.
+text.he = מט שורה אחורית.
+ok.en = The pawns lock in their own king.
+ok.he = הרגלים כולאים את המלך של עצמם.
+wrong.en = Not mate. Use the open rank behind the pawns.
+wrong.he = זה לא מט. השתמשו בשורה הפתוחה שמאחורי הרגלים.
+
+step move
+fen = 7k/R7/8/8/8/8/8/1R4K1 w - - 0 1
+expect = mate
+verify = best
+graded = 1
+text.en = Two rooks work together: one guards a rank, the other gives check.
+text.he = שני צריחים עובדים יחד: אחד שומר על שורה, והשני נותן שח.
+ok.en = The "ladder" mate.
+ok.he = מט ה"סולם".
+wrong.en = Not yet. Keep the rook on the 7th rank where it is and check with the other one.
+wrong.he = עדיין לא. השאירו את הצריח בשורה השביעית והשתמשו בצריח השני כדי לתת שח.
+
+step move
+fen = k7/8/1K6/8/8/8/7Q/8 w - - 0 1
+expect = mate
+verify = best
+graded = 1
+text.en = King and queen against king.
+text.he = מלך ומלכה מול מלך.
+ok.en = Your king covers the escape squares, the queen gives mate.
+ok.he = המלך שלכם שומר על משבצות המילוט, והמלכה נותנת מט.
+wrong.en = The king still has a way out. Your own king already controls `a7` and `b7`.
+wrong.he = למלך עדיין יש דרך מילוט. המלך שלכם כבר שולט ב-`a7` וב-`b7`.
+
+step move
+fen = 6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1
+expect = mate
+verify = best
+graded = 1
+text.en = The knight's turn.
+text.he = התור של הפרש.
+hint.en = The black king is surrounded by its own pieces. A knight check cannot be blocked.
+hint.he = המלך השחור מוקף בכלים של עצמו. שח של פרש אי אפשר לחסום.
+ok.en = The **smothered mate** - the king is smothered by its own pieces.
+ok.he = **מט חנק** - המלך נחנק על ידי הכלים של עצמו.
+
+step move
+fen = rnbqkbnr/ppppp2p/5p2/6p1/4P3/8/PPPP1PPP/RNBQKBNR w KQkq g6 0 3
+expect = mate
+verify = best
+graded = 1
+text.en = Black weakened the king's diagonal with `f6` and `g5`.
+text.he = שחור החליש את האלכסון של המלך במסעים `f6` ו-`g5`.
+hint.en = The diagonal `h5`-`e8` is open.
+hint.he = האלכסון `h5`-`e8` פתוח.
+ok.en = `Qh5#` - so never weaken the squares around your king without a reason.
+ok.he = `Qh5#` - ולכן אל תחלישו את המשבצות סביב המלך שלכם בלי סיבה.
+
+# ------------------------------------------------------------------
+test AT
+title.en = Foundations test
+title.he = מבחן יסודות
+requires = A14
+
+step square
+fen = k7/8/8/8/8/8/8/7K w - - 0 1
+expect = f6
+text.en = Click the square `f6`.
+text.he = לחצו על המשבצת `f6`.
+
+step square
+fen = k7/8/8/8/8/8/8/N6K w - - 0 1
+expect = b3 c2
+text.en = Click every square the knight on `a1` can move to.
+text.he = לחצו על כל המשבצות שהפרש ב-`a1` יכול לזוז אליהן.
+
+step move
+fen = 6k1/5ppp/8/8/8/8/1Q4PP/6K1 w - - 0 1
+expect = mate
+verify = best
+text.en = Checkmate in one.
+text.he = מט במסע אחד.
+
+step move
+fen = 4k3/8/8/8/8/8/4r3/4K3 w - - 0 1
+expect = e1e2
+text.en = You are in check. Get out of check by capturing.
+text.he = אתם בשח. צאו מהשח על ידי הכאה.
+
+step choice
+fen = r3k2r/8/8/8/8/8/5q2/R3K2R w KQkq - 0 1
+text.en = White is in check from the queen on `f2`. May White castle?
+text.he = לבן בשח מהמלכה ב-`f2`. האם לבן רשאי להצריח?
+opt.en = Yes, short | Yes, long | No
+opt.he = כן, קצרה | כן, ארוכה | לא
+answer = 3
+explain.en = Castling is never allowed while in check.
+explain.he = אסור להצריח כשהמלך בשח.
+
+step move
+fen = k7/8/8/2pP4/8/8/8/7K w - c6 0 1
+expect = d5c6
+text.en = Black has just played `c7-c5`. Capture the pawn.
+text.he = שחור שיחק זה עתה `c7-c5`. הכו את הרגלי.
+
+step move
+fen = 7k/1P6/8/8/8/8/8/K7 w - - 0 1
+expect = promote:q
+text.en = Promote to the strongest piece.
+text.he = הכתירו לכלי החזק ביותר.
+
+step choice
+text.en = What does `Rxe8+` mean?
+text.he = מה פירוש `Rxe8+`?
+opt.en = The rook captures on `e8` with check | The rook moves to `e8` with checkmate | The king captures on `e8`
+opt.he = הצריח מכה ב-`e8` עם שח | הצריח זז ל-`e8` עם מט | המלך מכה ב-`e8`
+answer = 1
+explain.en = `R` rook, `x` capture, `+` check.
+explain.he = `R` צריח, `x` הכאה, `+` שח.
+
+step choice
+fen = k7/2Q5/1K6/8/8/8/8/8 b - - 0 1
+text.en = Black to move. What is the result?
+text.he = תור שחור. מה התוצאה?
+opt.en = Checkmate, White wins | Stalemate, draw | The game goes on
+opt.he = מט, לבן מנצח | פט, תיקו | המשחק נמשך
+answer = 2
+explain.en = Black is not in check but has no legal move: stalemate.
+explain.he = שחור אינו בשח, אבל אין לו מסע חוקי: פט.

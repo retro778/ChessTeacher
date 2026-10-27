@@ -1,0 +1,29 @@
+# build output and packages
+/build/
+/dist/
+/chessteacher
+/engines/ctengine
+*.exe
+*.o
+*.asm
+*.c.tmp
+# test programs (built by ./build.sh)
+/tests/*
+!/tests/*.bas
+!/tests/*.bi
+!/tests/*.py
+!/tests/*.txt
+!/tests/*.md
+!/tests/data/
+# large third-party binaries: shipped in the GitHub release archives, see README "Engines"
+/engines/linux64/stockfish
+/engines/win32/*.exe
+# local toolchains and the Stockfish source tree (see docs/DEPENDENCIES.md)
+/tools/*
+!/tools/build_stockfish_win32.sh
+!/tools/make_icon.py
+# run-time data written by the program
+/userdata/
+portable.txt
+*.log
+__pycache__/

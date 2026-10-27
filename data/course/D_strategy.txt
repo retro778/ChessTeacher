@@ -1,0 +1,319 @@
+# Module D - Strategy / אסטרטגיה
+# Strategic move exercises use "verify = sound": every accepted move must keep the engine evaluation
+# close to the best move (tests/test_course). Square exercises are factual (pawn structure, outposts).
+
+module D
+title.en = Strategy
+title.he = אסטרטגיה
+desc.en = Long-term thinking: pawn structure, weak squares and outposts, open files, good and bad bishops, space, exchanges, prophylaxis and making a plan.
+desc.he = חשיבה לטווח ארוך: מבנה רגלים, משבצות חלשות ומאחזים, טורים פתוחים, רצים טובים ורעים, מרחב, חילופים, מניעה ובניית תוכנית.
+requires = C
+
+# ------------------------------------------------------------------
+lesson D1
+title.en = Pawn structure
+title.he = מבנה הרגלים
+objective.en = Recognise isolated, doubled and passed pawns and know what they mean.
+objective.he = לזהות רגלים מבודדים, כפולים וחופשיים ולדעת מה המשמעות שלהם.
+requires = C9
+topic = strategy
+mistakes = pawn
+
+step text
+fen = 4k3/pp3ppp/8/3p4/8/2P5/PP3PPP/4K3 w - - 0 1
+marks = d5:r
+text.en = Pawns cannot move back, so their structure shapes the whole game. An **isolated pawn** has no friendly pawn on the neighbouring files: no pawn can protect it, and the square in front of it is a good home for enemy pieces. **Doubled pawns** stand on the same file and protect each other badly. A **passed pawn** has no enemy pawn in front of it on its own or a neighbouring file - it can become a queen, and the endgame usually favours it.
+text.he = רגלים לא יכולים לחזור אחורה, ולכן המבנה שלהם מעצב את כל המשחק. **רגלי מבודד** הוא רגלי שאין לצידו רגלי של אותו צבע בטורים השכנים: אף רגלי לא יכול להגן עליו, והמשבצת שלפניו היא בית טוב לכלי היריב. **רגלים כפולים** עומדים על אותו טור ומגינים זה על זה בצורה גרועה. **רגלי חופשי** הוא רגלי שאין לפניו רגלי של היריב בטור שלו או בטור שכן - הוא יכול להפוך למלכה, והסיום בדרך כלל לטובתו.
+
+step square
+fen = 4k3/pp3ppp/8/3p4/8/2P5/PP3PPP/4K3 w - - 0 1
+expect = d5
+graded = 1
+text.en = Click the isolated pawn.
+text.he = לחצו על הרגלי המבודד.
+ok.en = Right: Black has no pawn on the `c`- or `e`-file to protect `d5`.
+ok.he = נכון: לשחור אין רגלי בטור `c` או בטור `e` שיגן על `d5`.
+wrong.en = Look for a pawn without friendly pawns on the files next to it.
+wrong.he = חפשו רגלי שאין לידו רגלים של אותו צבע בטורים הסמוכים.
+
+step square
+fen = 6k1/5ppp/8/1P6/8/8/5PPP/6K1 w - - 0 1
+expect = b5
+graded = 1
+text.en = Click the passed pawn.
+text.he = לחצו על הרגלי החופשי.
+ok.en = Right: no black pawn on the `a`-, `b`- or `c`-file can stop it.
+ok.he = נכון: אף רגלי שחור בטורים `a`, `b` או `c` לא יכול לעצור אותו.
+wrong.en = A passed pawn has no enemy pawn in front of it on its file or the neighbouring files.
+wrong.he = לרגלי חופשי אין רגלי של היריב לפניו בטור שלו או בטורים השכנים.
+
+step move
+fen = 6k1/5ppp/8/1P6/8/8/5PPP/6K1 w - - 0 1
+expect = b5b6
+verify = sound
+graded = 1
+text.en = "Passed pawns must be pushed." Advance it.
+text.he = "רגלים חופשיים צריך לדחוף." קדמו אותו.
+ok.en = The black king is outside the square of the pawn: it can no longer catch it.
+ok.he = המלך השחור מחוץ לריבוע של הרגלי: הוא כבר לא יכול לתפוס אותו.
+
+step choice
+graded = 1
+text.en = Which statement about doubled pawns is usually true?
+text.he = איזה משפט על רגלים כפולים נכון בדרך כלל?
+opt.en = They are a weakness, but they may open a file for a rook | They are always strong | They can protect each other well
+opt.he = הם חולשה, אבל הם עשויים לפתוח טור לצריח | הם תמיד חזקים | הם יכולים להגן זה על זה היטב
+answer = 1
+explain.en = Doubled pawns cannot defend each other; in return the capture that created them often opens a file.
+explain.he = רגלים כפולים לא יכולים להגן זה על זה; בתמורה, ההכאה שיצרה אותם פותחת לעיתים קרובות טור.
+
+# ------------------------------------------------------------------
+lesson D2
+title.en = Weak squares and outposts
+title.he = משבצות חלשות ומאחזים
+objective.en = Find squares that enemy pawns can no longer attack, and put a piece there.
+objective.he = למצוא משבצות שרגלי היריב כבר לא יכולים לתקוף, ולהציב בהן כלי.
+requires = D1
+topic = strategy
+mistakes = development
+
+step text
+fen = r4rk1/pp3ppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 0 1
+marks = d5:g
+text.en = A **weak square** (a "hole") is a square that no enemy pawn can attack any more. If one of your own pawns protects it, it is an **outpost**. A knight on an outpost in the centre is often as strong as a rook: it cannot be chased away. Here Black's pawns on `d6` and `e5` can never attack `d5`, and the white pawn on `e4` protects it.
+text.he = **משבצת חלשה** ("חור") היא משבצת שאף רגלי של היריב כבר לא יכול לתקוף. אם אחד הרגלים שלכם מגן עליה, היא **מאחז**. פרש במאחז במרכז חזק לעיתים קרובות כמו צריח: אי אפשר לגרש אותו. כאן הרגלים השחורים ב-`d6` וב-`e5` לעולם לא יוכלו לתקוף את `d5`, והרגלי הלבן ב-`e4` מגן עליה.
+
+step square
+fen = r4rk1/pp3ppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 0 1
+expect = d5
+graded = 1
+text.en = Click the best outpost for the white knight.
+text.he = לחצו על המאחז הטוב ביותר לפרש הלבן.
+ok.en = `d5`: central, protected by `e4`, and no black pawn can attack it.
+ok.he = `d5`: מרכזי, מוגן על ידי `e4`, ואף רגלי שחור לא יכול לתקוף אותו.
+wrong.en = Look for a central square that a white pawn protects and no black pawn can attack.
+wrong.he = חפשו משבצת מרכזית שרגלי לבן מגן עליה ואף רגלי שחור לא יכול לתקוף אותה.
+
+step move
+fen = r4rk1/pp3ppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 0 1
+expect = c3d5
+verify = sound
+graded = 1
+text.en = Put the knight on its outpost.
+text.he = הציבו את הפרש במאחז שלו.
+ok.en = The knight on `d5` controls `c7`, `e7`, `f6` and `b6` and cannot be driven away by pawns.
+ok.he = הפרש ב-`d5` שולט ב-`c7`, `e7`, `f6` ו-`b6`, ורגלים לא יכולים לגרש אותו.
+
+# ------------------------------------------------------------------
+lesson D3
+title.en = Open files and the seventh rank
+title.he = טורים פתוחים והשורה השביעית
+objective.en = Put rooks on open files and use them to invade.
+objective.he = להציב צריחים בטורים פתוחים ולהשתמש בהם לפלישה.
+requires = D2
+topic = strategy
+mistakes = development
+
+step text
+fen = r4rk1/pp3ppp/2p1p3/8/8/2P1P3/PP3PPP/R4RK1 w - - 0 1
+arrows = f1d1:g
+text.en = A file without pawns is **open**. Rooks need open files: from there they reach the enemy position, especially the **seventh rank**, where they attack pawns and trap the king. Take the open file first, then double your rooks on it.
+text.he = טור בלי רגלים הוא **טור פתוח**. צריחים צריכים טורים פתוחים: משם הם מגיעים לעמדת היריב, במיוחד ל**שורה השביעית**, שבה הם תוקפים רגלים וכולאים את המלך. תפסו קודם את הטור הפתוח, ואז הכפילו עליו את הצריחים.
+
+step move
+fen = r4rk1/pp3ppp/2p1p3/8/8/2P1P3/PP3PPP/R4RK1 w - - 0 1
+expect = f1d1, a1d1
+verify = sound
+graded = 1
+text.en = Take the only open file with a rook.
+text.he = תפסו בצריח את הטור הפתוח היחיד.
+ok.en = The rook controls the `d`-file and eyes `d7`.
+ok.he = הצריח שולט בטור `d` ומכוון אל `d7`.
+wrong.en = The open file is the one without any pawns.
+wrong.he = הטור הפתוח הוא הטור שאין בו רגלים בכלל.
+
+step choice
+graded = 1
+text.en = Both players fight for an open file. What is a good way to win the fight?
+text.he = שני השחקנים נאבקים על טור פתוח. מהי דרך טובה לנצח במאבק?
+opt.en = Double the rooks on the file | Push a pawn onto the file | Leave the file to the opponent
+opt.he = להכפיל את הצריחים על הטור | לדחוף רגלי לטור | להשאיר את הטור ליריב
+answer = 1
+explain.en = Two rooks on a file usually beat one.
+explain.he = שני צריחים על טור בדרך כלל חזקים מצריח אחד.
+
+# ------------------------------------------------------------------
+lesson D4
+title.en = Good and bad bishops, the bishop pair
+title.he = רצים טובים ורעים, זוג הרצים
+objective.en = Judge a bishop by the pawns around it, and value the pair of bishops.
+objective.he = להעריך רץ לפי הרגלים שסביבו, ולהעריך את זוג הרצים.
+requires = D3
+topic = strategy
+mistakes = development
+
+step text
+fen = 4k3/pp3ppp/4p3/3pP3/3P4/8/PP3PPP/2B1K3 w - - 0 1
+marks = c1:r d4:y e5:y
+text.en = A bishop whose own pawns stand on squares of its colour is **bad**: the pawns block it. Here the white bishop on `c1` moves on dark squares, and White's centre pawns `d4` and `e5` are fixed on dark squares too. A **good** bishop moves on the other colour. Two bishops together (**the bishop pair**) control both colours and are strong in open positions.
+text.he = רץ שהרגלים שלו עומדים על משבצות בצבע שלו הוא **רץ רע**: הרגלים חוסמים אותו. כאן הרץ הלבן ב-`c1` נע על משבצות כהות, וגם הרגלים המרכזיים של לבן, `d4` ו-`e5`, מקובעים על משבצות כהות. רץ **טוב** נע על הצבע השני. שני רצים יחד (**זוג הרצים**) שולטים בשני הצבעים וחזקים בעמדות פתוחות.
+
+step choice
+graded = 1
+text.en = Your pawns are fixed on light squares. Which bishop would you rather keep?
+text.he = הרגלים שלכם מקובעים על משבצות בהירות. איזה רץ עדיף לכם לשמור?
+opt.en = The dark-squared bishop | The light-squared bishop | It does not matter
+opt.he = הרץ של המשבצות הכהות | הרץ של המשבצות הבהירות | זה לא משנה
+answer = 1
+explain.en = The dark-squared bishop is not blocked by your pawns, and it covers the squares your pawns cannot.
+explain.he = הרץ של המשבצות הכהות לא חסום על ידי הרגלים שלכם, והוא שולט במשבצות שהרגלים לא יכולים לשלוט בהן.
+
+step choice
+graded = 1
+text.en = When is the bishop pair usually strongest?
+text.he = מתי זוג הרצים בדרך כלל הכי חזק?
+opt.en = In open positions with pawns on both wings | In completely blocked positions | Only in the opening
+opt.he = בעמדות פתוחות עם רגלים בשני האגפים | בעמדות חסומות לגמרי | רק בפתיחה
+answer = 1
+explain.en = Long diagonals and play on both wings let the bishops show their range.
+explain.he = אלכסונים ארוכים ומשחק בשני האגפים מאפשרים לרצים להראות את הטווח שלהם.
+
+# ------------------------------------------------------------------
+lesson D5
+title.en = Space, initiative and exchanges
+title.he = מרחב, יוזמה וחילופים
+objective.en = Decide when to keep pieces on the board and when to exchange them.
+objective.he = להחליט מתי להשאיר כלים על הלוח ומתי להחליף אותם.
+requires = D4
+topic = strategy
+mistakes = generic
+
+step text
+text.en = **Space** is the part of the board your pawns and pieces control. More space gives your pieces room; the cramped side should **exchange pieces** to free itself. The **initiative** belongs to the side that makes threats and forces the other to react; keep it by making further threats, and avoid exchanges that let the opponent breathe. Good exchanges: trade your bad pieces for his good ones, trade attackers when you defend, and trade pieces (not pawns) when you are ahead in material.
+text.he = **מרחב** הוא החלק של הלוח שהרגלים והכלים שלכם שולטים בו. יותר מרחב נותן לכלים שלכם מקום; הצד הדחוק צריך **להחליף כלים** כדי להשתחרר. ה**יוזמה** שייכת לצד שמאיים ומכריח את השני להגיב; שומרים עליה באיומים נוספים, ונמנעים מחילופים שנותנים ליריב לנשום. חילופים טובים: להחליף את הכלים הרעים שלכם בכלים הטובים שלו, להחליף תוקפים כשאתם מתגוננים, ולהחליף כלים (לא רגלים) כשיש לכם יותר חומר.
+
+step choice
+graded = 1
+text.en = You are a piece ahead. What should you exchange?
+text.he = יש לכם כלי יותר. מה כדאי להחליף?
+opt.en = Pieces, not pawns | Pawns, not pieces | Nothing at all
+opt.he = כלים, לא רגלים | רגלים, לא כלים | שום דבר
+answer = 1
+explain.en = With fewer pieces left, the extra piece counts more; pawns are needed to win the endgame.
+explain.he = כשנשארים פחות כלים, הכלי העודף שווה יותר; רגלים נחוצים כדי לנצח בסיום.
+
+step choice
+graded = 1
+text.en = Your position is cramped and you have less space. What usually helps?
+text.he = העמדה שלכם דחוקה ויש לכם פחות מרחב. מה בדרך כלל עוזר?
+opt.en = Exchanging some pieces | Moving the king forward | Waiting with pawn moves
+opt.he = להחליף כמה כלים | להזיז את המלך קדימה | לחכות עם מסעי רגלים
+answer = 1
+explain.en = Every exchange gives the remaining pieces more room.
+explain.he = כל חילוף נותן לכלים שנשארו יותר מקום.
+
+step choice
+graded = 1
+text.en = You have the initiative: your opponent is busy defending. What keeps it?
+text.he = היוזמה אצלכם: היריב עסוק בהגנה. מה שומר עליה?
+opt.en = New threats with tempo | Trading the attacking pieces | A slow plan on the other wing
+opt.he = איומים חדשים בתנופה | להחליף את הכלים התוקפים | תוכנית איטית באגף השני
+answer = 1
+explain.en = The initiative lives on threats; every slow move gives the opponent time.
+explain.he = היוזמה חיה מאיומים; כל מסע איטי נותן ליריב זמן.
+
+# ------------------------------------------------------------------
+lesson D6
+title.en = Prophylaxis and planning
+title.he = מניעה ובניית תוכנית
+objective.en = Ask what your opponent wants, and build a plan from the features of the position.
+objective.he = לשאול מה היריב רוצה, ולבנות תוכנית מהמאפיינים של העמדה.
+requires = D5
+topic = strategy
+mistakes = generic
+
+step text
+text.en = **Prophylaxis** means preventing your opponent's plan before it starts. Before every move ask: *what does my opponent want to do?* A simple **plan** comes from the position: find a weakness (a weak pawn, a hole, an exposed king), bring your pieces to the best squares for attacking it, and only then open the position. A plan does not need to be long - a good next goal is enough.
+text.he = **מניעה** (פרופילקסיס) פירושה לסכל את התוכנית של היריב לפני שהיא מתחילה. לפני כל מסע שאלו: *מה היריב רוצה לעשות?* **תוכנית** פשוטה נובעת מהעמדה: מצאו חולשה (רגלי חלש, חור, מלך חשוף), הביאו את הכלים למשבצות הטובות ביותר לתקיפתה, ורק אז פתחו את העמדה. תוכנית לא צריכה להיות ארוכה - מטרה טובה למסע הבא מספיקה.
+
+step choice
+graded = 1
+text.en = Your opponent's knight wants to jump to the strong square `e4`. A prophylactic move would be...
+text.he = הפרש של היריב רוצה לקפוץ למשבצת החזקה `e4`. מסע מונע יהיה...
+opt.en = A move that controls `e4` before the knight gets there | Ignoring it and attacking on the other wing | Moving the king
+opt.he = מסע ששולט ב-`e4` לפני שהפרש מגיע לשם | להתעלם ולתקוף באגף השני | להזיז את המלך
+answer = 1
+explain.en = Take the square away, and the opponent's plan does not work.
+explain.he = קחו את המשבצת, והתוכנית של היריב לא עובדת.
+
+step choice
+graded = 1
+text.en = What is the usual order of a plan?
+text.he = מהו הסדר הרגיל של תוכנית?
+opt.en = Find a target, improve the pieces, then open lines | Open lines first, then look for a target | Move only pawns
+opt.he = למצוא מטרה, לשפר את הכלים, ואז לפתוח קווים | קודם לפתוח קווים, ואחר כך לחפש מטרה | להזיז רק רגלים
+answer = 1
+explain.en = Opening the position before your pieces are ready usually helps the defender.
+explain.he = פתיחת העמדה לפני שהכלים מוכנים עוזרת בדרך כלל למגן.
+
+# ------------------------------------------------------------------
+lesson D7
+title.en = Evaluating a position
+title.he = הערכת עמדה
+objective.en = Compare the two sides with a short checklist.
+objective.he = להשוות בין שני הצדדים בעזרת רשימת בדיקה קצרה.
+requires = D6
+topic = strategy
+mistakes = generic
+
+step text
+text.en = A quick evaluation checks five things, in this order: **1. material**, **2. king safety**, **3. piece activity** (which pieces do something?), **4. pawn structure** (weaknesses, passed pawns), **5. space and control of key squares and files**. Material is not everything: an exposed king or passive pieces can outweigh a pawn or more. Engines give one number; your checklist tells you *why*, and that tells you what to do.
+text.he = הערכה מהירה בודקת חמישה דברים, בסדר הזה: **1. חומר**, **2. ביטחון המלך**, **3. פעילות הכלים** (אילו כלים עושים משהו?), **4. מבנה הרגלים** (חולשות, רגלים חופשיים), **5. מרחב ושליטה במשבצות ובטורים חשובים**. חומר הוא לא הכול: מלך חשוף או כלים פסיביים יכולים לשקול יותר מרגלי ואף יותר. מנועים נותנים מספר אחד; רשימת הבדיקה שלכם אומרת *למה*, וזה אומר לכם מה לעשות.
+
+step choice
+graded = 1
+text.en = You are a pawn up, but your king is exposed and your opponent's pieces attack it. How do you judge the position?
+text.he = יש לכם רגלי יותר, אבל המלך שלכם חשוף וכלי היריב תוקפים אותו. איך תעריכו את העמדה?
+opt.en = It may well be worse for me: king safety comes before one pawn | Clearly better for me, I have more material | Always a draw
+opt.he = ייתכן מאוד שהיא גרועה לי: ביטחון המלך חשוב יותר מרגלי אחד | טובה לי בבירור, יש לי יותר חומר | תמיד תיקו
+answer = 1
+explain.en = An attack on the king can decide the game long before the extra pawn matters.
+explain.he = התקפה על המלך יכולה להכריע את המשחק הרבה לפני שהרגלי העודף משנה.
+
+# ------------------------------------------------------------------
+test DT
+title.en = Test: strategy
+title.he = מבחן: אסטרטגיה
+requires = D7
+topic = strategy
+
+step square
+fen = 4k3/pp3ppp/8/3p4/8/2P5/PP3PPP/4K3 w - - 0 1
+expect = d5
+graded = 1
+text.en = Click the isolated pawn.
+text.he = לחצו על הרגלי המבודד.
+
+step move
+fen = r4rk1/pp3ppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 0 1
+expect = c3d5
+verify = sound
+graded = 1
+text.en = Improve your worst-placed piece by putting it on an outpost.
+text.he = שפרו את הכלי שלכם שעומד הכי גרוע והציבו אותו במאחז.
+
+step choice
+graded = 1
+text.en = Your bishop is blocked by your own pawns. It is...
+text.he = הרץ שלכם חסום על ידי הרגלים שלכם. הוא...
+opt.en = A bad bishop | A good bishop | The bishop pair
+opt.he = רץ רע | רץ טוב | זוג הרצים
+answer = 1
+
+step choice
+graded = 1
+text.en = What is the first item of the evaluation checklist?
+text.he = מהו הסעיף הראשון ברשימת הבדיקה להערכת עמדה?
+opt.en = Material | Space | Pawn structure
+opt.he = חומר | מרחב | מבנה רגלים
+answer = 1

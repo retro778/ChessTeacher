@@ -1,0 +1,484 @@
+# Module B - Beginner play / משחק למתחילים
+
+module B
+title.en = Beginner play
+title.he = משחק למתחילים
+desc.en = Value of the pieces, safe and unsafe pieces, development, the centre, king safety and a simple thinking routine for every move.
+desc.he = ערך הכלים, כלים בטוחים ולא בטוחים, פיתוח, המרכז, ביטחון המלך ושגרת חשיבה פשוטה לכל מסע.
+requires = A
+
+# ------------------------------------------------------------------
+lesson B1
+title.en = What the pieces are worth
+title.he = כמה שווים הכלים
+objective.en = Count material and judge whether a capture or a trade is good.
+objective.he = לספור חומר ולהעריך אם הכאה או חילוף משתלמים.
+requires = A14
+topic = material
+mistakes = missedwin
+
+step text
+fen = start
+text.en = A common rule of thumb: pawn **1**, knight **3**, bishop **3**, rook **5**, queen **9**. The king has no value in points - losing it loses the game. Adding up the values tells you who has more **material**.
+text.he = כלל אצבע מקובל: רגלי **1**, פרש **3**, רץ **3**, צריח **5**, מלכה **9**. למלך אין ערך בנקודות - מי שמאבד אותו מפסיד את המשחק. חיבור הערכים מראה למי יש יותר **חומר**.
+
+step choice
+graded = 1
+text.en = White has a rook. Black has a knight and a pawn. Who has more material?
+text.he = ללבן יש צריח. לשחור יש פרש ורגלי. למי יש יותר חומר?
+opt.en = White | Black | Equal
+opt.he = לבן | שחור | שווה
+answer = 1
+explain.en = Rook 5 against knight 3 + pawn 1 = 4.
+explain.he = צריח 5 מול פרש 3 + רגלי 1 = 4.
+
+step move
+fen = 6k1/8/8/2n1r3/3Q4/8/8/6K1 w - - 0 1
+expect = d4e5
+verify = best
+graded = 1
+text.en = Your queen can capture the knight or the rook. Choose the capture that really wins material.
+text.he = המלכה שלכם יכולה להכות את הפרש או את הצריח. בחרו את ההכאה שבאמת זוכה בחומר.
+hint.en = Check which black piece is protected.
+hint.he = בדקו איזה כלי שחור מוגן.
+ok.en = The rook was not protected - you won 5 points of material.
+ok.he = הצריח לא היה מוגן - זכיתם ב-5 נקודות חומר.
+wrong.d4c5.en = The knight is protected by the rook: after `Rxc5` you lose your queen (9) for a knight (3).
+wrong.d4c5.he = הפרש מוגן על ידי הצריח: אחרי `Rxc5` אתם מפסידים את המלכה (9) תמורת פרש (3).
+
+step choice
+graded = 1
+text.en = Your rook can capture a knight, but then your rook will be captured. Is that a good trade?
+text.he = הצריח שלכם יכול להכות פרש, אבל אז יכו את הצריח שלכם. האם זה חילוף טוב?
+opt.en = Yes | No
+opt.he = כן | לא
+answer = 2
+explain.en = You give 5 and get 3 - you lose 2 points.
+explain.he = אתם נותנים 5 ומקבלים 3 - מפסידים 2 נקודות.
+
+step move
+fen = 1k6/p7/1p6/2r5/8/8/5B2/3R3K w - - 0 1
+expect = f2c5
+verify = best
+graded = 1
+text.en = Here a trade is good: give a bishop to win a rook.
+text.he = כאן חילוף משתלם: תנו רץ כדי לזכות בצריח.
+ok.en = After `bxc5` you gave 3 and won 5.
+ok.he = אחרי `bxc5` נתתם 3 וזכיתם ב-5.
+
+# ------------------------------------------------------------------
+lesson B2
+title.en = Undefended pieces
+title.he = כלים לא מוגנים
+objective.en = Spot pieces that are attacked and not protected - your opponent's and your own.
+objective.he = לזהות כלים מותקפים שאינם מוגנים - של היריב ושלכם.
+requires = B1
+topic = safety
+mistakes = hanging
+
+step text
+fen = 6k1/5p1p/3nb1p1/8/8/8/4QPPP/3R2K1 w - - 0 1
+arrows = d1d6:r e2e6:b
+text.en = A piece that is attacked and **not protected** (or attacked by a cheaper piece) is "hanging" - it can be taken for free. Here the rook attacks the knight on `d6`, which nothing protects. The bishop on `e6` is also attacked, by the queen, but the pawn on `f7` protects it.
+text.he = כלי מותקף ש**אינו מוגן** (או שמותקף על ידי כלי זול יותר) "תלוי באוויר" - אפשר לקחת אותו בחינם. כאן הצריח תוקף את הפרש ב-`d6`, ושום דבר לא מגן עליו. גם הרץ ב-`e6` מותקף, על ידי המלכה, אבל הרגלי ב-`f7` מגן עליו.
+
+step square
+fen = 6k1/5p1p/3nb1p1/8/8/8/4QPPP/3R2K1 w - - 0 1
+expect = d6
+graded = 1
+text.en = Click the black piece that is hanging.
+text.he = לחצו על הכלי השחור שאינו מוגן.
+ok.en = Right: attacked by the rook and protected by nobody.
+ok.he = נכון: הצריח תוקף אותו ואף אחד לא מגן עליו.
+wrong.en = That piece is protected or not attacked. Look for an attacked piece with no defender.
+wrong.he = הכלי הזה מוגן או שאינו מותקף. חפשו כלי מותקף שאין לו מגן.
+
+step move
+fen = 6k1/5p1p/3nb1p1/8/8/8/4QPPP/3R2K1 w - - 0 1
+expect = d1d6
+verify = best
+graded = 1
+text.en = Take the hanging piece.
+text.he = קחו את הכלי שאינו מוגן.
+ok.en = A free knight.
+ok.he = פרש בחינם.
+wrong.e2e6.en = The bishop is protected: after `fxe6` you lose your queen (9) for a bishop (3). The knight on `d6` could be taken for free.
+wrong.e2e6.he = הרץ מוגן: אחרי `fxe6` אתם מפסידים את המלכה (9) תמורת רץ (3). את הפרש ב-`d6` אפשר היה לקחת בחינם.
+
+step move
+fen = 4k3/8/8/4p3/3N4/8/8/4K3 w - - 0 1
+expect = from:d4+safe
+graded = 1
+text.en = Now your own knight is attacked by a pawn. Move it to a safe square.
+text.he = עכשיו הפרש שלכם מותקף על ידי רגלי. העבירו אותו למשבצת בטוחה.
+ok.en = Saved. Always check whether **your** pieces are attacked.
+ok.he = ניצל. תמיד בדקו אם הכלים **שלכם** מותקפים.
+wrong.en = The knight is still in danger, or you did not move it.
+wrong.he = הפרש עדיין בסכנה, או שלא הזזתם אותו.
+
+step choice
+graded = 1
+text.en = A pawn attacks your knight, and a pawn protects the knight. Is the knight safe?
+text.he = רגלי תוקף את הפרש שלכם, ורגלי מגן עליו. האם הפרש בטוח?
+opt.en = Yes, it is protected | No, it is attacked by a cheaper piece
+opt.he = כן, הוא מוגן | לא, הוא מותקף על ידי כלי זול יותר
+answer = 2
+explain.en = Pawn takes knight and you take back the pawn: you lose 3 and win 1.
+explain.he = הרגלי מכה את הפרש ואתם מכים בחזרה את הרגלי: מפסידים 3 וזוכים ב-1.
+
+# ------------------------------------------------------------------
+lesson B3
+title.en = Safe moves
+title.he = מסעים בטוחים
+objective.en = Before moving, check that the piece will be safe on its new square.
+objective.he = לפני מסע, לבדוק שהכלי יהיה בטוח במשבצת החדשה.
+requires = B2
+topic = safety
+mistakes = hanging pawn
+
+step text
+text.en = Before you let go of a piece, ask: **can my opponent capture it on its new square?** If yes, is it protected, and is the attacker worth more? This one question prevents most beginner losses.
+text.he = לפני שאתם עוזבים כלי, שאלו: **האם היריב יכול להכות אותו במשבצת החדשה?** אם כן - האם הוא מוגן, והאם הכלי התוקף שווה יותר? השאלה הזאת מונעת את רוב ההפסדים של מתחילים.
+
+step move
+fen = 7k/8/2rp4/8/8/3N4/8/6K1 w - - 0 1
+expect = d3b4
+graded = 1
+text.en = Attack the black rook with your knight - but put the knight on a safe square.
+text.he = תקפו את הצריח השחור בעזרת הפרש - אבל העמידו את הפרש במשבצת בטוחה.
+ok.en = From `b4` the knight attacks the rook and nothing can take it.
+ok.he = מ-`b4` הפרש תוקף את הצריח ושום דבר לא יכול להכות אותו.
+wrong.d3e5.en = That attacks the rook, but the pawn on `d6` takes the knight: `dxe5`.
+wrong.d3e5.he = זה תוקף את הצריח, אבל הרגלי ב-`d6` מכה את הפרש: `dxe5`.
+wrong.en = From there the knight does not attack the rook on `c6`.
+wrong.he = משם הפרש אינו תוקף את הצריח ב-`c6`.
+
+step move
+fen = 6k1/5ppp/2p5/3p4/p7/8/5PPP/3Q2K1 w - - 0 1
+expect = d1a4
+graded = 1
+text.en = Your queen can capture two pawns. Which capture is safe?
+text.he = המלכה שלכם יכולה להכות שני רגלים. איזו הכאה בטוחה?
+ok.en = The pawn on `a4` had no protection.
+ok.he = לרגלי ב-`a4` לא הייתה שום הגנה.
+wrong.d1d5.en = The pawn on `c6` protects `d5`: after `cxd5` you lose the queen for a pawn.
+wrong.d1d5.he = הרגלי ב-`c6` מגן על `d5`: אחרי `cxd5` אתם מפסידים את המלכה תמורת רגלי.
+
+step choice
+fen = 6k1/5ppp/8/8/8/2n5/5PPP/1R4K1 w - - 0 1
+graded = 1
+text.en = Can your rook safely go to `b3`?
+text.he = האם הצריח שלכם יכול ללכת בבטחה ל-`b3`?
+opt.en = Yes | No
+opt.he = כן | לא
+answer = 1
+explain.en = Yes: the knight on `c3` attacks `a2`, `a4`, `b1`, `b5`, `d1`, `d5`, `e2` and `e4` - not `b3`.
+explain.he = כן: הפרש ב-`c3` תוקף את `a2`, `a4`, `b1`, `b5`, `d1`, `d5`, `e2` ו-`e4` - לא את `b3`.
+
+# ------------------------------------------------------------------
+lesson B4
+title.en = Develop your pieces
+title.he = פיתוח הכלים
+objective.en = Bring knights and bishops into play quickly in the opening.
+objective.he = להכניס פרשים ורצים למשחק מהר בפתיחה.
+requires = B3
+topic = opening
+mistakes = development
+
+step text
+fen = r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3
+text.en = In the opening, **develop**: move knights and bishops from the back rank to active squares, preferably towards the centre. Avoid moving the same piece twice without a reason, and do not bring the queen out early - she can be chased with tempo. Here White has developed two pieces and is ready to castle.
+text.he = בפתיחה **מפתחים**: מוציאים פרשים ורצים מהשורה האחורית למשבצות פעילות, רצוי לכיוון המרכז. נמנעים מלהזיז את אותו כלי פעמיים בלי סיבה, ולא מוציאים את המלכה מוקדם - אפשר לרדוף אחריה ולהרוויח זמן. כאן לבן פיתח שני כלים והוא מוכן להצריח.
+
+step move
+fen = rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2
+expect = g1f3, b1c3
+graded = 1
+text.en = Develop a knight towards the centre.
+text.he = פתחו פרש לכיוון המרכז.
+ok.en = The knight now controls central squares.
+ok.he = הפרש שולט עכשיו במשבצות מרכזיות.
+wrong.g1h3.en = On `h3` the knight is on the edge, where it controls fewer squares. "A knight on the rim is dim."
+wrong.g1h3.he = ב-`h3` הפרש נמצא בשוליים, שם הוא שולט בפחות משבצות. "פרש בשוליים - כוחו מצומצם."
+wrong.b1a3.en = On `a3` the knight is on the edge, where it controls fewer squares.
+wrong.b1a3.he = ב-`a3` הפרש נמצא בשוליים, שם הוא שולט בפחות משבצות.
+wrong.d1h5.en = The queen goes out early and can be chased by black pieces that develop with tempo.
+wrong.d1h5.he = המלכה יוצאת מוקדם, ואפשר לרדוף אחריה בעזרת כלים שחורים שמתפתחים ומרוויחים זמן.
+wrong.en = That is not a knight move towards the centre.
+wrong.he = זה אינו מסע פרש לכיוון המרכז.
+
+step move
+fen = r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+expect = f1c4, f1b5
+graded = 1
+text.en = Develop a bishop to an active square.
+text.he = פתחו רץ למשבצת פעילה.
+ok.en = The bishop is active, and you can castle next.
+ok.he = הרץ פעיל, ובמסע הבא אפשר להצריח.
+wrong.f1e2.en = `Be2` develops, but more passively. Can the bishop find a more active diagonal?
+wrong.f1e2.he = `Be2` מפתח, אבל באופן פסיבי יותר. האם הרץ יכול למצוא אלכסון פעיל יותר?
+wrong.en = Move the bishop from `f1` to an active square.
+wrong.he = הזיזו את הרץ מ-`f1` למשבצת פעילה.
+
+step move
+fen = rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2
+expect = b8c6, g8f6
+graded = 1
+text.en = You play Black. White attacks your pawn on `e5`. Defend it by developing a piece.
+text.he = אתם משחקים בשחור. לבן תוקף את הרגלי שלכם ב-`e5`. הגנו עליו על ידי פיתוח כלי.
+ok.en = A developing move that also deals with the threat.
+ok.he = מסע פיתוח שגם מטפל באיום.
+wrong.d7d6.en = `d6` protects the pawn, but does not develop a piece. Can a knight do both?
+wrong.d7d6.he = `d6` מגן על הרגלי, אבל אינו מפתח כלי. האם פרש יכול לעשות את שניהם?
+wrong.d8f6.en = The queen comes out early. A knight can protect `e5` and develop at the same time.
+wrong.d8f6.he = המלכה יוצאת מוקדם. פרש יכול להגן על `e5` ולהתפתח בבת אחת.
+wrong.en = Look for a knight move.
+wrong.he = חפשו מסע פרש.
+
+step choice
+fen = r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+graded = 1
+text.en = Which move develops best here?
+text.he = איזה מסע מפתח הכי טוב כאן?
+opt.en = `Bc4` | `a3` | `h4` | `Ng1`
+opt.he = `Bc4` | `a3` | `h4` | `Ng1`
+answer = 1
+explain.en = `Bc4` brings a new piece into play and aims at `f7`. The others do not develop anything (`Ng1` even undevelops).
+explain.he = `Bc4` מכניס כלי חדש למשחק ומכוון אל `f7`. האחרים אינם מפתחים דבר (`Ng1` אפילו מחזיר כלי לאחור).
+
+# ------------------------------------------------------------------
+lesson B5
+title.en = The centre
+title.he = המרכז
+objective.en = Occupy and control the centre with pawns and pieces.
+objective.he = לתפוס את המרכז ולשלוט בו בעזרת רגלים וכלים.
+requires = B4
+topic = opening
+mistakes = development
+
+step text
+fen = rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2
+marks = d4:g e4:g d5:g e5:g
+text.en = The centre squares `d4`, `e4`, `d5` and `e5` are the most valuable on the board. Pieces in the centre can quickly reach both sides, and pawns in the centre take space away from the opponent.
+text.he = משבצות המרכז `d4`, `e4`, `d5` ו-`e5` הן היקרות ביותר בלוח. כלים במרכז מגיעים מהר לשני האגפים, ורגלים במרכז לוקחים מהיריב מקום.
+
+step move
+fen = start
+expect = e2e4, d2d4
+graded = 1
+text.en = Start the game with a pawn move that takes the centre.
+text.he = פתחו את המשחק במסע רגלי שתופס את המרכז.
+ok.en = A classical first move.
+ok.he = מסע פתיחה קלאסי.
+wrong.en = That pawn move does not occupy the centre. The centre pawns stand on `d2` and `e2`.
+wrong.he = מסע הרגלי הזה אינו תופס את המרכז. רגלי המרכז עומדים ב-`d2` וב-`e2`.
+
+step square
+fen = rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1
+expect = d4 e5
+graded = 1
+text.en = Which centre squares does the knight on `f3` control? Click them.
+text.he = באילו משבצות מרכז שולט הפרש ב-`f3`? לחצו עליהן.
+ok.en = A knight on `f3` watches `d4` and `e5`.
+ok.he = פרש ב-`f3` שומר על `d4` ועל `e5`.
+
+step choice
+graded = 1
+text.en = Why are pieces strong in the centre?
+text.he = למה כלים חזקים במרכז?
+opt.en = They control more squares and reach both sides quickly | The rules give them extra moves | They can never be attacked there
+opt.he = הם שולטים ביותר משבצות ומגיעים מהר לשני האגפים | החוקים נותנים להם מסעים נוספים | שם אי אפשר לתקוף אותם
+answer = 1
+explain.en = A knight in the centre has 8 squares, in the corner only 2.
+explain.he = לפרש במרכז יש 8 משבצות, ובפינה רק 2.
+
+# ------------------------------------------------------------------
+lesson B6
+title.en = King safety
+title.he = ביטחון המלך
+objective.en = Castle early and keep the pawns in front of the castled king.
+objective.he = להצריח מוקדם ולשמור על הרגלים שלפני המלך המוצרח.
+requires = B4 A10
+topic = king
+mistakes = kingsafety allowsmate
+
+step text
+fen = r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w - - 6 5
+text.en = A king in the middle gets in the way of its own pieces and becomes a target when lines open. **Castle early**, usually within the first ten moves, and afterwards be careful with the pawns in front of the king - every pawn move there creates holes.
+text.he = מלך במרכז מפריע לכלים של עצמו והופך למטרה כשקווים נפתחים. **הצריחו מוקדם**, בדרך כלל בעשרת המסעים הראשונים, ואחר כך היזהרו עם הרגלים שלפני המלך - כל מסע רגלי שם יוצר חורים.
+
+step move
+fen = r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+expect = e1g1
+graded = 1
+text.en = Your knight and bishop are developed. Bring your king to safety.
+text.he = הפרש והרץ שלכם מפותחים. העבירו את המלך למקום בטוח.
+ok.en = Castled: the king is safe and the rook comes towards the centre.
+ok.he = הצרחתם: המלך בטוח והצריח מתקרב למרכז.
+wrong.e1f1.en = The king moved, but now you can never castle. Castling does the job in one move.
+wrong.e1f1.he = המלך זז, אבל עכשיו לעולם לא תוכלו להצריח. הצרחה עושה את העבודה במסע אחד.
+wrong.en = Castle.
+wrong.he = הצריחו.
+
+step choice
+fen = r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w - - 6 5
+graded = 1
+text.en = Which pawn move weakens White's king the most?
+text.he = איזה מסע רגלי מחליש הכי הרבה את המלך הלבן?
+opt.en = `g4` | `a3` | `c3`
+opt.he = `g4` | `a3` | `c3`
+answer = 1
+explain.en = `g4` opens the diagonals and files in front of the castled king. `a3` and `c3` are far from it.
+explain.he = `g4` פותח את האלכסונים והקווים שלפני המלך המוצרח. `a3` ו-`c3` רחוקים ממנו.
+
+# ------------------------------------------------------------------
+lesson B7
+title.en = A thinking routine for every move
+title.he = שגרת חשיבה לכל מסע
+objective.en = Use the checklist: opponent's threat, then checks, captures and threats, then safety.
+objective.he = להשתמש ברשימת הבדיקה: האיום של היריב, ואז שחים, הכאות ואיומים, ואז בטיחות.
+requires = B3 B5
+topic = thinking
+mistakes = hanging fork missedwin
+
+step text
+text.en = Before every move: **1.** What does my opponent threaten with the last move? **2.** What checks, captures and threats do I have? **3.** Is the move I want to play safe? Strong players do this every time - at first slowly, later automatically.
+text.he = לפני כל מסע: **1.** במה מאיים היריב במסע האחרון שלו? **2.** אילו שחים, הכאות ואיומים יש לי? **3.** האם המסע שאני רוצה לשחק בטוח? שחקנים חזקים עושים את זה בכל פעם - בהתחלה לאט, ואחר כך באופן אוטומטי.
+
+step square
+fen = 6k1/5ppp/8/8/1q6/2N5/5PPP/6K1 w - - 0 1
+expect = c3
+graded = 1
+text.en = Step 1: what is Black threatening? Click the white piece in danger.
+text.he = שלב 1: במה מאיים שחור? לחצו על הכלי הלבן שבסכנה.
+ok.en = The queen attacks the unprotected knight.
+ok.he = המלכה תוקפת את הפרש הלא מוגן.
+
+step move
+fen = 6k1/5ppp/8/8/1q6/2N5/5PPP/6K1 w - - 0 1
+expect = from:c3+safe
+graded = 1
+text.en = Save the knight.
+text.he = הצילו את הפרש.
+ok.en = Threat met.
+ok.he = האיום נוטרל.
+wrong.en = The knight is still attacked and unprotected.
+wrong.he = הפרש עדיין מותקף ולא מוגן.
+
+step move
+fen = 2q1k3/8/8/1N6/8/8/8/4K3 w - - 0 1
+expect = b5d6
+verify = best
+graded = 1
+text.en = Step 2: look at checks first. One check wins the black queen.
+text.he = שלב 2: בדקו קודם שחים. שח אחד זוכה במלכה השחורה.
+hint.en = A knight check that also attacks `c8`.
+hint.he = שח של פרש שגם תוקף את `c8`.
+ok.en = `Nd6+` is a **fork**: it attacks king and queen. After the king moves, `Nxc8`.
+ok.he = `Nd6+` הוא **מזלג**: הוא תוקף את המלך ואת המלכה. אחרי שהמלך זז, `Nxc8`.
+wrong.b5c7.en = Check, but on `c7` the queen takes the knight.
+wrong.b5c7.he = שח, אבל ב-`c7` המלכה מכה את הפרש.
+
+# ------------------------------------------------------------------
+lesson B8
+title.en = Early queen attacks
+title.he = התקפות מלכה מוקדמות
+objective.en = Defend against the quick attack on `f7` (the "scholar's mate") and gain time against an early queen.
+objective.he = להתגונן מפני ההתקפה המהירה על `f7` ("מט הנער") ולהרוויח זמן מול מלכה שיצאה מוקדם.
+requires = B4 A14
+topic = opening
+mistakes = allowsmate
+
+step text
+fen = r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+arrows = h5f7:r c4f7:r
+text.en = Queen and bishop both aim at `f7`, which only Black's king protects. White threatens `Qxf7#`. This "scholar's mate" catches many beginners - but it is easy to stop.
+text.he = המלכה והרץ מכוונים שניהם אל `f7`, שרק המלך השחור מגן עליו. לבן מאיים `Qxf7#`. "מט הנער" הזה תופס מתחילים רבים - אבל קל לעצור אותו.
+
+step move
+fen = r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+expect = g7g6, d8e7, d8f6
+graded = 1
+text.en = Stop the checkmate threat.
+text.he = עצרו את איום המט.
+ok.en = `f7` is safe, and `e5` too.
+ok.he = `f7` בטוח, וגם `e5`.
+wrong.g8f6.en = `Nf6` develops, but it does not stop the threat: `Qxf7#`!
+wrong.g8f6.he = `Nf6` מפתח, אבל אינו עוצר את האיום: `Qxf7#`!
+wrong.en = After that move White still plays `Qxf7#`. Block the queen's way or protect `f7`.
+wrong.he = אחרי המסע הזה לבן עדיין משחק `Qxf7#`. חסמו את הדרך של המלכה או הגנו על `f7`.
+
+step move
+fen = r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4
+expect = g8f6, d8f6, d8e7
+graded = 1
+text.en = The queen came back to `f3` and threatens `Qxf7#` again. Defend - developing a piece if you can.
+text.he = המלכה חזרה ל-`f3` ומאיימת שוב `Qxf7#`. התגוננו - ואם אפשר, תוך פיתוח כלי.
+hint.en = The knight on `g8` can block the line.
+hint.he = הפרש ב-`g8` יכול לחסום את הקו.
+ok.en = Defended - and the white queen has used three moves while you developed.
+ok.he = הגנתם - והמלכה הלבנה בזבזה שלושה מסעים בזמן שאתם התפתחתם.
+wrong.en = `Qxf7#` is still possible.
+wrong.he = `Qxf7#` עדיין אפשרי.
+
+step choice
+graded = 1
+text.en = Why is bringing the queen out on move 2 usually not a good idea?
+text.he = למה הוצאת המלכה במסע השני היא בדרך כלל רעיון לא טוב?
+opt.en = The opponent gains time by attacking her with developing moves | It is against the rules | The queen cannot go back
+opt.he = היריב מרוויח זמן כשהוא תוקף אותה במסעי פיתוח | זה נגד החוקים | המלכה לא יכולה לחזור
+answer = 1
+explain.en = Each time the queen must run, your opponent develops another piece.
+explain.he = בכל פעם שהמלכה צריכה לברוח, היריב מפתח עוד כלי.
+
+# ------------------------------------------------------------------
+test BT
+title.en = Beginner play test
+title.he = מבחן משחק למתחילים
+requires = B8
+
+step move
+fen = 6k1/5ppp/8/4n3/8/2B5/5PPP/6K1 w - - 0 1
+expect = c3e5
+verify = best
+text.en = Win material.
+text.he = זכו בחומר.
+
+step square
+fen = 6k1/5ppp/8/8/8/2b5/3N1PPP/6K1 w - - 0 1
+expect = d2
+text.en = Which of your pieces is attacked and unprotected? Click it.
+text.he = איזה מהכלים שלכם מותקף ואינו מוגן? לחצו עליו.
+
+step move
+fen = rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2
+expect = g1f3, b1c3, f1c4
+text.en = Play a good developing move.
+text.he = שחקו מסע פיתוח טוב.
+
+step move
+fen = r1b1kbnr/pppp1ppp/2n5/4p2q/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+expect = e1g1, d2d3, b1c3
+text.en = The black queen is far out. Make a useful move - but first check: is any of your pieces in danger?
+text.he = המלכה השחורה רחוקה בחוץ. עשו מסע מועיל - אבל קודם בדקו: האם אחד הכלים שלכם בסכנה?
+
+step move
+fen = 2r1k3/8/8/8/8/8/3N4/4K3 w - - 0 1
+expect = from:d2+safe
+text.en = Move the knight to a safe square. (Nothing threatens it now - just make sure it stays safe.)
+text.he = העבירו את הפרש למשבצת בטוחה. (כרגע שום דבר לא מאיים עליו - רק ודאו שהוא נשאר בטוח.)
+
+step choice
+text.en = Which is worth more: a rook, or a bishop and a pawn?
+text.he = מה שווה יותר: צריח, או רץ ורגלי?
+opt.en = The rook | The bishop and the pawn | They are equal
+opt.he = הצריח | הרץ והרגלי | הם שווים
+answer = 1
+explain.en = 5 against 3 + 1 = 4.
+explain.he = 5 מול 3 + 1 = 4.
+
+step move
+fen = r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+expect = e1g1
+text.en = Bring your king to safety.
+text.he = העבירו את המלך למקום בטוח.

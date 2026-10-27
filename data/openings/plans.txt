@@ -1,0 +1,87 @@
+# Opening ideas for the guided teaching mode. "moves" are UCI moves from the start position;
+# the longest matching entry is shown. Names are standard opening names; the plans are
+# original short explanations written for Chess Teacher.
+
+opening
+moves = e2e4 e7e5
+name.en = Open Game (1.e4 e5)
+name.he = משחק פתוח (`1.e4 e5`)
+plan.en = Both sides fight for the centre. Develop the knights and bishops quickly, castle, and watch the weak square `f7` (`f2` for White).
+plan.he = שני הצדדים נאבקים על המרכז. פתחו מהר את הפרשים והרצים, הצריחו, ושימו לב למשבצת החלשה `f7` (ללבן `f2`).
+
+opening
+moves = e2e4 e7e5 g1f3 b8c6 f1c4
+name.en = Italian Game
+name.he = הפתיחה האיטלקית
+plan.en = White's bishop aims at `f7`. Typical plans: castle, play `c3` and `d4` to build a centre, or a calm `d3` and a slow build-up. Black develops with `Bc5` or `Nf6`.
+plan.he = הרץ הלבן מכוון אל `f7`. תוכניות אופייניות: להצריח, לשחק `c3` ו-`d4` כדי לבנות מרכז, או `d3` רגוע ובנייה איטית. שחור מתפתח עם `Bc5` או `Nf6`.
+
+opening
+moves = e2e4 e7e5 g1f3 b8c6 f1b5
+name.en = Spanish Opening (Ruy Lopez)
+name.he = הפתיחה הספרדית (רואי לופס)
+plan.en = White puts pressure on the knight that defends `e5`. White usually castles and later prepares `d4`; Black often plays `a6` to ask the bishop what it wants.
+plan.he = לבן לוחץ על הפרש שמגן על `e5`. לבן בדרך כלל מצריח ומכין אחר כך `d4`; שחור משחק לעתים קרובות `a6` כדי "לשאול" את הרץ לאן הוא הולך.
+
+opening
+moves = e2e4 c7c5
+name.en = Sicilian Defence
+name.he = ההגנה הסיציליאנית
+plan.en = Black fights for `d4` from the side and creates an unbalanced game. White usually opens the centre with `d4`; Black seeks counterplay on the queenside and along the `c`-file.
+plan.he = שחור נאבק על `d4` מהצד ויוצר משחק לא מאוזן. לבן בדרך כלל פותח את המרכז עם `d4`; שחור מחפש משחק נגדי באגף המלכה ולאורך הקו `c`.
+
+opening
+moves = e2e4 e7e6
+name.en = French Defence
+name.he = ההגנה הצרפתית
+plan.en = Black prepares `d5` to challenge `e4`. The pawn chains decide the plans: each side attacks the base of the other's chain (White on the kingside, Black with `c5` and `f6`).
+plan.he = שחור מכין `d5` כדי לערער על `e4`. שרשראות הרגלים קובעות את התוכניות: כל צד תוקף את בסיס השרשרת של היריב (לבן באגף המלך, שחור עם `c5` ו-`f6`).
+
+opening
+moves = e2e4 c7c6
+name.en = Caro-Kann Defence
+name.he = הגנת קארו-קאן
+plan.en = Like the French, Black prepares `d5`, but keeps the light-squared bishop free to develop outside the pawn chain. Solid and reliable.
+plan.he = כמו בצרפתית, שחור מכין `d5`, אבל משאיר לרץ של המשבצות הבהירות דרך לצאת אל מחוץ לשרשרת הרגלים. פתיחה יציבה ואמינה.
+
+opening
+moves = e2e4 d7d5
+name.en = Scandinavian Defence
+name.he = ההגנה הסקנדינבית
+plan.en = Black attacks `e4` at once. After `exd5 Qxd5` White gains time with `Nc3` attacking the queen - a lesson about early queen moves.
+plan.he = שחור תוקף את `e4` מיד. אחרי `exd5 Qxd5` לבן מרוויח זמן עם `Nc3` שתוקף את המלכה - שיעור על יציאה מוקדמת של המלכה.
+
+opening
+moves = d2d4 d7d5
+name.en = Closed Game (1.d4 d5)
+name.he = משחק סגור (`1.d4 d5`)
+plan.en = A slower fight. Develop calmly; the pawn break `c4` (for White) or `c5` / `e5` (for Black) opens the position when you are ready.
+plan.he = מאבק איטי יותר. התפתחו ברוגע; פריצת הרגלים `c4` (ללבן) או `c5` / `e5` (לשחור) פותחת את העמדה כשאתם מוכנים.
+
+opening
+moves = d2d4 d7d5 c2c4
+name.en = Queen's Gambit
+name.he = גמביט המלכה
+plan.en = White offers the `c`-pawn to pull Black's `d5` pawn away from the centre. Black can decline with `e6` or `c6`, or accept with `dxc4` and give the pawn back later.
+plan.he = לבן מציע את הרגלי של `c` כדי למשוך את הרגלי השחור מ-`d5` הרחק מהמרכז. שחור יכול לסרב עם `e6` או `c6`, או לקבל עם `dxc4` ולהחזיר את הרגלי מאוחר יותר.
+
+opening
+moves = d2d4 g8f6
+name.en = Indian Defences (1.d4 Nf6)
+name.he = ההגנות ההודיות (`1.d4 Nf6`)
+plan.en = A hypermodern idea: Black controls the centre with pieces first and attacks it with pawns later (for example `g6`, `Bg7` and `d6`/`e5`).
+plan.he = רעיון היפרמודרני: שחור שולט במרכז קודם בעזרת כלים ותוקף אותו מאוחר יותר ברגלים (למשל `g6`, `Bg7` ו-`d6`/`e5`).
+
+opening
+moves = c2c4
+name.en = English Opening
+name.he = הפתיחה האנגלית
+plan.en = A flank opening: White controls `d5` from the side, often with `g3` and `Bg2`, and keeps the central pawns flexible.
+plan.he = פתיחת אגף: לבן שולט ב-`d5` מהצד, לעתים קרובות עם `g3` ו-`Bg2`, ומשאיר את רגלי המרכז גמישים.
+
+opening
+moves = g1f3
+name.en = Réti / Knight's opening (1.Nf3)
+name.he = פתיחת רטי / פתיחת הפרש (`1.Nf3`)
+plan.en = A flexible start that controls `d4` and `e5` and keeps many options open, a favourite of the hypermodern school.
+plan.he = פתיחה גמישה ששולטת ב-`d4` וב-`e5` ומשאירה אפשרויות רבות פתוחות, אהובה על האסכולה ההיפרמודרנית.

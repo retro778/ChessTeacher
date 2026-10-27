@@ -1,0 +1,277 @@
+# Module E - Openings / פתיחות
+# Ideas before memorisation. Repertoire lines are line exercises (student move, automatic reply, ...);
+# punishing typical mistakes uses "verify = best". Move orders are standard opening theory.
+
+module E
+title.en = Openings
+title.he = פתיחות
+desc.en = The ideas behind open, semi-open, closed and flank openings, typical mistakes and how to punish them, and a small repertoire for White and Black to practise.
+desc.he = הרעיונות שמאחורי פתיחות פתוחות, פתוחות-למחצה, סגורות ופתיחות אגף, טעויות אופייניות ואיך להעניש אותן, ורפרטואר קטן ללבן ולשחור לתרגול.
+requires = B
+
+# ------------------------------------------------------------------
+lesson E1
+title.en = Opening principles
+title.he = עקרונות הפתיחה
+objective.en = Use the five principles to find good moves in any opening.
+objective.he = להשתמש בחמשת העקרונות כדי למצוא מסעים טובים בכל פתיחה.
+requires = B5
+topic = opening
+mistakes = development kingsafety
+
+step text
+fen = start
+text.en = You do not need to memorise long lines. In almost every opening: **1.** fight for the centre with pawns and pieces, **2.** develop knights and bishops quickly, **3.** castle early, **4.** move each piece once before moving one twice, **5.** do not bring the queen out early, where it can be chased with gain of time. When your opponent breaks a principle, look for a way to punish it.
+text.he = לא צריך לשנן קווים ארוכים. כמעט בכל פתיחה: **1.** היאבקו על המרכז ברגלים ובכלים, **2.** פתחו פרשים ורצים מהר, **3.** הצריחו מוקדם, **4.** הזיזו כל כלי פעם אחת לפני שאתם מזיזים כלי פעמיים, **5.** אל תוציאו את המלכה מוקדם, כי אפשר לרדוף אחריה ולהרוויח זמן. כשהיריב מפר עיקרון, חפשו דרך להעניש אותו.
+
+step move
+fen = rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2
+expect = g1f3, b1c3, f1c4
+verify = sound
+graded = 1
+text.en = Play a developing move that follows the principles.
+text.he = שחקו מסע פיתוח שמתאים לעקרונות.
+ok.en = A piece comes out towards the centre.
+ok.he = כלי יוצא לכיוון המרכז.
+wrong.d1h5.en = The queen comes out early and can be attacked with gain of time (`...Nc6`, `...Nf6`).
+wrong.d1h5.he = המלכה יוצאת מוקדם, ואפשר לתקוף אותה ולהרוויח זמן (`...Nc6`, `...Nf6`).
+
+step choice
+graded = 1
+text.en = After `1.e4 e5 2.Nf3` Black plays `2...f6?`, defending the pawn on `e5`. What is wrong with it?
+text.he = אחרי `1.e4 e5 2.Nf3` שחור משחק `2...f6?` ומגן על הרגלי ב-`e5`. מה רע בזה?
+opt.en = It weakens the king and takes the best square from the knight | Nothing, it is the main line | It loses the queen at once
+opt.he = הוא מחליש את המלך ולוקח לפרש את המשבצת הטובה ביותר | שום דבר, זה הקו הראשי | הוא מפסיד את המלכה מיד
+answer = 1
+explain.en = The diagonal `e8`-`h5` opens, and `f6` is the knight's natural square. `2...Nc6` defends `e5` and develops.
+explain.he = האלכסון `e8`-`h5` נפתח, ו-`f6` היא המשבצת הטבעית של הפרש. `2...Nc6` מגן על `e5` ומפתח.
+
+# ------------------------------------------------------------------
+lesson E2
+title.en = Open games: 1.e4 e5
+title.he = משחקים פתוחים: 1.e4 e5
+objective.en = Know the plans of the Italian Game and the Ruy Lopez and play their main moves as White.
+objective.he = להכיר את התוכניות של הפתיחה האיטלקית ושל רואי לופס ולשחק את המסעים העיקריים שלהן בלבן.
+requires = E1
+topic = opening
+mistakes = development
+
+step text
+fen = r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3
+arrows = c4f7:r
+text.en = After `1.e4 e5` both sides fight for the open centre. In the **Italian Game** (`3.Bc4`) the bishop aims at `f7`; White often plays `c3` and `d4` to build a pawn centre. In the **Ruy Lopez** (`3.Bb5`) the bishop attacks the knight that defends `e5`; the pressure is slow but lasting. In both openings White castles early and the knights fight for the centre.
+text.he = אחרי `1.e4 e5` שני הצדדים נאבקים על המרכז הפתוח. ב**פתיחה האיטלקית** (`3.Bc4`) הרץ מכוון אל `f7`; לבן משחק לעיתים קרובות `c3` ו-`d4` כדי לבנות מרכז רגלים. ב**רואי לופס** (`3.Bb5`) הרץ תוקף את הפרש שמגן על `e5`; הלחץ איטי אבל מתמשך. בשתי הפתיחות לבן מצריח מוקדם והפרשים נאבקים על המרכז.
+
+step move
+fen = start
+line = e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4
+graded = 1
+text.en = Repertoire for White: play the Italian Game with `c3` and `d4`. The computer plays Black.
+text.he = רפרטואר ללבן: שחקו את הפתיחה האיטלקית עם `c3` ו-`d4`. המחשב משחק בשחור.
+hint.en = Centre pawn, knight, bishop to `c4`, then prepare `d4` with `c3`.
+hint.he = רגלי מרכזי, פרש, רץ ל-`c4`, ואז הכינו את `d4` עם `c3`.
+ok.en = `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4` - the classical Italian centre.
+ok.he = `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4` - המרכז הקלאסי של הפתיחה האיטלקית.
+wrong.en = That is not the move of this repertoire line. Think of the plan: centre, development, `c3` and `d4`.
+wrong.he = זה לא המסע של קו הרפרטואר הזה. חשבו על התוכנית: מרכז, פיתוח, `c3` ו-`d4`.
+
+step move
+fen = start
+line = e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1
+graded = 1
+text.en = Now the Ruy Lopez: attack the defender of `e5`, keep the bishop when it is chased, and castle.
+text.he = עכשיו רואי לופס: תקפו את המגן של `e5`, שמרו על הרץ כשרודפים אחריו, והצריחו.
+hint.en = `Bb5`; after `...a6` retreat to `a4`; then castle short.
+hint.he = `Bb5`; אחרי `...a6` נסיגה ל-`a4`; ואז הצרחה קצרה.
+ok.en = `3.Bb5 a6 4.Ba4 Nf6 5.O-O` - the main line of the Ruy Lopez.
+ok.he = `3.Bb5 a6 4.Ba4 Nf6 5.O-O` - הקו הראשי של רואי לופס.
+
+step move
+fen = rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5
+expect = f3e5
+verify = best
+graded = 1
+text.en = A typical mistake: Black pinned your knight and played the slow `4...g6?`. Punish it.
+text.he = טעות אופיינית: שחור ריתק את הפרש שלכם ושיחק את המסע האיטי `4...g6?`. העניש אותו.
+hint.en = The pin is not absolute. Look at `e5` and `f7`.
+hint.he = הריתוק אינו מוחלט. הסתכלו על `e5` ועל `f7`.
+ok.en = `5.Nxe5!` If `5...Bxd1?` then `6.Bxf7+ Ke7 7.Nd5#` - Légal's mate. After `5...dxe5 6.Qxg4` White is a pawn up.
+ok.he = `5.Nxe5!` אם `5...Bxd1?` אז `6.Bxf7+ Ke7 7.Nd5#` - המט של לגאל. אחרי `5...dxe5 6.Qxg4` ללבן רגלי יותר.
+
+# ------------------------------------------------------------------
+lesson E3
+title.en = Semi-open games: Sicilian, French, Caro-Kann
+title.he = משחקים פתוחים-למחצה: סיציליאנית, צרפתית, קארו-קאן
+objective.en = Understand Black's ideas against 1.e4 and play a Caro-Kann line as Black.
+objective.he = להבין את הרעיונות של שחור נגד 1.e4 ולשחק קו של קארו-קאן בשחור.
+requires = E2
+topic = opening
+mistakes = development
+
+step text
+fen = rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1
+text.en = Against `1.e4` Black does not have to answer `1...e5`. The **Sicilian** (`1...c5`) fights for `d4` from the side and leads to unbalanced play. The **French** (`1...e6` and `2...d5`) and the **Caro-Kann** (`1...c6` and `2...d5`) prepare to challenge the centre with `...d5`. The Caro-Kann is solid: the light-squared bishop gets out before `...e6`.
+text.he = נגד `1.e4` שחור לא חייב לענות `1...e5`. ה**סיציליאנית** (`1...c5`) נאבקת על `d4` מהצד ומובילה למשחק לא מאוזן. ה**צרפתית** (`1...e6` ואחריו `2...d5`) ו**קארו-קאן** (`1...c6` ואחריו `2...d5`) מכינות לערער על המרכז עם `...d5`. קארו-קאן מוצקה: הרץ של המשבצות הבהירות יוצא לפני `...e6`.
+
+step move
+fen = rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1
+line = c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5
+graded = 1
+text.en = Repertoire for Black against `1.e4`: the Caro-Kann. Play Black's moves.
+text.he = רפרטואר לשחור נגד `1.e4`: קארו-קאן. שחקו את מסעי שחור.
+hint.en = `...c6`, then `...d5`; take on `e4` and develop the bishop with tempo.
+hint.he = `...c6`, ואז `...d5`; הכו ב-`e4` ופתחו את הרץ בתנופה.
+ok.en = `1...c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5` - the bishop develops with an attack on the knight.
+ok.he = `1...c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5` - הרץ מתפתח עם התקפה על הפרש.
+
+step choice
+graded = 1
+text.en = What is the main idea of the Sicilian Defence (`1.e4 c5`)?
+text.he = מהו הרעיון המרכזי של ההגנה הסיציליאנית (`1.e4 c5`)?
+opt.en = Control `d4` from the side and create an unbalanced game | Copy White's moves | Exchange queens early
+opt.he = לשלוט ב-`d4` מהצד וליצור משחק לא מאוזן | להעתיק את מסעי לבן | להחליף מלכות מוקדם
+answer = 1
+explain.en = After `...cxd4` Black often has an extra centre pawn and play on the `c`-file.
+explain.he = אחרי `...cxd4` לשחור יש לעיתים קרובות רגלי מרכזי נוסף ומשחק בטור `c`.
+
+# ------------------------------------------------------------------
+lesson E4
+title.en = Closed games: the Queen's Gambit
+title.he = משחקים סגורים: גמביט המלכה
+objective.en = Play the Queen's Gambit Declined as White and know a famous trap.
+objective.he = לשחק את גמביט המלכה הנדחה בלבן ולהכיר מלכודת מפורסמת.
+requires = E3
+topic = opening
+mistakes = development missedwin
+
+step text
+fen = rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2
+text.en = After `1.d4 d5 2.c4` White offers a wing pawn for the centre: the **Queen's Gambit**. If Black takes (`2...dxc4`), White gets a free centre; Black often declines with `2...e6`, keeping a strong pawn on `d5`. Play is slower than in open games: pieces are placed carefully and the fight is about the centre and the minority of pawns on each wing.
+text.he = אחרי `1.d4 d5 2.c4` לבן מציע רגלי אגף תמורת המרכז: **גמביט המלכה**. אם שחור לוקח (`2...dxc4`), לבן מקבל מרכז חופשי; שחור דוחה לעיתים קרובות עם `2...e6` ושומר על רגלי חזק ב-`d5`. המשחק איטי יותר מאשר במשחקים פתוחים: מציבים את הכלים בזהירות, והמאבק הוא על המרכז ועל רגלי האגפים.
+
+step move
+fen = start
+line = d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3
+graded = 1
+text.en = Repertoire for White: the Queen's Gambit Declined.
+text.he = רפרטואר ללבן: גמביט המלכה הנדחה.
+hint.en = `d4`, `c4`, knight to `c3`, then pin the knight on `f6` with the bishop and play `e3`.
+hint.he = `d4`, `c4`, פרש ל-`c3`, ואז רתקו את הפרש ב-`f6` ברץ ושחקו `e3`.
+ok.en = `1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3` - a classical set-up.
+ok.he = `1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3` - מערך קלאסי.
+
+step move
+fen = r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6
+expect = f6d5
+verify = best
+graded = 1
+text.en = You are Black. White has just played `6.Nxd5?`, "winning" a pawn because your knight on `f6` seems pinned. Punish it.
+text.he = אתם שחור. לבן שיחק עכשיו `6.Nxd5?` ו"זכה" ברגלי, כי הפרש שלכם ב-`f6` נראה מרותק. העניש אותו.
+hint.en = The pin is only relative. What if White takes your queen?
+hint.he = הריתוק רק יחסי. מה יקרה אם לבן יכה את המלכה שלכם?
+ok.en = `6...Nxd5!` If `7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8` Black has won a piece. This is the **Elephant Trap**.
+ok.he = `6...Nxd5!` אם `7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8` שחור זכה בכלי. זו **מלכודת הפיל**.
+
+# ------------------------------------------------------------------
+lesson E5
+title.en = Flank and hypermodern openings
+title.he = פתיחות אגף ופתיחות היפרמודרניות
+objective.en = Understand controlling the centre from a distance, and play a King's Indian set-up as Black.
+objective.he = להבין שליטה במרכז מרחוק, ולשחק מערך של ההגנה ההודית של המלך בשחור.
+requires = E4
+topic = opening
+mistakes = development
+
+step text
+fen = rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1
+text.en = Flank openings such as the **English** (`1.c4`) and the **Réti** (`1.Nf3`) do not occupy the centre at once. They control it from the side, often with a bishop on the long diagonal (`g3`, `Bg2`). The same **hypermodern** idea works for Black: in the **King's Indian** Black lets White build a big centre, castles, and then strikes at it with `...e5` or `...c5`.
+text.he = פתיחות אגף כמו ה**אנגלית** (`1.c4`) ו**רטי** (`1.Nf3`) לא תופסות את המרכז מיד. הן שולטות בו מהצד, לעיתים קרובות עם רץ על האלכסון הארוך (`g3`, `Bg2`). אותו רעיון **היפרמודרני** עובד גם לשחור: בהגנה ה**הודית של המלך** שחור נותן ללבן לבנות מרכז גדול, מצריח, ואז מכה בו עם `...e5` או `...c5`.
+
+step move
+fen = rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1
+line = g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8
+graded = 1
+text.en = Repertoire for Black against `1.d4`: the King's Indian set-up.
+text.he = רפרטואר לשחור נגד `1.d4`: מערך ההגנה ההודית של המלך.
+hint.en = Knight to `f6`, fianchetto the bishop (`...g6`, `...Bg7`), `...d6`, and castle.
+hint.he = פרש ל-`f6`, רץ בפיאנקטו (`...g6`, `...Bg7`), `...d6`, והצרחה.
+ok.en = `1...Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O` - now Black prepares `...e5`.
+ok.he = `1...Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O` - עכשיו שחור מכין את `...e5`.
+
+step move
+fen = start
+line = c2c4 e7e5 b1c3 g8f6 g2g3 d7d5 c4d5 f6d5 f1g2
+graded = 1
+text.en = The English Opening for White: a reversed Sicilian. Fianchetto the king's bishop.
+text.he = הפתיחה האנגלית ללבן: סיציליאנית הפוכה. הציבו את רץ המלך בפיאנקטו.
+hint.en = `c4`, `Nc3`, `g3`, take on `d5` and play `Bg2`.
+hint.he = `c4`, `Nc3`, `g3`, הכו ב-`d5` ושחקו `Bg2`.
+ok.en = `1.c4 e5 2.Nc3 Nf6 3.g3 d5 4.cxd5 Nxd5 5.Bg2` - the bishop presses on the long diagonal.
+ok.he = `1.c4 e5 2.Nc3 Nf6 3.g3 d5 4.cxd5 Nxd5 5.Bg2` - הרץ לוחץ על האלכסון הארוך.
+
+# ------------------------------------------------------------------
+lesson E6
+title.en = When the opponent leaves the book
+title.he = כשהיריב יוצא מהספר
+objective.en = Use principles when the opponent plays a move you do not know.
+objective.he = להשתמש בעקרונות כשהיריב משחק מסע שאתם לא מכירים.
+requires = E5
+topic = opening
+mistakes = development generic
+
+step text
+text.en = Opponents will often leave your prepared lines. Then do not panic and do not grab material blindly. Ask: **what does the new move attack or threaten? What does it give up?** Then return to the principles: centre, development, king safety. An unusual move is often slightly weaker - you gain by simply developing well, not by forcing a "refutation".
+text.he = יריבים יוצאים לעיתים קרובות מהקווים שהכנתם. אל תיבהלו ואל תחטפו חומר בעיוורון. שאלו: **מה המסע החדש תוקף או מאיים? על מה הוא מוותר?** ואז חזרו לעקרונות: מרכז, פיתוח, ביטחון המלך. מסע לא רגיל הוא לעיתים קרובות קצת חלש יותר - מרוויחים פשוט מפיתוח טוב, לא מחיפוש "הפרכה" בכוח.
+
+step choice
+graded = 1
+text.en = Your opponent plays an opening move you have never seen. What is the best first step?
+text.he = היריב משחק מסע פתיחה שמעולם לא ראיתם. מהו הצעד הראשון הטוב ביותר?
+opt.en = Check what it threatens, then develop by the principles | Attack with the queen at once | Copy the move
+opt.he = לבדוק במה הוא מאיים, ואז לפתח לפי העקרונות | לתקוף מיד במלכה | להעתיק את המסע
+answer = 1
+explain.en = Threats first, principles second; most unusual moves are best met by sound development.
+explain.he = קודם איומים, אחר כך עקרונות; את רוב המסעים הלא רגילים עדיף לפגוש בפיתוח נכון.
+
+# ------------------------------------------------------------------
+test ET
+title.en = Test: openings
+title.he = מבחן: פתיחות
+requires = E6
+topic = opening
+
+step move
+fen = rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5
+expect = f3e5
+verify = best
+graded = 1
+text.en = Punish Black's last move.
+text.he = הענישו את המסע האחרון של שחור.
+ok.en = `5.Nxe5!` - Légal's idea.
+ok.he = `5.Nxe5!` - הרעיון של לגאל.
+
+step move
+fen = r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6
+expect = f6d5
+verify = best
+graded = 1
+text.en = Black to move: punish `6.Nxd5`.
+text.he = שחור משחק: הענישו את `6.Nxd5`.
+ok.en = `6...Nxd5!` - the Elephant Trap.
+ok.he = `6...Nxd5!` - מלכודת הפיל.
+
+step choice
+graded = 1
+text.en = Which opening controls the centre from a distance with a fianchettoed bishop?
+text.he = איזו פתיחה שולטת במרכז מרחוק עם רץ בפיאנקטו?
+opt.en = The King's Indian | The Italian Game | The King's Gambit
+opt.he = ההגנה ההודית של המלך | הפתיחה האיטלקית | גמביט המלך
+answer = 1
+
+step choice
+graded = 1
+text.en = Which principle does an early queen move usually break?
+text.he = איזה עיקרון בדרך כלל מופר כשמזיזים את המלכה מוקדם?
+opt.en = Do not bring the queen out early | Castle early | Fight for the centre
+opt.he = לא להוציא את המלכה מוקדם | להצריח מוקדם | להיאבק על המרכז
+answer = 1

@@ -1,0 +1,609 @@
+# Module C - Tactics / טקטיקה
+# Every graded move exercise is checked by tests/test_course with an engine: the answer must be the
+# best move and no other move may be about as good.
+
+module C
+title.en = Tactics
+title.he = טקטיקה
+desc.en = Short combinations that win material or give mate: forks, pins, skewers, discovered attacks, removing the defender, deflection, back-rank and smothered mates, and a routine for finding them.
+desc.he = צירופים קצרים שזוכים בחומר או נותנים מט: מזלגות, ריתוקים, שיפודים, התקפות נגלות, סילוק המגן, הסטה, מט בשורה האחורית ומט חנוק, ושגרה למציאת כולם.
+requires = B
+
+# ------------------------------------------------------------------
+lesson C1
+title.en = The fork
+title.he = המזלג
+objective.en = Attack two pieces with one move so that one of them is lost.
+objective.he = לתקוף שני כלים במסע אחד, כך שאחד מהם אובד.
+requires = B2
+topic = tactics
+mistakes = fork missedwin
+
+step text
+fen = r3k3/pp3ppp/8/1N6/8/8/PP3PPP/4K3 w - - 0 1
+arrows = b5c7:g
+text.en = A **fork** is a move that attacks two (or more) enemy pieces at the same time. Your opponent can save only one of them. Knights are famous for forks, because their jumps are hard to see. Here the knight can jump to `c7`: from there it attacks the king on `e8` and the rook on `a8`.
+text.he = **מזלג** הוא מסע שתוקף שניים (או יותר) מכלי היריב בבת אחת. היריב יכול להציל רק אחד מהם. הפרשים מפורסמים במזלגות, כי קשה לראות את הקפיצות שלהם. כאן הפרש יכול לקפוץ ל-`c7`: משם הוא תוקף את המלך ב-`e8` ואת הצריח ב-`a8`.
+
+step move
+fen = r3k3/pp3ppp/8/1N6/8/8/PP3PPP/4K3 w - - 0 1
+expect = b5c7
+verify = best
+graded = 1
+text.en = Play the fork.
+text.he = שחקו את המזלג.
+hint.en = Which square is a knight's jump away from both the king and the rook?
+hint.he = איזו משבצת נמצאת במרחק קפיצת פרש גם מהמלך וגם מהצריח?
+ok.en = Check! The king must move, and then `Nxa8` wins the rook.
+ok.he = שח! המלך חייב לזוז, ואז `Nxa8` זוכה בצריח.
+wrong.en = That does not attack two pieces at once. Look for a knight check.
+wrong.he = זה לא תוקף שני כלים בבת אחת. חפשו שח בפרש.
+
+step move
+fen = 8/3q4/6k1/8/8/5N2/5PPP/6K1 w - - 0 1
+expect = f3e5
+verify = best
+graded = 1
+text.en = The black king and queen are a knight's jump apart from one square. Find it.
+text.he = המלך והמלכה השחורים נמצאים במרחק קפיצת פרש ממשבצת אחת. מצאו אותה.
+hint.en = A knight check that also attacks `d7`.
+hint.he = שח בפרש שתוקף גם את `d7`.
+ok.en = `Ne5+` forks the king and the queen: after the king moves, `Nxd7` wins the queen.
+ok.he = `Ne5+` הוא מזלג על המלך והמלכה: אחרי שהמלך זז, `Nxd7` זוכה במלכה.
+wrong.f3h4.en = That is check, but it attacks nothing else. Look for a check that also hits the queen.
+wrong.f3h4.he = זה שח, אבל הוא לא תוקף שום דבר אחר. חפשו שח שתוקף גם את המלכה.
+
+step move
+fen = 4k3/pp3ppp/2n1n3/8/3P4/8/PP3PPP/2B1K3 w - - 0 1
+expect = d4d5
+verify = best
+graded = 1
+text.en = Black has two knights against your bishop. Even a pawn can fork: win one of the knights back.
+text.he = לשחור יש שני פרשים מול הרץ שלכם. גם רגלי יכול לעשות מזלג: זכו בחזרה באחד הפרשים.
+hint.en = A pawn attacks the two squares diagonally in front of it.
+hint.he = רגלי תוקף את שתי המשבצות שבאלכסון לפניו.
+ok.en = `d5` attacks both knights. Only one can escape, and the pawn takes the other.
+ok.he = `d5` תוקף את שני הפרשים. רק אחד יכול לברוח, והרגלי לוקח את השני.
+
+step move
+fen = r5k1/4b1pp/n7/8/8/8/5PPP/3Q2K1 w - - 0 1
+expect = d1d5
+verify = best
+graded = 1
+text.en = The queen can fork too: find a check that also attacks the rook on `a8`.
+text.he = גם המלכה יכולה לעשות מזלג: מצאו שח שתוקף גם את הצריח ב-`a8`.
+hint.en = Look at the diagonals that lead to `g8` and to `a8`. Where do they cross?
+hint.he = הסתכלו על האלכסונים שמובילים ל-`g8` ול-`a8`. איפה הם נפגשים?
+ok.en = `Qd5+` checks the king and attacks the rook; next comes `Qxa8+`.
+ok.he = `Qd5+` נותן שח ותוקף את הצריח; אחר כך בא `Qxa8+`.
+
+step choice
+text.en = Which pieces can make a fork?
+text.he = אילו כלים יכולים לעשות מזלג?
+opt.en = Only the knight | Only the knight and the queen | Every piece, even the king and the pawns
+opt.he = רק הפרש | רק הפרש והמלכה | כל כלי, אפילו המלך והרגלים
+answer = 3
+graded = 1
+explain.en = Any piece that attacks two targets at once makes a fork. Knights and queens do it most often.
+explain.he = כל כלי שתוקף שתי מטרות בבת אחת עושה מזלג. פרשים ומלכות עושים זאת הכי הרבה.
+
+# ------------------------------------------------------------------
+lesson C2
+title.en = The pin
+title.he = הריתוק
+objective.en = Recognise pinned pieces and win them by attacking them again.
+objective.he = לזהות כלים מרותקים ולזכות בהם על ידי התקפה נוספת.
+requires = C1
+topic = tactics
+mistakes = missedwin
+
+step text
+fen = 4k3/8/2n5/1B6/8/8/8/4K3 w - - 0 1
+arrows = b5e8:r
+text.en = A piece is **pinned** when it stands between an attacker and a more valuable piece behind it. Here the knight on `c6` cannot move: it would expose its own king to the bishop, and that is illegal. A pin to the king is **absolute**; a pin to another piece (for example the queen) is **relative** - moving is legal but costs material.
+text.he = כלי **מרותק** כשהוא עומד בין תוקף לבין כלי יקר יותר שמאחוריו. כאן הפרש ב-`c6` לא יכול לזוז: הוא היה חושף את המלך שלו לרץ, וזה אסור. ריתוק אל המלך הוא **מוחלט**; ריתוק אל כלי אחר (למשל המלכה) הוא **יחסי** - מותר לזוז, אבל זה עולה בחומר.
+
+step square
+fen = r3k3/pp3ppp/4b3/8/3P4/8/PP4PP/R3R1K1 w - - 0 1
+expect = e6
+graded = 1
+text.en = Click the pinned black piece.
+text.he = לחצו על הכלי השחור המרותק.
+ok.en = Right: the bishop on `e6` stands between your rook and the black king.
+ok.he = נכון: הרץ ב-`e6` עומד בין הצריח שלכם לבין המלך השחור.
+wrong.en = Look along the lines from your rooks to the black king.
+wrong.he = הסתכלו לאורך הקווים מהצריחים שלכם אל המלך השחור.
+
+step move
+fen = r3k3/pp3ppp/4b3/8/3P4/8/PP4PP/R3R1K1 w - - 0 1
+expect = d4d5
+verify = best
+graded = 1
+text.en = The pinned bishop cannot run away. Attack it with something cheaper.
+text.he = הרץ המרותק לא יכול לברוח. תקפו אותו בכלי זול יותר.
+hint.en = A pawn attack.
+hint.he = התקפה ברגלי.
+ok.en = `d5` attacks the pinned bishop. It cannot move, so it is lost for a pawn.
+ok.he = `d5` תוקף את הרץ המרותק. הוא לא יכול לזוז, ולכן הוא אובד תמורת רגלי.
+wrong.e1e6.en = The bishop is protected by `f7`: after `fxe6` you gave a rook for a bishop. Attack it with a pawn instead.
+wrong.e1e6.he = הרץ מוגן על ידי `f7`: אחרי `fxe6` נתתם צריח תמורת רץ. תקפו אותו ברגלי במקום זאת.
+
+step move
+fen = 4k3/pp1q1ppp/8/8/P7/8/1P3PPP/R4BK1 w - - 0 1
+expect = f1b5
+verify = best
+graded = 1
+text.en = Create a pin that wins the black queen.
+text.he = צרו ריתוק שזוכה במלכה השחורה.
+hint.en = The queen and the king stand on one diagonal.
+hint.he = המלכה והמלך עומדים על אלכסון אחד.
+ok.en = `Bb5` pins the queen to the king. The queen can only take the bishop, and `axb5` wins the queen for a bishop.
+ok.he = `Bb5` מרתק את המלכה אל המלך. המלכה יכולה רק להכות את הרץ, ו-`axb5` זוכה במלכה תמורת רץ.
+
+step choice
+graded = 1
+text.en = A knight is pinned to its own king by a bishop. Which knight moves are legal?
+text.he = פרש מרותק למלך שלו על ידי רץ. אילו מסעי פרש מותרים?
+opt.en = None | Only captures | Any move that is not a check
+opt.he = אף אחד | רק הכאות | כל מסע שאינו שח
+answer = 1
+explain.en = A knight always leaves the line, so a knight pinned to the king can never move.
+explain.he = פרש תמיד עוזב את הקו, ולכן פרש שמרותק למלך לעולם לא יכול לזוז.
+
+# ------------------------------------------------------------------
+lesson C3
+title.en = The skewer
+title.he = השיפוד
+objective.en = Attack a valuable piece so that the piece behind it is lost.
+objective.he = לתקוף כלי יקר כך שהכלי שמאחוריו אובד.
+requires = C2
+topic = tactics
+mistakes = missedwin
+
+step text
+fen = 4r3/pp4pp/8/8/4k3/8/PP4PP/R5K1 w - - 0 1
+arrows = a1e1:g
+text.en = A **skewer** is a pin turned around: the more valuable piece stands in front. When it moves away, the piece behind it can be taken. Checks make the best skewers, because the king must move. Here a rook check on the `e`-file hits the king and, behind it, the rook on `e8`.
+text.he = **שיפוד** הוא ריתוק הפוך: הכלי היקר יותר עומד מקדימה. כשהוא זז, אפשר לקחת את הכלי שמאחוריו. שחים הם השיפודים הטובים ביותר, כי המלך חייב לזוז. כאן שח בצריח על טור `e` פוגע במלך ומאחוריו בצריח ב-`e8`.
+
+step move
+fen = 4r3/pp4pp/8/8/4k3/8/PP4PP/R5K1 w - - 0 1
+expect = a1e1
+verify = best
+graded = 1
+text.en = Play the skewer.
+text.he = שחקו את השיפוד.
+ok.en = `Re1+`: the king must step aside, and `Rxe8` wins the rook.
+ok.he = `Re1+`: המלך חייב לזוז הצידה, ו-`Rxe8` זוכה בצריח.
+
+step move
+fen = q7/8/2k5/8/8/8/5PPP/3B2K1 w - - 0 1
+expect = d1f3
+verify = best
+graded = 1
+text.en = The black king and queen stand on the long diagonal. Skewer them.
+text.he = המלך והמלכה השחורים עומדים על האלכסון הארוך. שפדו אותם.
+hint.en = Give a bishop check along the diagonal `h1`-`a8`.
+hint.he = תנו שח ברץ לאורך האלכסון `h1`-`a8`.
+ok.en = `Bf3+`: the king cannot stay on the diagonal, and `Bxa8` wins the queen.
+ok.he = `Bf3+`: המלך לא יכול להישאר על האלכסון, ו-`Bxa8` זוכה במלכה.
+
+step move
+fen = 8/pp6/r4k2/8/8/7R/5PP1/6K1 w - - 0 1
+expect = h3h6
+verify = best
+graded = 1
+text.en = Find the skewer along a rank.
+text.he = מצאו את השיפוד לאורך שורה.
+hint.en = The king and the rook both stand on the 6th rank.
+hint.he = המלך והצריח עומדים שניהם על השורה השישית.
+ok.en = `Rh6+` and then `Rxa6`.
+ok.he = `Rh6+` ואחר כך `Rxa6`.
+
+# ------------------------------------------------------------------
+lesson C4
+title.en = Discovered attacks and double check
+title.he = התקפה נגלית ושח כפול
+objective.en = Move one piece out of the way so that another piece attacks behind it.
+objective.he = להזיז כלי אחד מהדרך כך שכלי אחר יתקוף מאחוריו.
+requires = C3
+topic = tactics
+mistakes = missedwin
+
+step text
+fen = 4k3/3q1ppp/8/8/4N3/8/5PPP/4R1K1 w - - 0 1
+marks = e4:y
+arrows = e1e8:r
+text.en = In a **discovered attack** one piece moves and uncovers the attack of another piece behind it. Both pieces can threaten something at once. If the uncovered piece gives check, it is a **discovered check**; if the moving piece checks as well, it is a **double check** - the king must move, because no block or capture can stop two checks.
+text.he = ב**התקפה נגלית** כלי אחד זז וחושף את ההתקפה של כלי אחר שמאחוריו. שני הכלים יכולים לאיים על משהו בבת אחת. אם הכלי שנחשף נותן שח, זה **שח נגלה**; אם גם הכלי שזז נותן שח, זה **שח כפול** - המלך חייב לזוז, כי שום חסימה או הכאה לא עוצרות שני שחים.
+
+step square
+fen = 4k3/3q1ppp/8/8/4N3/8/5PPP/4R1K1 w - - 0 1
+expect = e4
+graded = 1
+text.en = Which white piece, when it moves, gives a discovered check?
+text.he = איזה כלי לבן, כשהוא זז, נותן שח נגלה?
+ok.en = The knight: when it leaves `e4`, the rook checks the king along the `e`-file.
+ok.he = הפרש: כשהוא עוזב את `e4`, הצריח נותן שח למלך לאורך טור `e`.
+wrong.en = Look at the line between your rook and the black king.
+wrong.he = הסתכלו על הקו שבין הצריח שלכם לבין המלך השחור.
+
+step move
+fen = 4k3/3q1ppp/8/8/4N3/8/5PPP/4R1K1 w - - 0 1
+expect = e4f6, e4c5
+verify = best
+graded = 1
+text.en = Use the discovered check to win the queen.
+text.he = נצלו את השח הנגלה כדי לזכות במלכה.
+hint.en = Move the knight to a square from which it attacks the queen.
+hint.he = הזיזו את הפרש למשבצת שממנה הוא תוקף את המלכה.
+ok.en = The knight uncovers the rook's check and attacks the queen. `Nf6+` is even a double check: the king must move and the queen is lost.
+ok.he = הפרש חושף את השח של הצריח ותוקף את המלכה. `Nf6+` הוא אפילו שח כפול: המלך חייב לזוז והמלכה אובדת.
+wrong.e4d6.en = That is a double check, but from `d6` the knight does not attack the queen.
+wrong.e4d6.he = זה שח כפול, אבל מ-`d6` הפרש לא תוקף את המלכה.
+
+step choice
+graded = 1
+text.en = The king is in double check. What can the defender do?
+text.he = המלך נמצא בשח כפול. מה יכול המגן לעשות?
+opt.en = Block one of the checks | Capture one of the checking pieces | Only move the king
+opt.he = לחסום את אחד השחים | להכות את אחד הכלים שנותנים שח | רק להזיז את המלך
+answer = 3
+explain.en = A block or a capture stops only one check; the other remains. The king has to move.
+explain.he = חסימה או הכאה עוצרות רק שח אחד; השני נשאר. המלך חייב לזוז.
+
+# ------------------------------------------------------------------
+lesson C5
+title.en = Removing the defender
+title.he = סילוק המגן
+objective.en = Capture or chase away the piece that protects your target.
+objective.he = להכות או לגרש את הכלי שמגן על המטרה שלכם.
+requires = C4
+topic = tactics
+mistakes = missedwin hanging
+
+step text
+fen = 2r3k1/pp3ppp/5n2/3b2B1/8/2N5/PP3PPP/3R2K1 w - - 0 1
+arrows = f6d5:r g5f6:g
+text.en = A protected piece is only as safe as its defender. If you can capture the defender, or force it away, the piece it protected becomes a target. Here the bishop on `d5` is attacked by your rook and knight, and defended by the knight on `f6`.
+text.he = כלי מוגן בטוח רק כמו המגן שלו. אם אפשר להכות את המגן או לגרש אותו, הכלי שהוא הגן עליו הופך למטרה. כאן הרץ ב-`d5` מותקף על ידי הצריח והפרש שלכם, ומוגן על ידי הפרש ב-`f6`.
+
+step move
+fen = 2r3k1/pp3ppp/5n2/3b2B1/8/2N5/PP3PPP/3R2K1 w - - 0 1
+expect = g5f6, c3d5
+verify = best
+graded = 1
+text.en = Win a piece.
+text.he = זכו בכלי.
+hint.en = The bishop on `d5` has only one defender. Remove it, or count attackers and defenders on `d5`.
+hint.he = לרץ ב-`d5` יש רק מגן אחד. סלקו אותו, או ספרו תוקפים ומגינים על `d5`.
+ok.en = Right. After `Bxf6` the bishop on `d5` has lost its defender; `Nxd5 Nxd5 Rxd5` wins it as well - two attackers against one defender.
+ok.he = נכון. אחרי `Bxf6` הרץ ב-`d5` איבד את המגן שלו; גם `Nxd5 Nxd5 Rxd5` זוכה בו - שני תוקפים מול מגן אחד.
+
+step choice
+graded = 1
+text.en = Your target is attacked twice and defended twice. You capture one of its defenders with a cheaper piece. What happens?
+text.he = המטרה שלכם מותקפת פעמיים ומוגנת פעמיים. אתם מכים את אחד המגינים שלה בכלי זול יותר. מה קורה?
+opt.en = Nothing changes | Now two attackers face one defender | The target becomes safer
+opt.he = שום דבר לא משתנה | עכשיו שני תוקפים מול מגן אחד | המטרה נעשית בטוחה יותר
+answer = 2
+explain.en = Removing a defender changes the count in your favour.
+explain.he = סילוק מגן משנה את הספירה לטובתכם.
+
+# ------------------------------------------------------------------
+lesson C6
+title.en = Deflection and overloaded pieces
+title.he = הסטה וכלים עמוסים
+objective.en = Lure a defender away from its job.
+objective.he = לפתות מגן לעזוב את התפקיד שלו.
+requires = C5
+topic = tactics
+mistakes = missedwin allowsmate
+
+step text
+fen = 2r3k1/5ppp/2n5/1B6/8/8/5PPP/3R2K1 w - - 0 1
+arrows = c8c6:b d1d8:r
+text.en = A piece with two jobs is **overloaded**. Here the rook on `c8` protects the knight on `c6` and also guards the back rank against `Rd8#`. It cannot do both. A **deflection** forces the defender away from one of its jobs.
+text.he = כלי עם שני תפקידים הוא **עמוס**. כאן הצריח ב-`c8` מגן על הפרש ב-`c6` וגם שומר על השורה האחורית מפני `Rd8#`. הוא לא יכול לעשות את שניהם. **הסטה** מכריחה את המגן לעזוב את אחד מתפקידיו.
+
+step move
+fen = 2r3k1/5ppp/2n5/1B6/8/8/5PPP/3R2K1 w - - 0 1
+expect = b5c6
+verify = best
+graded = 1
+text.en = Exploit the overloaded rook.
+text.he = נצלו את הצריח העמוס.
+hint.en = If the rook recaptures, what happens on the back rank?
+hint.he = אם הצריח מכה בחזרה, מה קורה בשורה האחורית?
+ok.en = `Bxc6`: if `Rxc6`, then `Rd8#`. So Black cannot take back, and you are a piece up.
+ok.he = `Bxc6`: אם `Rxc6`, אז `Rd8#`. לכן שחור לא יכול להכות בחזרה, ואתם עם כלי יותר.
+
+step choice
+graded = 1
+text.en = After `Bxc6`, why is `Rxc6` a mistake for Black?
+text.he = אחרי `Bxc6`, למה `Rxc6` היא טעות של שחור?
+opt.en = The rook would be attacked by a pawn | `Rd8` would be checkmate | White would win the rook with a fork
+opt.he = הצריח היה מותקף על ידי רגלי | `Rd8` היה מט | לבן היה זוכה בצריח במזלג
+answer = 2
+explain.en = The rook left the back rank, and the pawns on `f7`, `g7`, `h7` block the king.
+explain.he = הצריח עזב את השורה האחורית, והרגלים ב-`f7`, `g7`, `h7` חוסמים את המלך.
+
+# ------------------------------------------------------------------
+lesson C7
+title.en = Back-rank mates
+title.he = מט בשורה האחורית
+objective.en = Use a king trapped behind its own pawns - and protect your own.
+objective.he = לנצל מלך שכלוא מאחורי הרגלים שלו - ולהגן על המלך שלכם.
+requires = C6
+topic = mate
+mistakes = allowsmate missedmate
+
+step text
+fen = 2r3k1/5ppp/8/8/8/8/2Q2PPP/2R3K1 w - - 0 1
+arrows = c2c8:r
+text.en = A king behind three unmoved pawns has no escape square. A rook or queen that reaches the back rank with check gives mate. The defence is simple: give the king a **flight square** (for example `h3`/`h6`) when you have time, and never leave the back rank unguarded.
+text.he = למלך שעומד מאחורי שלושה רגלים שלא זזו אין משבצת מילוט. צריח או מלכה שמגיעים לשורה האחורית עם שח נותנים מט. ההגנה פשוטה: תנו למלך **משבצת מילוט** (למשל `h3`/`h6`) כשיש זמן, ולעולם אל תשאירו את השורה האחורית בלי שמירה.
+
+step move
+fen = 2r3k1/5ppp/8/8/8/8/2Q2PPP/2R3K1 w - - 0 1
+expect = c2c8
+verify = best
+graded = 1
+text.en = Mate in one.
+text.he = מט במסע אחד.
+ok.en = `Qxc8#`: the rook on `c1` protects the queen, and the king has no flight square.
+ok.he = `Qxc8#`: הצריח ב-`c1` מגן על המלכה, ולמלך אין משבצת מילוט.
+
+step move
+fen = 3r2k1/2q2ppp/8/8/8/3Q4/5PPP/3R2K1 w - - 0 1
+line = d3d8 c7d8 d1d8
+verify = best
+graded = 1
+text.en = Mate in two: the rook on `d8` is the only guard of the back rank.
+text.he = מט בשני מסעים: הצריח ב-`d8` הוא השומר היחיד של השורה האחורית.
+hint.en = Remove the guard - even at the cost of your queen.
+hint.he = סלקו את השומר - גם במחיר המלכה.
+ok.en = `Qxd8+ Qxd8 Rxd8#`. The queen sacrifice removed the only defender.
+ok.he = `Qxd8+ Qxd8 Rxd8#`. הקרבת המלכה סילקה את המגן היחיד.
+
+step choice
+graded = 1
+text.en = Your king is on `g1` behind pawns on `f2`, `g2` and `h2`, and you have a quiet moment. What is a good safety move?
+text.he = המלך שלכם ב-`g1` מאחורי רגלים ב-`f2`, `g2` ו-`h2`, ויש לכם רגע שקט. מהו מסע בטיחות טוב?
+opt.en = `h3`, to make a flight square | Moving the king to the centre | Nothing, the pawns protect the king
+opt.he = `h3`, כדי ליצור משבצת מילוט | להזיז את המלך למרכז | כלום, הרגלים מגינים על המלך
+answer = 1
+explain.en = A flight square takes the sting out of back-rank checks.
+explain.he = משבצת מילוט מנטרלת את הסכנה של שחים בשורה האחורית.
+
+# ------------------------------------------------------------------
+lesson C8
+title.en = Smothered mate
+title.he = מט חנוק
+objective.en = Mate a king that is surrounded by its own pieces with a knight.
+objective.he = לתת מט בפרש למלך שמוקף בכלים שלו.
+requires = C7
+topic = mate
+mistakes = missedmate
+
+step text
+fen = 6rk/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1
+arrows = e5f7:g
+text.en = A knight check cannot be blocked. If the king is boxed in by its own pieces, one knight check is **smothered mate**. Here the rook on `g8` and the pawns on `g7` and `h7` take every square from the black king.
+text.he = אי אפשר לחסום שח של פרש. אם המלך כלוא בין הכלים שלו, שח אחד בפרש הוא **מט חנוק**. כאן הצריח ב-`g8` והרגלים ב-`g7` ו-`h7` לוקחים מהמלך השחור את כל המשבצות.
+
+step move
+fen = 6rk/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1
+expect = e5f7
+verify = best
+graded = 1
+text.en = Mate in one.
+text.he = מט במסע אחד.
+ok.en = `Nf7#` - smothered mate.
+ok.he = `Nf7#` - מט חנוק.
+
+step move
+fen = 5r1k/6pp/7N/3Q4/8/8/6PP/6K1 w - - 0 1
+line = d5g8 f8g8 h6f7
+verify = best
+graded = 1
+text.en = Mate in two: first force a black piece onto `g8`.
+text.he = מט בשני מסעים: קודם הכריחו כלי שחור לעמוד ב-`g8`.
+hint.en = The king cannot take on `g8`, because your knight guards that square.
+hint.he = המלך לא יכול להכות ב-`g8`, כי הפרש שלכם שומר על המשבצת הזו.
+ok.en = `Qg8+ Rxg8 Nf7#` - the famous queen sacrifice, often called Philidor's legacy.
+ok.he = `Qg8+ Rxg8 Nf7#` - הקרבת המלכה המפורסמת, שנקראת לעיתים "המורשת של פילידור".
+
+# ------------------------------------------------------------------
+lesson C9
+title.en = Checks, captures, threats
+title.he = שחים, הכאות, איומים
+objective.en = Find tactics with a fixed routine instead of luck.
+objective.he = למצוא טקטיקה בעזרת שגרה קבועה ולא במזל.
+requires = C8
+topic = thinking
+mistakes = missedwin missedmate fork
+
+step text
+text.en = Strong players look at forcing moves first, in this order: **checks**, **captures**, **threats**. Forcing moves limit the opponent's replies, so you can calculate them. Do this for both sides: before your move, also ask what checks, captures and threats your opponent has.
+text.he = שחקנים חזקים בודקים קודם מסעים מכריחים, בסדר הזה: **שחים**, **הכאות**, **איומים**. מסעים מכריחים מצמצמים את התשובות של היריב, ולכן אפשר לחשב אותם. עשו זאת לשני הצדדים: לפני המסע שלכם, שאלו גם אילו שחים, הכאות ואיומים יש ליריב.
+
+step move
+fen = 2q2rk1/5ppp/8/3N4/8/8/5PPP/3Q2K1 w - - 0 1
+expect = d5e7
+verify = best
+graded = 1
+text.en = Black is ahead in material. Start with the checks.
+text.he = לשחור יש יותר חומר. התחילו מהשחים.
+hint.en = Which check also attacks the queen?
+hint.he = איזה שח תוקף גם את המלכה?
+ok.en = `Ne7+` forks the king and the queen: after the king moves, `Nxc8` wins the queen.
+ok.he = `Ne7+` הוא מזלג על המלך והמלכה: אחרי שהמלך זז, `Nxc8` זוכה במלכה.
+
+step move
+fen = 8/8/1q6/8/3k4/8/5PPP/2Q3K1 w - - 0 1
+expect = c1e3
+verify = best
+graded = 1
+text.en = Every check here deserves a look. One of them wins the queen.
+text.he = כל שח כאן ראוי לבדיקה. אחד מהם זוכה במלכה.
+hint.en = The king and the queen are on one diagonal. Check from the other side.
+hint.he = המלך והמלכה על אלכסון אחד. תנו שח מהצד השני.
+ok.en = `Qe3+`: the pawn on `f2` protects the queen, the king must leave the diagonal and `Qxb6` follows.
+ok.he = `Qe3+`: הרגלי ב-`f2` מגן על המלכה, המלך חייב לעזוב את האלכסון ואחריו בא `Qxb6`.
+
+step choice
+graded = 1
+text.en = In which order do you look at candidate moves?
+text.he = באיזה סדר בודקים מסעים מועמדים?
+opt.en = Threats, captures, checks | Checks, captures, threats | Developing moves first
+opt.he = איומים, הכאות, שחים | שחים, הכאות, איומים | קודם מסעי פיתוח
+answer = 2
+explain.en = The more forcing a move is, the sooner you check it.
+explain.he = ככל שמסע מכריח יותר, בודקים אותו מוקדם יותר.
+
+# ------------------------------------------------------------------
+lesson C10
+title.en = Decoys and interference
+title.he = פיתיון והפרעה
+objective.en = Lure a piece onto a bad square, or cut a defender's line.
+objective.he = לפתות כלי למשבצת גרועה, או לחתוך את הקו של מגן.
+requires = C9
+topic = tactics
+mistakes = missedwin fork
+
+step text
+fen = 5rk1/2q3pp/8/8/3N4/5Q2/6PP/6K1 w - - 0 1
+arrows = f3f8:r d4e6:g
+text.en = A **decoy** is a sacrifice that forces an enemy piece - often the king - onto a square where a tactic works. Here the queen sacrifice on `f8` pulls the king to `f8`, and then a knight check on `e6` forks the king and the queen. **Interference** is related: you put a piece between an enemy defender and the square it guards, so the defence is cut.
+text.he = **פיתיון** הוא הקרבה שמכריחה כלי של היריב - לעיתים קרובות המלך - לעמוד במשבצת שבה טקטיקה עובדת. כאן הקרבת המלכה ב-`f8` מושכת את המלך ל-`f8`, ואז שח בפרש ב-`e6` הוא מזלג על המלך והמלכה. **הפרעה** קרובה לזה: מציבים כלי בין מגן של היריב לבין המשבצת שהוא שומר עליה, וההגנה נחתכת.
+
+step move
+fen = 5rk1/2q3pp/8/8/3N4/5Q2/6PP/6K1 w - - 0 1
+line = f3f8 g8f8 d4e6
+verify = best
+graded = 1
+text.en = Win material with a decoy.
+text.he = זכו בחומר בעזרת פיתיון.
+hint.en = Which square must the king stand on for a knight fork with the queen on `c7`?
+hint.he = באיזו משבצת המלך צריך לעמוד כדי שיהיה מזלג פרש עם המלכה ב-`c7`?
+ok.en = `Qxf8+ Kxf8 Ne6+` and `Nxc7`: you gave the queen for a rook and won the queen back.
+ok.he = `Qxf8+ Kxf8 Ne6+` ואחריו `Nxc7`: נתתם את המלכה תמורת צריח וזכיתם בחזרה במלכה.
+wrong.d4e6.en = Without the decoy, `Rxf3` simply takes your queen.
+wrong.d4e6.he = בלי הפיתיון, `Rxf3` פשוט לוקח את המלכה שלכם.
+
+step choice
+graded = 1
+text.en = A black rook on `a8` guards the back rank. You put a piece on `d8`, between the rook and `e8`. What is this called?
+text.he = צריח שחור ב-`a8` שומר על השורה האחורית. אתם מציבים כלי ב-`d8`, בין הצריח לבין `e8`. איך קוראים לזה?
+opt.en = Interference | Skewer | Zugzwang
+opt.he = הפרעה | שיפוד | צוגצוואנג
+answer = 1
+explain.en = The piece interrupts the rook's line, so the rook no longer defends `e8`.
+explain.he = הכלי קוטע את הקו של הצריח, והצריח כבר לא מגן על `e8`.
+
+# ------------------------------------------------------------------
+lesson C11
+title.en = In-between moves and defence
+title.he = מסעי ביניים והגנה
+objective.en = Before an "automatic" recapture, look for a stronger forcing move - for you and for your opponent.
+objective.he = לפני הכאה חוזרת "אוטומטית", לחפש מסע מכריח חזק יותר - שלכם ושל היריב.
+requires = C10
+topic = tactics
+mistakes = missedwin
+
+step text
+fen = 6k1/4rpp1/7p/n2N4/8/7P/5PPK/R2q4 w - - 0 1
+text.en = An **in-between move** (German: Zwischenzug) is a forcing move played before the expected one - usually a check or a capture. Black has just taken your queen on `d1`. You can take back at once, but first you may win something with check. The same idea is the core of **defence**: when you are attacked, look for your own checks, captures and threats before you defend passively.
+text.he = **מסע ביניים** (בגרמנית: צווישנצוג) הוא מסע מכריח שמשחקים לפני המסע הצפוי - בדרך כלל שח או הכאה. שחור הכה עכשיו את המלכה שלכם ב-`d1`. אפשר להכות בחזרה מיד, אבל קודם אולי תזכו במשהו עם שח. אותו רעיון הוא לב ה**הגנה**: כשתוקפים אתכם, חפשו את השחים, ההכאות והאיומים שלכם לפני שאתם מתגוננים באופן פסיבי.
+
+step move
+fen = 6k1/4rpp1/7p/n2N4/8/7P/5PPK/R2q4 w - - 0 1
+expect = d5e7
+verify = best
+graded = 1
+text.en = Black's queen took on `d1`. Do not recapture at once.
+text.he = המלכה השחורה הכתה ב-`d1`. אל תכו בחזרה מיד.
+hint.en = A capture with check first - the queen on `d1` will not run away.
+hint.he = קודם הכאה עם שח - המלכה ב-`d1` לא תברח.
+ok.en = `Nxe7+` wins the rook with check; after the king moves, `Rxd1` takes the queen back. You won a whole rook.
+ok.he = `Nxe7+` זוכה בצריח עם שח; אחרי שהמלך זז, `Rxd1` מכה בחזרה את המלכה. זכיתם בצריח שלם.
+wrong.a1d1.en = That only restores the balance. First `Nxe7+`, then recapture.
+wrong.a1d1.he = זה רק מחזיר את האיזון. קודם `Nxe7+`, ואחר כך הכאה חוזרת.
+
+step choice
+graded = 1
+text.en = Your opponent threatens mate in one. What do you check first?
+text.he = היריב מאיים במט במסע אחד. מה בודקים קודם?
+opt.en = Whether I have a check or a mate myself | Which pawn I can push | Whether I can trade queens later
+opt.he = אם יש לי בעצמי שח או מט | איזה רגלי אפשר לדחוף | אם אפשר להחליף מלכות בהמשך
+answer = 1
+explain.en = A check of your own can come first and change everything; if there is none, stop the mate.
+explain.he = שח משלכם יכול לבוא קודם ולשנות הכול; אם אין כזה, עצרו את המט.
+
+# ------------------------------------------------------------------
+test CT
+title.en = Test: tactics
+title.he = מבחן: טקטיקה
+requires = C11
+topic = tactics
+
+step move
+fen = 3r3k/6pp/8/4N3/8/8/5PPP/6K1 w - - 0 1
+expect = e5f7
+verify = best
+graded = 1
+text.en = Win material.
+text.he = זכו בחומר.
+ok.en = `Nf7+` forks the king and the rook.
+ok.he = `Nf7+` הוא מזלג על המלך והצריח.
+
+step move
+fen = r3k3/pp4pp/5p2/4n3/8/8/PP3PPP/4RK2 w - - 0 1
+expect = f2f4
+verify = best
+graded = 1
+text.en = Win the piece back.
+text.he = זכו בחזרה בכלי.
+ok.en = The knight is pinned to the king; `f4` attacks it and it cannot move.
+ok.he = הפרש מרותק למלך; `f4` תוקף אותו והוא לא יכול לזוז.
+
+step move
+fen = 3q2k1/pb3ppp/1p6/8/8/3B4/PP3PPP/3R2K1 w - - 0 1
+expect = d3h7
+verify = best
+graded = 1
+text.en = Win the queen.
+text.he = זכו במלכה.
+ok.en = `Bxh7+` is a discovered attack: the king must deal with the check, and `Rxd8` wins the queen.
+ok.he = `Bxh7+` היא התקפה נגלית: המלך חייב לטפל בשח, ו-`Rxd8` זוכה במלכה.
+
+step move
+fen = kr6/pp6/4N3/8/8/8/6PP/6K1 w - - 0 1
+expect = e6c7
+verify = best
+graded = 1
+text.en = Mate in one.
+text.he = מט במסע אחד.
+ok.en = `Nc7#` - a smothered mate in the corner.
+ok.he = `Nc7#` - מט חנוק בפינה.
+
+step move
+fen = 8/pp6/r4k2/8/8/7R/5PP1/6K1 w - - 0 1
+expect = h3h6
+verify = best
+graded = 1
+text.en = Win the rook.
+text.he = זכו בצריח.
+ok.en = `Rh6+` skewers the king and the rook.
+ok.he = `Rh6+` הוא שיפוד על המלך והצריח.
+
+step choice
+graded = 1
+text.en = Which tactic uses a piece with two jobs?
+text.he = איזו טקטיקה מנצלת כלי עם שני תפקידים?
+opt.en = Skewer | Deflection of an overloaded piece | Smothered mate
+opt.he = שיפוד | הסטה של כלי עמוס | מט חנוק
+answer = 2
+explain.en = An overloaded defender cannot do both jobs; deflect it from one.
+explain.he = מגן עמוס לא יכול לבצע את שני התפקידים; הסיטו אותו מאחד מהם.

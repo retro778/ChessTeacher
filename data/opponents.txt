@@ -1,0 +1,124 @@
+# Computer opponent profiles for tournaments. Invented training characters - they do not imitate
+# any real player. level = computer level 1-10 (src/opponent.bas); style = balanced | attack |
+# solid | space (it only changes which acceptable move a level prefers, see docs/TOURNAMENTS.md);
+# white = first moves the profile likes as White; e4 / d4 / other = favourite replies as Black.
+
+profile ari
+name.en = Ari
+name.he = ארי
+level = 1
+style = balanced
+white = e2e4
+e4 = e7e5
+d4 = d7d5
+other = e7e5
+desc.en = Just learned the moves. Leaves pieces hanging now and then.
+desc.he = רק למד את המסעים. לפעמים משאיר כלים לא מוגנים.
+
+profile noa
+name.en = Noa
+name.he = נועה
+level = 2
+style = attack
+white = e2e4
+e4 = e7e5
+d4 = d7d5
+other = e7e5
+desc.en = Loves to check and capture - sometimes too quickly.
+desc.he = אוהבת לתת שח ולהכות - לפעמים מהר מדי.
+
+profile ben
+name.en = Ben
+name.he = בן
+level = 3
+style = solid
+white = d2d4
+e4 = c7c6
+d4 = d7d5
+other = g8f6
+desc.en = Careful and patient. Castles early and keeps pieces protected.
+desc.he = זהיר וסבלני. מצריח מוקדם ושומר על הכלים מוגנים.
+
+profile maya
+name.en = Maya
+name.he = מאיה
+level = 4
+style = space
+white = c2c4
+e4 = e7e6
+d4 = g8f6
+other = g8f6
+desc.en = Builds a pawn centre and develops calmly.
+desc.he = בונה מרכז רגלים ומפתחת ברוגע.
+
+profile eli
+name.en = Eli
+name.he = אלי
+level = 5
+style = attack
+white = e2e4
+e4 = c7c5
+d4 = g8f6
+other = c7c5
+desc.en = A sharp club player who goes for the attack.
+desc.he = שחקן מועדון חד שהולך על ההתקפה.
+
+profile tal
+name.en = Tal
+name.he = טל
+level = 6
+style = balanced
+white = d2d4
+e4 = e7e5
+d4 = d7d5
+other = g8f6
+desc.en = A strong, well-rounded opponent.
+desc.he = יריב חזק ומגוון.
+
+profile yael
+name.en = Yael
+name.he = יעל
+level = 7
+style = solid
+white = g1f3
+e4 = c7c6
+d4 = g8f6
+other = d7d5
+desc.en = Positional and hard to beat.
+desc.he = עמדתית וקשה לנצח.
+
+profile omer
+name.en = Omer
+name.he = עומר
+level = 8
+style = balanced
+white = e2e4
+e4 = c7c5
+d4 = g8f6
+other = c7c5
+desc.en = A very strong player for advanced training.
+desc.he = שחקן חזק מאוד לאימון מתקדם.
+
+profile lior
+name.en = Lior
+name.he = ליאור
+level = 9
+style = balanced
+white = d2d4
+e4 = e7e5
+d4 = d7d5
+other = g8f6
+desc.en = Expert strength.
+desc.he = רמת מומחה.
+
+profile gal
+name.en = Gal
+name.he = גל
+level = 10
+style = balanced
+white = e2e4
+e4 = c7c5
+d4 = g8f6
+other = e7e5
+desc.en = The engine at full strength.
+desc.he = המנוע בעוצמה מלאה.

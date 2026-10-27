@@ -1,0 +1,203 @@
+# Module G - Historical schools and styles / אסכולות וסגנונות היסטוריים
+# The schools are taught as overlapping approaches, not as a ladder in which later ideas cancel
+# earlier ones. Positions come from the famous games (data/games) and are engine-checked.
+
+module G
+title.en = Schools and styles
+title.he = אסכולות וסגנונות
+desc.en = Romantic attacking chess, the Classical principles, the Hypermodern revolution and modern dynamic, engine-informed play - and what each still teaches today.
+desc.he = שחמט ההתקפה הרומנטי, העקרונות הקלאסיים, המהפכה ההיפרמודרנית והמשחק הדינמי המודרני שמושפע ממנועים - ומה כל אחד מהם עדיין מלמד היום.
+requires = D
+
+# ------------------------------------------------------------------
+lesson G1
+title.en = Romantic chess
+title.he = השחמט הרומנטי
+objective.en = Understand the Romantic love of attack and why development made it work.
+objective.he = להבין את אהבת ההתקפה של השחמט הרומנטי, ולמה הפיתוח גרם לה להצליח.
+requires = D7
+topic = history
+mistakes = missedmate
+
+step text
+text.en = In the mid-19th century, players such as **Adolf Anderssen** and **Paul Morphy** loved gambits, open lines and sacrifices for the attack. Defence was weaker then, and bold attacks often succeeded. Morphy showed something deeper: his attacks worked because he **developed faster** and opened lines when his pieces were ready. The lesson remains: time and activity can be worth more than material. See *The Immortal Game*, *The Evergreen Game* and *The Opera Game* in the famous games.
+text.he = באמצע המאה ה-19 שחקנים כמו **אדולף אנדרסן** ו**פול מורפי** אהבו גמביטים, קווים פתוחים והקרבות לטובת ההתקפה. ההגנה הייתה אז חלשה יותר, והתקפות נועזות הצליחו לעיתים קרובות. מורפי הראה משהו עמוק יותר: ההתקפות שלו עבדו כי הוא **פיתח מהר יותר** ופתח קווים כשהכלים שלו היו מוכנים. הלקח נשאר: זמן ופעילות יכולים להיות שווים יותר מחומר. ראו את "המשחק האלמותי", "המשחק הירוק-עד" ו"משחק האופרה" במשחקים המפורסמים.
+
+step move
+fen = 4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16
+line = b3b8 d7b8 d1d8
+verify = best
+graded = 1
+text.en = Morphy, Paris 1858: White to move mates in two.
+text.he = מורפי, פריז 1858: לבן משחק ונותן מט בשני מסעים.
+hint.en = A queen sacrifice pulls the knight away from `d7`.
+hint.he = הקרבת מלכה מושכת את הפרש מ-`d7`.
+ok.en = `16.Qb8+ Nxb8 17.Rd8#` - the finish of the Opera Game.
+ok.he = `16.Qb8+ Nxb8 17.Rd8#` - הסיום של משחק האופרה.
+
+step move
+fen = 1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1 w - - 0 21
+expect = a4d7
+verify = best
+graded = 1
+text.en = Anderssen, 1852: Black threatens mate on `g2`. White's attack is faster - find the sacrifice.
+text.he = אנדרסן, 1852: שחור מאיים במט ב-`g2`. ההתקפה של לבן מהירה יותר - מצאו את ההקרבה.
+hint.en = Bring the king onto the `d`-file, in line with your rook.
+hint.he = הביאו את המלך לטור `d`, על קו אחד עם הצריח שלכם.
+ok.en = `21.Qxd7+!! Kxd7 22.Bf5+` with a double check, and the bishops mate.
+ok.he = `21.Qxd7+!! Kxd7 22.Bf5+` עם שח כפול, והרצים נותנים מט.
+
+step choice
+graded = 1
+text.en = What made Morphy's attacks succeed?
+text.he = מה גרם להתקפות של מורפי להצליח?
+opt.en = Faster development and opening lines when his pieces were ready | Luck and weak opponents only | Never castling
+opt.he = פיתוח מהיר יותר ופתיחת קווים כשהכלים שלו היו מוכנים | רק מזל ויריבים חלשים | אף פעם לא להצריח
+answer = 1
+explain.en = An attack with more pieces than the defender can bring is usually justified.
+explain.he = התקפה עם יותר כלים ממה שהמגן יכול להביא מוצדקת בדרך כלל.
+
+# ------------------------------------------------------------------
+lesson G2
+title.en = The Classical school
+title.he = האסכולה הקלאסית
+objective.en = Know the principles of Steinitz and Tarrasch: small advantages, weaknesses and the centre.
+objective.he = להכיר את העקרונות של שטייניץ וטרש: יתרונות קטנים, חולשות והמרכז.
+requires = G1
+topic = history
+mistakes = generic
+
+step text
+text.en = **Wilhelm Steinitz**, the first official world champion (1886), argued that an attack is only justified by an advantage in the position. He taught to **accumulate small advantages** - a better pawn structure, a weak square, the bishop pair - and to defend calmly when attacked. **Siegbert Tarrasch** turned such ideas into clear rules: occupy the centre with pawns, develop, keep space, use open files. Classical play is planned and positional, but as **Rubinstein** showed in 1907, a well-prepared position can still end in a brilliant combination.
+text.he = **וילהלם שטייניץ**, אלוף העולם הרשמי הראשון (1886), טען שהתקפה מוצדקת רק כשיש יתרון בעמדה. הוא לימד **לצבור יתרונות קטנים** - מבנה רגלים טוב יותר, משבצת חלשה, זוג הרצים - ולהתגונן ברוגע כשתוקפים אותך. **זיגברט טרש** הפך רעיונות כאלה לכללים ברורים: לתפוס את המרכז ברגלים, לפתח, לשמור על מרחב, להשתמש בטורים פתוחים. המשחק הקלאסי מתוכנן ועמדתי, אבל כפי ש**רובינשטיין** הראה ב-1907, עמדה מוכנה היטב עדיין יכולה להסתיים בצירוף מבריק.
+
+step move
+fen = 2rr2k1/1b3ppp/pb2p3/1p2P3/1P2BPnq/P1N3P1/1B2Q2P/R4R1K b - - 0 22
+expect = c8c3
+verify = best
+graded = 1
+text.en = Rubinstein, 1907. Your queen is attacked. Every black piece points at the white king - find the combination.
+text.he = רובינשטיין, 1907. המלכה שלכם מותקפת. כל הכלים השחורים מכוונים אל המלך הלבן - מצאו את הצירוף.
+hint.en = Remove the knight that guards `e4` and `d1`.
+hint.he = סלקו את הפרש ששומר על `e4` ועל `d1`.
+ok.en = `22...Rxc3!!` - after `23.gxh4 Rd2!!` the bishops and rooks break through.
+ok.he = `22...Rxc3!!` - אחרי `23.gxh4 Rd2!!` הרצים והצריחים פורצים.
+
+step choice
+graded = 1
+text.en = According to Steinitz, when is an attack justified?
+text.he = לפי שטייניץ, מתי התקפה מוצדקת?
+opt.en = When you have an advantage in the position | Always, if you are White | Only in the endgame
+opt.he = כשיש לכם יתרון בעמדה | תמיד, אם אתם לבן | רק בסיום
+answer = 1
+explain.en = Without an advantage, a correctly defended position holds; the attacker overreaches.
+explain.he = בלי יתרון, עמדה שמגינים עליה נכון מחזיקה; התוקף מגזים.
+
+# ------------------------------------------------------------------
+lesson G3
+title.en = The Hypermodern revolution
+title.he = המהפכה ההיפרמודרנית
+objective.en = Understand controlling the centre from a distance, restraint and blockade.
+objective.he = להבין שליטה במרכז מרחוק, ריסון וחסימה.
+requires = G2
+topic = history
+mistakes = generic
+
+step text
+text.en = In the 1910s and 1920s **Aron Nimzowitsch** and **Richard Réti** challenged the Classical rules. The centre must be **controlled**, but not necessarily **occupied** with pawns at once: pieces on the flanks - a fianchettoed bishop, a knight - can pressure it from afar, and an over-extended pawn centre becomes a target. Nimzowitsch's book *My System* (1925) explained **restraint**, **blockade** (stop a passed pawn by putting a piece in front of it) and **prophylaxis**. Many hypermodern openings - the English, the Réti, the Indian defences - are played at the top level today.
+text.he = בשנות העשרה והעשרים של המאה ה-20 **אהרון נימצוביץ'** ו**ריכרד רטי** ערערו על הכללים הקלאסיים. צריך **לשלוט** במרכז, אבל לא בהכרח **לתפוס** אותו מיד ברגלים: כלים באגפים - רץ בפיאנקטו, פרש - יכולים ללחוץ עליו מרחוק, ומרכז רגלים שהתפרס יותר מדי הופך למטרה. הספר של נימצוביץ' "השיטה שלי" (1925) הסביר **ריסון**, **חסימה** (לעצור רגלי חופשי על ידי הצבת כלי לפניו) ו**מניעה**. פתיחות היפרמודרניות רבות - האנגלית, רטי, ההגנות ההודיות - משוחקות היום ברמה הגבוהה ביותר.
+
+step choice
+graded = 1
+text.en = What is the Hypermodern view of the centre?
+text.he = מהי ההשקפה ההיפרמודרנית על המרכז?
+opt.en = It can be controlled from a distance, and a big pawn centre can become a target | The centre does not matter | Only pawns can control it
+opt.he = אפשר לשלוט בו מרחוק, ומרכז רגלים גדול יכול להפוך למטרה | המרכז לא חשוב | רק רגלים יכולים לשלוט בו
+answer = 1
+explain.en = The centre still matters a lot - the question is how to control it.
+explain.he = המרכז עדיין חשוב מאוד - השאלה היא איך שולטים בו.
+
+step choice
+graded = 1
+text.en = Your opponent has a passed pawn. What does Nimzowitsch's idea of the **blockade** suggest?
+text.he = ליריב יש רגלי חופשי. מה מציע הרעיון של נימצוביץ' על **חסימה**?
+opt.en = Put a piece on the square in front of the pawn | Attack the pawn from behind with the king | Ignore it
+opt.he = להציב כלי במשבצת שלפני הרגלי | לתקוף את הרגלי מאחור במלך | להתעלם ממנו
+answer = 1
+explain.en = A blockading piece (often a knight) stops the pawn and is hard to drive away.
+explain.he = כלי חוסם (לעיתים קרובות פרש) עוצר את הרגלי, וקשה לגרש אותו.
+
+# ------------------------------------------------------------------
+lesson G4
+title.en = Modern dynamic and engine-informed chess
+title.he = שחמט דינמי מודרני ושחמט בהשפעת מנועים
+objective.en = See how modern players combine all schools with concrete calculation.
+objective.he = לראות איך שחקנים מודרניים משלבים את כל האסכולות עם חישוב קונקרטי.
+requires = G3
+topic = history
+mistakes = generic
+
+step text
+text.en = Modern chess treats the earlier schools as tools, not as laws. The **dynamic** approach - associated with the Soviet school and with players such as **Botvinnik** and later **Kasparov** - asks what the position concretely allows: an imbalance (material for activity, a weak king for a strong centre) is fine if the calculation works. Since computers became stronger than humans (Deep Blue defeated Kasparov in a match in 1997) and especially since neural-network engines (from about 2017), players test ideas with engines at home. Engines showed that many "rules" have exceptions and that activity and initiative are often worth material - a Romantic lesson, checked by calculation.
+text.he = השחמט המודרני רואה באסכולות הקודמות כלים, לא חוקים. הגישה ה**דינמית** - שמזוהה עם האסכולה הסובייטית ועם שחקנים כמו **בוטביניק** ומאוחר יותר **קספרוב** - שואלת מה העמדה מאפשרת באופן קונקרטי: חוסר איזון (חומר תמורת פעילות, מלך חלש תמורת מרכז חזק) הוא בסדר אם החישוב עובד. מאז שהמחשבים נעשו חזקים מבני אדם (דיפ בלו ניצח את קספרוב במשחקון ב-1997), ובמיוחד מאז מנועי הרשתות העצביות (בערך מ-2017), שחקנים בודקים רעיונות בבית בעזרת מנועים. המנועים הראו שלכללים רבים יש יוצאים מן הכלל, ושפעילות ויוזמה שוות לעיתים קרובות חומר - לקח רומנטי, שנבדק בחישוב.
+
+step choice
+graded = 1
+text.en = How should you see the schools of chess?
+text.he = איך כדאי לראות את האסכולות בשחמט?
+opt.en = As overlapping tools: each still teaches something useful | As a ladder: each new school proved the older ones wrong | Only the newest school matters
+opt.he = ככלים חופפים: כל אחת עדיין מלמדת משהו מועיל | כסולם: כל אסכולה חדשה הוכיחה שהקודמות טעו | רק האסכולה החדשה ביותר חשובה
+answer = 1
+explain.en = Development (Romantic), weaknesses and plans (Classical), control from afar (Hypermodern) and concrete calculation (modern) all live together in good play.
+explain.he = פיתוח (רומנטי), חולשות ותוכניות (קלאסי), שליטה מרחוק (היפרמודרני) וחישוב קונקרטי (מודרני) חיים יחד במשחק טוב.
+
+step choice
+graded = 1
+text.en = What is a good way to use an engine when you study?
+text.he = מהי דרך טובה להשתמש במנוע כשלומדים?
+opt.en = Think first, then check your ideas with the engine and try to understand its moves | Copy the engine's first line without thinking | Never look at an engine
+opt.he = לחשוב קודם, אחר כך לבדוק את הרעיונות שלכם במנוע ולנסות להבין את המסעים שלו | להעתיק את הקו הראשון של המנוע בלי לחשוב | אף פעם לא להסתכל על מנוע
+answer = 1
+explain.en = The engine's number is a verdict; your understanding is what you can use in your own games.
+explain.he = המספר של המנוע הוא פסק דין; ההבנה שלכם היא מה שתוכלו להשתמש בו במשחקים שלכם.
+
+# ------------------------------------------------------------------
+test GT
+title.en = Test: schools and styles
+title.he = מבחן: אסכולות וסגנונות
+requires = G4
+topic = history
+
+step choice
+graded = 1
+text.en = Who was the first official world champion and taught the accumulation of small advantages?
+text.he = מי היה אלוף העולם הרשמי הראשון ולימד לצבור יתרונות קטנים?
+opt.en = Wilhelm Steinitz | Paul Morphy | Richard Réti
+opt.he = וילהלם שטייניץ | פול מורפי | ריכרד רטי
+answer = 1
+
+step choice
+graded = 1
+text.en = Which school taught that the centre can be controlled from a distance?
+text.he = איזו אסכולה לימדה שאפשר לשלוט במרכז מרחוק?
+opt.en = The Hypermodern school | The Romantic school | None
+opt.he = האסכולה ההיפרמודרנית | האסכולה הרומנטית | אף אחת
+answer = 1
+
+step move
+fen = 4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16
+line = b3b8 d7b8 d1d8
+verify = best
+graded = 1
+text.en = Mate in two, as Morphy played it.
+text.he = מט בשני מסעים, כפי שמורפי שיחק.
+ok.en = `16.Qb8+ Nxb8 17.Rd8#`.
+ok.he = `16.Qb8+ Nxb8 17.Rd8#`.
+
+step choice
+graded = 1
+text.en = What did the Romantic players value most?
+text.he = מה העריכו השחקנים הרומנטיים יותר מכל?
+opt.en = Attack, open lines and quick development | Slow manoeuvres | Endgame technique
+opt.he = התקפה, קווים פתוחים ופיתוח מהיר | תמרונים איטיים | טכניקת סיום
+answer = 1

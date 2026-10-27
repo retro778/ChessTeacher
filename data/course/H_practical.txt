@@ -1,0 +1,203 @@
+# Module H - Practical improvement / שיפור מעשי
+
+module H
+title.en = Practical improvement
+title.he = שיפור מעשי
+desc.en = How to think during a game: candidate moves, calculation discipline, time management, defence, learning from losses, preparation and converting an advantage.
+desc.he = איך לחשוב בזמן משחק: מסעים מועמדים, משמעת חישוב, ניהול זמן, הגנה, למידה מהפסדים, הכנה והמרת יתרון.
+requires = C
+
+# ------------------------------------------------------------------
+lesson H1
+title.en = Candidate moves and calculation
+title.he = מסעים מועמדים וחישוב
+objective.en = Choose a few candidate moves, calculate forcing lines to a quiet end, and check for blunders.
+objective.he = לבחור כמה מסעים מועמדים, לחשב קווים מכריחים עד סוף שקט, ולבדוק טעויות גסות.
+requires = C9
+topic = thinking
+mistakes = hanging allowsmate
+
+step text
+text.en = A practical routine: **1.** What did my opponent's last move change - what does it attack or threaten? **2.** List 2-4 **candidate moves**: checks, captures and threats first, then good improving moves. **3.** For forcing moves, **calculate** until the position is quiet; count material at the end. **4.** Compare the end positions, pick the best. **5. Blunder check** before you let go: can my opponent check, capture or threaten something after this move?
+text.he = שגרה מעשית: **1.** מה המסע האחרון של היריב שינה - מה הוא תוקף או מאיים? **2.** רשמו 2-4 **מסעים מועמדים**: קודם שחים, הכאות ואיומים, אחר כך מסעי שיפור טובים. **3.** במסעים מכריחים, **חשבו** עד שהעמדה שקטה; ספרו חומר בסוף. **4.** השוו את העמדות שבסוף ובחרו את הטובה ביותר. **5. בדיקת טעות גסה** לפני שעוזבים את הכלי: האם היריב יכול לתת שח, להכות או לאיים במשהו אחרי המסע הזה?
+
+step move
+fen = 2q2rk1/5ppp/8/3N4/8/8/5PPP/3Q2K1 w - - 0 1
+expect = d5e7
+verify = best
+graded = 1
+text.en = Use the routine: list the checks first. One of them wins.
+text.he = השתמשו בשגרה: רשמו קודם את השחים. אחד מהם זוכה.
+ok.en = `Ne7+` forks king and queen.
+ok.he = `Ne7+` הוא מזלג על המלך והמלכה.
+
+step choice
+graded = 1
+text.en = When do you stop calculating a forcing line?
+text.he = מתי מפסיקים לחשב קו מכריח?
+opt.en = When the position is quiet and I can count material | After exactly two moves | When I find a check
+opt.he = כשהעמדה שקטה ואפשר לספור חומר | אחרי שני מסעים בדיוק | כשמוצאים שח
+answer = 1
+explain.en = Stopping in the middle of captures is the classic calculation error.
+explain.he = עצירה באמצע רצף הכאות היא טעות החישוב הקלאסית.
+
+# ------------------------------------------------------------------
+lesson H2
+title.en = Time management
+title.he = ניהול זמן
+objective.en = Spend your clock time where it matters.
+objective.he = להשקיע את זמן השעון במקומות שבהם הוא חשוב.
+requires = H1
+topic = thinking
+mistakes = generic
+
+step text
+text.en = Time is a resource like material. Play known opening moves and **forced recaptures quickly**; spend time at **critical moments** - when the position changes its character, when there are tactics, when you choose a plan. Avoid spending most of your time early and then playing the decisive phase in a hurry. In **time trouble**, play safe moves, keep pieces protected and use the increment; do not start complications you cannot calculate.
+text.he = זמן הוא משאב כמו חומר. שחקו **מהר** מסעי פתיחה מוכרים ו**הכאות חוזרות מאולצות**; השקיעו זמן ב**רגעים מכריעים** - כשאופי העמדה משתנה, כשיש טקטיקה, כשבוחרים תוכנית. הימנעו מלבזבז את רוב הזמן בהתחלה ואז לשחק את השלב המכריע בחיפזון. ב**מחסור זמן**, שחקו מסעים בטוחים, שמרו על הכלים מוגנים ונצלו את התוספת; אל תתחילו סיבוכים שאתם לא יכולים לחשב.
+
+step choice
+graded = 1
+text.en = Your opponent captures your knight and you can only take back with a pawn. How long should you think?
+text.he = היריב מכה את הפרש שלכם, ואפשר להכות בחזרה רק ברגלי. כמה זמן כדאי לחשוב?
+opt.en = Briefly - it is a forced recapture, but check for an in-between move | Several minutes | Do not take back
+opt.he = קצר - זו הכאה חוזרת מאולצת, אבל בדקו אם יש מסע ביניים | כמה דקות | לא להכות בחזרה
+answer = 1
+explain.en = Save time for real decisions; a quick look for a zwischenzug is enough.
+explain.he = שמרו זמן להחלטות אמיתיות; מבט קצר על מסע ביניים מספיק.
+
+step choice
+graded = 1
+text.en = You have one minute left and an unclear sacrifice is possible. What do you do?
+text.he = נשארה לכם דקה אחת ויש הקרבה לא ברורה. מה עושים?
+opt.en = Play a safe, solid move | Sacrifice anyway | Offer a draw and stop the clock
+opt.he = משחקים מסע בטוח ומוצק | מקריבים בכל זאת | מציעים תיקו ועוצרים את השעון
+answer = 1
+explain.en = Without time to calculate, risk usually works against you.
+explain.he = בלי זמן לחשב, סיכון בדרך כלל פועל נגדכם.
+
+# ------------------------------------------------------------------
+lesson H3
+title.en = Defensive thinking
+title.he = חשיבה הגנתית
+objective.en = Defend worse positions with counterplay, simplification and drawing resources.
+objective.he = להגן על עמדות גרועות בעזרת משחק נגדי, פישוט ומשאבי תיקו.
+requires = H2
+topic = thinking
+mistakes = allowsmate hanging
+
+step text
+text.en = Bad positions are saved more often than you think. When you are worse: **find the opponent's threat** and stop it first; look for **counterplay** (your own threats make his plan slower); **trade attacking pieces**; remember the drawing resources - perpetual check, stalemate, the wrong-coloured bishop, a fortress, rook endings with few pawns. Do not give up, and do not panic: make him prove it.
+text.he = עמדות גרועות ניצלות לעיתים קרובות יותר ממה שנדמה. כשאתם במצב גרוע יותר: **מצאו את האיום של היריב** ועצרו אותו קודם; חפשו **משחק נגדי** (האיומים שלכם מאטים את התוכנית שלו); **החליפו כלים תוקפים**; זכרו את משאבי התיקו - שח נצחי, פט, הרץ בצבע הלא נכון, מבצר, סיומי צריחים עם מעט רגלים. אל תוותרו ואל תיבהלו: תנו ליריב להוכיח.
+
+step play
+fen = 7k/8/5K1P/8/8/3B4/8/8 b - - 0 1
+goal = draw
+moves = 12
+graded = 1
+text.en = You are Black and behind in material. Use a drawing resource: hold for 12 moves.
+text.he = אתם שחור ובפיגור בחומר. השתמשו במשאב תיקו: החזיקו במשך 12 מסעים.
+hint.en = The corner `h8` cannot be attacked by a light-squared bishop.
+hint.he = רץ של משבצות בהירות לא יכול לתקוף את הפינה `h8`.
+ok.en = A material deficit is not always a loss.
+ok.he = פיגור בחומר הוא לא תמיד הפסד.
+
+step choice
+graded = 1
+text.en = You are under attack. Which exchange usually helps the defender most?
+text.he = מתקיפים אתכם. איזה חילוף בדרך כלל עוזר למגן הכי הרבה?
+opt.en = Trading the opponent's most dangerous attacking piece | Trading your defenders | Trading pawns on the other wing
+opt.he = להחליף את הכלי התוקף המסוכן ביותר של היריב | להחליף את המגינים שלכם | להחליף רגלים באגף השני
+answer = 1
+explain.en = Each attacker removed weakens the attack more than it weakens your defence.
+explain.he = כל תוקף שמסולק מחליש את ההתקפה יותר משהוא מחליש את ההגנה שלכם.
+
+# ------------------------------------------------------------------
+lesson H4
+title.en = Learning from your games
+title.he = ללמוד מהמשחקים שלכם
+objective.en = Review lost games honestly and turn mistakes into training.
+objective.he = לסקור משחקים שהפסדתם בכנות ולהפוך טעויות לאימון.
+requires = H3
+topic = thinking
+mistakes = generic
+
+step text
+text.en = The fastest way to improve is to study your own losses. After the game, first replay it **without an engine** and write down where you thought you went wrong. Then use **Analyse game**: look at the key moments, compare them with your notes, and find the **type** of mistake (an undefended piece, a missed tactic, a bad plan, time trouble). Chess Teacher records recurring mistake types and puts matching exercises into your daily training.
+text.he = הדרך המהירה ביותר להשתפר היא ללמוד מההפסדים שלכם. אחרי המשחק, הריצו אותו קודם **בלי מנוע** ורשמו איפה לדעתכם טעיתם. אחר כך השתמשו ב**ניתוח המשחק**: הסתכלו על רגעי המפתח, השוו אותם לרשימות שלכם, ומצאו את **סוג** הטעות (כלי לא מוגן, טקטיקה שהוחמצה, תוכנית גרועה, מחסור בזמן). מורה לשחמט רושם סוגי טעויות חוזרים ומכניס תרגילים מתאימים לאימון היומי שלכם.
+
+step choice
+graded = 1
+text.en = What is the best first step after a lost game?
+text.he = מהו הצעד הראשון הטוב ביותר אחרי משחק שהפסדתם?
+opt.en = Replay it myself and note where I think I went wrong, then check with the engine | Forget it quickly | Only look at the engine's evaluation number
+opt.he = להריץ אותו בעצמי ולרשום איפה לדעתי טעיתי, ואז לבדוק במנוע | לשכוח אותו מהר | להסתכל רק על מספר ההערכה של המנוע
+answer = 1
+explain.en = Your own notes show how you thought; the engine then shows where the thinking failed.
+explain.he = הרשימות שלכם מראות איך חשבתם; המנוע מראה אחר כך איפה החשיבה נכשלה.
+
+# ------------------------------------------------------------------
+lesson H5
+title.en = Preparation and converting an advantage
+title.he = הכנה והמרת יתרון
+objective.en = Prepare sensibly, and turn a winning position into a win without giving counterplay.
+objective.he = להתכונן בצורה נבונה, ולהפוך עמדה מנצחת לניצחון בלי לתת משחק נגדי.
+requires = H4
+topic = thinking
+mistakes = generic
+
+step text
+text.en = **Preparation:** know the first moves and the plans of your openings, rest before a game, and play training games with the same time control. **Converting an advantage:** do not hurry. Remove the opponent's counterplay first, improve your worst piece, trade pieces (not pawns) when you are ahead in material, and create a passed pawn. A won position is won only when the game is over.
+text.he = **הכנה:** הכירו את המסעים הראשונים ואת התוכניות של הפתיחות שלכם, נוחו לפני משחק, ושחקו משחקי אימון באותה בקרת זמן. **המרת יתרון:** אל תמהרו. קודם סלקו את המשחק הנגדי של היריב, שפרו את הכלי הגרוע ביותר שלכם, החליפו כלים (לא רגלים) כשיש לכם יותר חומר, וצרו רגלי חופשי. עמדה מנצחת היא ניצחון רק כשהמשחק נגמר.
+
+step play
+fen = 4k3/8/8/8/8/8/4P3/R3K3 w - - 0 1
+goal = promote
+moves = 15
+graded = 1
+text.en = You are a rook and a pawn up. Convert it: promote the pawn within 15 moves without losing it.
+text.he = יש לכם צריח ורגלי יותר. המירו את היתרון: הכתירו את הרגלי תוך 15 מסעים בלי לאבד אותו.
+hint.en = Cut the black king off with the rook, then walk your king and pawn up together.
+hint.he = חסמו את המלך השחור בצריח, ואז הובילו את המלך והרגלי שלכם קדימה יחד.
+ok.en = Safe technique: no counterplay, no risk.
+ok.he = טכניקה בטוחה: בלי משחק נגדי, בלי סיכון.
+
+step choice
+graded = 1
+text.en = You are winning, but your opponent has some counterplay. What first?
+text.he = אתם מנצחים, אבל ליריב יש קצת משחק נגדי. מה קודם?
+opt.en = Stop the counterplay, then continue the plan | Ignore it and attack faster | Offer a draw
+opt.he = לעצור את המשחק הנגדי, ואז להמשיך בתוכנית | להתעלם ולתקוף מהר יותר | להציע תיקו
+answer = 1
+explain.en = A winning position cannot be lost if the opponent has nothing to play for.
+explain.he = אי אפשר להפסיד עמדה מנצחת אם ליריב אין על מה לשחק.
+
+# ------------------------------------------------------------------
+test HT
+title.en = Test: practical play
+title.he = מבחן: משחק מעשי
+requires = H5
+topic = thinking
+
+step choice
+graded = 1
+text.en = What is the last step before you play your move?
+text.he = מהו הצעד האחרון לפני שמשחקים את המסע?
+opt.en = A blunder check: the opponent's checks, captures and threats after my move | Looking at the clock only | Nothing
+opt.he = בדיקת טעות גסה: השחים, ההכאות והאיומים של היריב אחרי המסע שלי | רק להסתכל על השעון | כלום
+answer = 1
+
+step choice
+graded = 1
+text.en = When should you spend most of your thinking time?
+text.he = מתי כדאי להשקיע את רוב זמן החשיבה?
+opt.en = At critical moments | On forced recaptures | In the first five moves
+opt.he = ברגעים מכריעים | בהכאות חוזרות מאולצות | בחמשת המסעים הראשונים
+answer = 1
+
+step choice
+graded = 1
+text.en = You are ahead in material. What should you trade?
+text.he = יש לכם יותר חומר. מה כדאי להחליף?
+opt.en = Pieces | Pawns | Nothing
+opt.he = כלים | רגלים | כלום
+answer = 1

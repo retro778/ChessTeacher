@@ -1,0 +1,397 @@
+# Module F - Endgames / סיומים
+# "step play" exercises are played against the engine; tests/test_course checks that every goal can be
+# reached against the best defence (mate within the move limit, a held draw, a winning promotion).
+
+module F
+title.en = Endgames
+title.he = סיומים
+desc.en = The basic mates with queen and rook, the ladder mate, and king and pawn endings: opposition and the square of the pawn. You play the positions out against the computer.
+desc.he = המטים הבסיסיים עם מלכה וצריח, מט הסולם, וסיומי מלך ורגלי: אופוזיציה וריבוע הרגלי. משחקים את העמדות עד הסוף מול המחשב.
+requires = C
+
+# ------------------------------------------------------------------
+lesson F1
+title.en = Mate with king and queen
+title.he = מט במלך ומלכה
+objective.en = Force mate with king and queen against a lone king, without stalemate.
+objective.he = לכפות מט במלך ומלכה נגד מלך בודד, בלי פט.
+requires = A14
+topic = endgame
+mistakes = missedmate
+
+step text
+fen = 8/8/8/4k3/8/8/8/3QK3 w - - 0 1
+text.en = The plan has two parts. **1.** Use the queen to shrink the king's box: stay a knight's jump away from the king, so it is pushed to the edge. **2.** Bring your own king close, then give mate on the edge with the queen protected by the king. Danger: when the black king has no legal move but is **not** in check, it is **stalemate** - only a draw. Before every queen move near the edge, check that the black king still has a square.
+text.he = לתוכנית שני חלקים. **1.** השתמשו במלכה כדי להקטין את התיבה של המלך: עמדו במרחק קפיצת פרש מהמלך, כך שהוא נדחק אל הקצה. **2.** קרבו את המלך שלכם, ואז תנו מט על הקצה כשהמלך מגן על המלכה. סכנה: כשלמלך השחור אין מסע חוקי אבל הוא **לא** בשח, זה **פט** - רק תיקו. לפני כל מסע מלכה ליד הקצה, בדקו שלמלך השחור עדיין יש משבצת.
+
+step move
+fen = k7/8/1K6/8/8/8/8/6Q1 w - - 0 1
+expect = g1g8
+verify = best
+graded = 1
+text.en = Mate in one.
+text.he = מט במסע אחד.
+hint.en = The king guards `a7` and `b7`. Which queen check covers the whole 8th rank?
+hint.he = המלך שומר על `a7` ועל `b7`. איזה שח של המלכה מכסה את כל השורה השמינית?
+ok.en = `Qg8#`.
+ok.he = `Qg8#`.
+
+step move
+fen = k7/2K5/8/8/8/8/1Q6/8 w - - 0 1
+expect = mate
+verify = best
+graded = 1
+text.en = Give mate - and be careful.
+text.he = תנו מט - ובזהירות.
+hint.en = A queen move that does not give check may take the last square.
+hint.he = מסע מלכה שאינו שח עלול לקחת את המשבצת האחרונה.
+ok.en = Mate. Note that `Qb6` would have been stalemate.
+ok.he = מט. שימו לב ש-`Qb6` היה פט.
+wrong.b2b6.en = Stalemate! The black king has no move and is not in check - the game is a draw. Look for a check.
+wrong.b2b6.he = פט! למלך השחור אין מסע והוא לא בשח - המשחק נגמר בתיקו. חפשו שח.
+
+step play
+fen = 8/8/8/4k3/8/8/8/3QK3 w - - 0 1
+goal = mate
+moves = 20
+graded = 1
+text.en = Now play it out against the computer: give mate within 20 moves.
+text.he = עכשיו שחקו את זה מול המחשב: תנו מט תוך 20 מסעים.
+hint.en = Queen a knight's jump from the king, push it to the edge, then bring your king.
+hint.he = המלכה במרחק קפיצת פרש מהמלך, דחפו אותו אל הקצה, ואז קרבו את המלך שלכם.
+ok.en = You know the queen mate.
+ok.he = אתם יודעים את המט במלכה.
+
+# ------------------------------------------------------------------
+lesson F2
+title.en = Mate with king and rook
+title.he = מט במלך וצריח
+objective.en = Use the box method to mate with king and rook.
+objective.he = להשתמש בשיטת התיבה כדי לתת מט במלך וצריח.
+requires = F1
+topic = endgame
+mistakes = missedmate
+
+step text
+fen = 8/8/4k3/8/8/8/8/R3K3 w - - 0 1
+text.en = The rook cuts the king off along a file or rank, making a **box**. Your king walks up to face the black king (**opposition**); then a rook check along the edge of the box drives it back one line. When the black king is on the edge and the kings face each other, the rook check on the edge is mate. If the black king attacks your rook, move the rook to the far side of the board - it stays safe and keeps the box.
+text.he = הצריח חוסם את המלך לאורך טור או שורה ויוצר **תיבה**. המלך שלכם מתקרב עד שהוא עומד מול המלך השחור (**אופוזיציה**); אז שח בצריח לאורך גבול התיבה דוחף אותו קו אחד אחורה. כשהמלך השחור על הקצה והמלכים עומדים זה מול זה, שח בצריח על הקצה הוא מט. אם המלך השחור תוקף את הצריח, העבירו את הצריח לצד הרחוק של הלוח - שם הוא בטוח ושומר על התיבה.
+
+step play
+fen = 8/8/4k3/8/8/8/8/R3K3 w - - 0 1
+goal = mate
+moves = 30
+graded = 1
+text.en = Give mate within 30 moves.
+text.he = תנו מט תוך 30 מסעים.
+hint.en = Cut the king off with the rook, bring your king up to face it, then check.
+hint.he = חסמו את המלך בצריח, קרבו את המלך שלכם עד שיעמוד מולו, ואז תנו שח.
+ok.en = The rook mate is one of the most important technical skills.
+ok.he = המט בצריח הוא אחד הכישורים הטכניים החשובים ביותר.
+
+step choice
+graded = 1
+text.en = The black king attacks your rook, and your king is far away. What do you do?
+text.he = המלך השחור תוקף את הצריח שלכם, והמלך שלכם רחוק. מה עושים?
+opt.en = Move the rook far away along the same line | Give up the rook | Let the king take the rook
+opt.he = להרחיק את הצריח לאורך אותו קו | לוותר על הצריח | לתת למלך לקחת את הצריח
+answer = 1
+explain.en = Along the same line the rook still keeps the box closed.
+explain.he = לאורך אותו קו הצריח עדיין שומר על התיבה סגורה.
+
+# ------------------------------------------------------------------
+lesson F3
+title.en = The ladder mate
+title.he = מט הסולם
+objective.en = Mate with two rooks (or rook and queen) by checking in turns.
+objective.he = לתת מט בשני צריחים (או צריח ומלכה) בשחים לסירוגין.
+requires = F2
+topic = endgame
+mistakes = missedmate
+
+step text
+fen = 8/8/8/4k3/8/8/8/R3K2R w - - 0 1
+text.en = Two heavy pieces mate without help from the king. One rook cuts off a rank, the other gives check on the next rank, and so on, like climbing a **ladder** until the king reaches the edge. If the king comes close to a rook, move that rook to the other side of the board.
+text.he = שני כלים כבדים נותנים מט בלי עזרת המלך. צריח אחד חוסם שורה, השני נותן שח בשורה הבאה, וכן הלאה, כמו טיפוס ב**סולם** עד שהמלך מגיע לקצה. אם המלך מתקרב לצריח, העבירו את הצריח הזה לצד השני של הלוח.
+
+step play
+fen = 8/8/8/4k3/8/8/8/R3K2R w - - 0 1
+goal = mate
+moves = 12
+graded = 1
+text.en = Give mate within 12 moves.
+text.he = תנו מט תוך 12 מסעים.
+hint.en = Rook to the 4th rank first, then check on the 5th, and climb.
+hint.he = קודם צריח לשורה הרביעית, אחר כך שח בחמישית, וטפסו.
+ok.en = A clean ladder.
+ok.he = סולם נקי.
+
+# ------------------------------------------------------------------
+lesson F4
+title.en = King and pawn: the opposition
+title.he = מלך ורגלי: האופוזיציה
+objective.en = Know when a single pawn wins, and win or defend with the opposition.
+objective.he = לדעת מתי רגלי בודד מנצח, ולנצח או להגן בעזרת האופוזיציה.
+requires = F3
+topic = endgame
+mistakes = pawn
+
+step text
+fen = 4k3/8/8/4K3/4P3/8/8/8 b - - 0 1
+text.en = Kings that stand on the same file with one square between them are in **opposition**. The side that does *not* have to move "has the opposition": the other king must give way. With king and pawn against king, the attacker wants his king **in front of** the pawn; the defender wants to stand in front of the pawn and keep the opposition.
+text.he = מלכים שעומדים על אותו טור עם משבצת אחת ביניהם נמצאים ב**אופוזיציה**. הצד ש*לא* צריך לזוז "מחזיק באופוזיציה": המלך השני חייב לפנות את הדרך. במלך ורגלי מול מלך, התוקף רוצה את המלך שלו **לפני** הרגלי; המגן רוצה לעמוד לפני הרגלי ולשמור על האופוזיציה.
+
+step move
+fen = 4k3/8/8/4K3/4P3/8/8/8 b - - 0 1
+expect = e8e7
+verify = best
+graded = 1
+text.en = You are Black. Find the only move that draws.
+text.he = אתם שחור. מצאו את המסע היחיד שמשיג תיקו.
+hint.en = Stand opposite the white king.
+hint.he = עמדו מול המלך הלבן.
+ok.en = `Ke7`: you have the opposition, and White cannot make progress.
+ok.he = `Ke7`: האופוזיציה אצלכם, ולבן לא יכול להתקדם.
+wrong.e8d7.en = After `Kf6` the white king gets past you and the pawn queens.
+wrong.e8d7.he = אחרי `Kf6` המלך הלבן עוקף אתכם והרגלי מוכתר.
+wrong.e8f7.en = After `Kd6` the white king gets past you and the pawn queens.
+wrong.e8f7.he = אחרי `Kd6` המלך הלבן עוקף אתכם והרגלי מוכתר.
+
+step move
+fen = 8/8/4k3/8/8/4K3/4P3/8 w - - 0 1
+expect = e3e4, e3d4, e3f4
+verify = best
+graded = 1
+text.en = You are White. Play the move that keeps the winning chances.
+text.he = אתם לבן. שחקו את המסע ששומר על סיכויי הניצחון.
+hint.en = Keep your king in front of the pawn, as far forward as possible.
+hint.he = השאירו את המלך לפני הרגלי, כמה שיותר קדימה.
+ok.en = The king leads the pawn: the further forward your king stands, the better. A king that stays behind lets Black block the pawn.
+ok.he = המלך מוביל את הרגלי: ככל שהמלך שלכם עומד יותר קדימה, כך טוב יותר. מלך שנשאר מאחור מאפשר לשחור לחסום את הרגלי.
+wrong.e3f2.en = Retreating gives up the fight for the squares in front of the pawn: draw.
+wrong.e3f2.he = נסיגה מוותרת על המאבק על המשבצות שלפני הרגלי: תיקו.
+
+step play
+fen = 4k3/8/4K3/4P3/8/8/8/8 w - - 0 1
+goal = promote
+moves = 10
+graded = 1
+text.en = Your king is in front of the pawn on the 6th rank: this wins. Promote the pawn within 10 moves.
+text.he = המלך שלכם לפני הרגלי בשורה השישית: זה מנצח. הכתירו את הרגלי תוך 10 מסעים.
+hint.en = Step to the side of the pawn so that the black king must give way.
+hint.he = צעדו לצד הרגלי כך שהמלך השחור יצטרך לפנות את הדרך.
+ok.en = That is the winning technique.
+ok.he = זו טכניקת הניצחון.
+
+step play
+fen = 8/8/8/4k3/8/8/4P3/4K3 b - - 0 1
+goal = draw
+moves = 15
+graded = 1
+text.en = Now defend with Black: do not let the pawn promote for 15 moves.
+text.he = עכשיו הגנו עם שחור: אל תתנו לרגלי להיות מוכתר במשך 15 מסעים.
+hint.en = Stay in front of the pawn, and when the kings face each other, make sure White has to move.
+hint.he = הישארו לפני הרגלי, וכשהמלכים עומדים זה מול זה, דאגו שלבן יהיה חייב לזוז.
+ok.en = You held the draw with the opposition.
+ok.he = החזקתם את התיקו בעזרת האופוזיציה.
+
+# ------------------------------------------------------------------
+lesson F5
+title.en = The square of the pawn
+title.he = ריבוע הרגלי
+objective.en = See at once whether a king can catch a passed pawn.
+objective.he = לראות מיד אם מלך יכול לתפוס רגלי חופשי.
+requires = F4
+topic = endgame
+mistakes = pawn
+
+step text
+fen = 7k/8/8/p7/8/8/8/5K2 w - - 0 1
+marks = a5:y a1:y e1:y e5:y
+text.en = Draw a square from the pawn to its promotion square: here `a5`-`a1`-`e1`-`e5`. If the defending king can step **into the square** on its move, it catches the pawn. If not, the pawn promotes. No counting of moves is needed.
+text.he = ציירו ריבוע מהרגלי אל משבצת ההכתרה שלו: כאן `a5`-`a1`-`e1`-`e5`. אם המלך המגן יכול להיכנס **לתוך הריבוע** במסע שלו, הוא תופס את הרגלי. אם לא, הרגלי מוכתר. אין צורך לספור מסעים.
+
+step move
+fen = 7k/8/8/p7/8/8/8/5K2 w - - 0 1
+expect = f1e2, f1e1
+verify = best
+graded = 1
+text.en = Catch the pawn.
+text.he = תפסו את הרגלי.
+hint.en = Step into the square `a5`-`a1`-`e1`-`e5`.
+hint.he = היכנסו לריבוע `a5`-`a1`-`e1`-`e5`.
+ok.en = Inside the square: the king reaches the pawn in time.
+ok.he = בתוך הריבוע: המלך מגיע לרגלי בזמן.
+wrong.f1f2.en = `f2` is outside the square: after `a4` the pawn runs away.
+wrong.f1f2.he = `f2` מחוץ לריבוע: אחרי `a4` הרגלי בורח.
+
+step choice
+graded = 1
+text.en = A black pawn on `h4` runs to `h1`. It is White to move. Which king can catch it?
+text.he = רגלי שחור ב-`h4` רץ אל `h1`. התור של לבן. איזה מלך יכול לתפוס אותו?
+opt.en = A king on `c2` | A king on `d3` | A king on `b1`
+opt.he = מלך ב-`c2` | מלך ב-`d3` | מלך ב-`b1`
+answer = 2
+explain.en = The square is `h4`-`h1`-`e1`-`e4`. From `d3` the king steps into it (`e3`, `e4` or `e2`); from `c2` or `b1` it cannot.
+explain.he = הריבוע הוא `h4`-`h1`-`e1`-`e4`. מ-`d3` המלך נכנס אליו (`e3`, `e4` או `e2`); מ-`c2` או מ-`b1` הוא לא יכול.
+
+# ------------------------------------------------------------------
+lesson F6
+title.en = Rook endings: Lucena and Philidor
+title.he = סיומי צריחים: לוסנה ופילידור
+objective.en = Win the Lucena position by building a bridge, and draw with the Philidor defence.
+objective.he = לנצח בעמדת לוסנה בעזרת בניית גשר, ולהשיג תיקו בהגנת פילידור.
+requires = F5
+topic = endgame
+mistakes = pawn
+
+step text
+fen = 1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1
+text.en = **Rook endings are the most common endings.** Two key positions: in the **Lucena** position the attacker's king stands in front of his pawn on the 7th rank. First cut the black king off with a rook check, then bring the rook to the 4th rank: when the black rook checks, your king walks out and the rook blocks the checks - you **build a bridge**. A general rule: rooks belong **behind** passed pawns and must stay **active**.
+text.he = **סיומי צריחים הם הסיומים הנפוצים ביותר.** שתי עמדות מפתח: בעמדת **לוסנה** המלך של התוקף עומד לפני הרגלי שלו בשורה השביעית. קודם חוסמים את המלך השחור בשח בצריח, אחר כך מביאים את הצריח לשורה הרביעית: כשהצריח השחור נותן שח, המלך שלכם יוצא והצריח חוסם את השחים - **בונים גשר**. כלל כללי: מקומם של הצריחים **מאחורי** רגלים חופשיים, והם חייבים להישאר **פעילים**.
+
+step play
+fen = 1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1
+goal = promote
+moves = 20
+graded = 1
+text.en = Win the Lucena position: promote within 20 moves.
+text.he = נצחו בעמדת לוסנה: הכתירו תוך 20 מסעים.
+hint.en = `Rd1+` first, then `Rd4`, and walk the king out towards the black rook.
+hint.he = קודם `Rd1+`, אחר כך `Rd4`, והוציאו את המלך לכיוון הצריח השחור.
+ok.en = You built the bridge.
+ok.he = בניתם את הגשר.
+
+step text
+fen = 4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1
+text.en = The **Philidor** defence: the defending king stands in front of the pawn, and the rook guards the 6th rank (your third rank) so the white king cannot come forward. Only when the pawn steps onto the 6th rank does the rook go to the far end of the board and give checks from behind - the white king has nowhere to hide.
+text.he = הגנת **פילידור**: המלך המגן עומד לפני הרגלי, והצריח שומר על השורה השישית (השורה השלישית שלכם) כך שהמלך הלבן לא יכול להתקדם. רק כשהרגלי עולה לשורה השישית, הצריח עובר לקצה הלוח ונותן שחים מאחור - ולמלך הלבן אין מקום להסתתר.
+
+step play
+fen = 4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1
+goal = draw
+moves = 20
+graded = 1
+text.en = You are Black. Hold the draw for 20 moves.
+text.he = אתם שחור. החזיקו תיקו במשך 20 מסעים.
+hint.en = Keep the rook on the 6th rank. After `e6`, check from behind (`Ra1`, then checks).
+hint.he = השאירו את הצריח בשורה השישית. אחרי `e6`, תנו שחים מאחור (`Ra1`, ואחר כך שחים).
+ok.en = The Philidor defence held.
+ok.he = הגנת פילידור החזיקה.
+
+step choice
+graded = 1
+text.en = Where does a rook belong in an ending with a passed pawn?
+text.he = איפה מקומו של צריח בסיום עם רגלי חופשי?
+opt.en = In front of the pawn | Behind the pawn | On the side, far from the pawn
+opt.he = לפני הרגלי | מאחורי הרגלי | בצד, רחוק מהרגלי
+answer = 2
+explain.en = Behind the pawn the rook gains scope as the pawn advances - for your own pawn and for the opponent's.
+explain.he = מאחורי הרגלי הצריח מרוויח טווח ככל שהרגלי מתקדם - גם לרגלי שלכם וגם לרגלי של היריב.
+
+# ------------------------------------------------------------------
+lesson F7
+title.en = Key squares, pawn races and minor pieces
+title.he = משבצות מפתח, מירוצי רגלים וכלים קלים
+objective.en = Know the key squares of a pawn, count pawn races, and use the wrong-coloured bishop draw.
+objective.he = להכיר את משבצות המפתח של רגלי, לספור מירוצי רגלים ולנצל את התיקו של הרץ בצבע הלא נכון.
+requires = F6
+topic = endgame
+mistakes = pawn
+
+step text
+fen = 7k/8/5K1P/8/8/3B4/8/8 b - - 0 1
+marks = h8:r
+text.en = **Key squares:** for a pawn on its 4th rank, the three squares two ranks in front of it (for `e4`: `d6`, `e6`, `f6`) are key squares - if the attacking king reaches one of them, the pawn queens. **Pawn races:** count the moves each pawn needs, and check whether a pawn queens with check or controls the other promotion square. **Bishop and rook pawn:** if the bishop cannot control the promotion corner (here `h8` is dark, the bishop is light-squared), the defending king in the corner cannot be driven out - a draw.
+text.he = **משבצות מפתח:** לרגלי בשורה הרביעית שלו, שלוש המשבצות שנמצאות שתי שורות לפניו (ל-`e4`: `d6`, `e6`, `f6`) הן משבצות מפתח - אם המלך התוקף מגיע לאחת מהן, הרגלי מוכתר. **מירוצי רגלים:** ספרו כמה מסעים צריך כל רגלי, ובדקו אם רגלי מוכתר עם שח או שולט במשבצת ההכתרה של השני. **רץ ורגלי צריח:** אם הרץ לא יכול לשלוט בפינת ההכתרה (כאן `h8` כהה והרץ בהיר), אי אפשר לגרש את המלך המגן מהפינה - תיקו.
+
+step play
+fen = 7k/8/5K1P/8/8/3B4/8/8 b - - 0 1
+goal = draw
+moves = 15
+graded = 1
+text.en = You are Black. White has an extra bishop and pawn - hold the draw for 15 moves.
+text.he = אתם שחור. ללבן רץ ורגלי יותר - החזיקו תיקו במשך 15 מסעים.
+hint.en = Stay in the corner: `h8` and `g8`. The bishop can never attack `h8`.
+hint.he = הישארו בפינה: `h8` ו-`g8`. הרץ לעולם לא יכול לתקוף את `h8`.
+ok.en = The wrong-coloured bishop cannot win.
+ok.he = הרץ בצבע הלא נכון לא יכול לנצח.
+
+step choice
+graded = 1
+text.en = A white pawn stands on `d4`. Which squares are its key squares?
+text.he = רגלי לבן עומד ב-`d4`. אילו משבצות הן משבצות המפתח שלו?
+opt.en = `c6`, `d6`, `e6` | `c5`, `d5`, `e5` | `d7`, `d8`
+opt.he = `c6`, `d6`, `e6` | `c5`, `d5`, `e5` | `d7`, `d8`
+answer = 1
+explain.en = Two ranks in front of the pawn, on its file and the neighbouring files.
+explain.he = שתי שורות לפני הרגלי, בטור שלו ובטורים השכנים.
+
+step choice
+graded = 1
+text.en = Pawn race: your pawn needs 4 moves to queen, the opponent's needs 4 as well, and it is your move. Usually...
+text.he = מירוץ רגלים: הרגלי שלכם צריך 4 מסעים כדי להיות מוכתר, גם של היריב צריך 4, והתור שלכם. בדרך כלל...
+opt.en = You queen first - but check whether the new queen of your opponent gives check or attacks your queen | It is always a draw | The opponent queens first
+opt.he = אתם מכתירים קודם - אבל בדקו אם המלכה החדשה של היריב נותנת שח או תוקפת את המלכה שלכם | זה תמיד תיקו | היריב מכתיר קודם
+answer = 1
+explain.en = Being first is not everything: a queen that appears with check, or that can capture the other queen, may decide.
+explain.he = להיות ראשון זה לא הכול: מלכה שמופיעה עם שח, או שיכולה להכות את המלכה השנייה, עשויה להכריע.
+
+# ------------------------------------------------------------------
+test FT
+title.en = Test: endgames
+title.he = מבחן: סיומים
+requires = F7
+topic = endgame
+
+step move
+fen = 7k/5K2/8/8/8/3Q4/8/8 w - - 0 1
+expect = d3h3
+verify = best
+graded = 1
+text.en = Mate in one.
+text.he = מט במסע אחד.
+ok.en = `Qh3#`. (`Qg6` would be stalemate.)
+ok.he = `Qh3#`. (`Qg6` היה פט.)
+wrong.d3g6.en = Stalemate - a draw.
+wrong.d3g6.he = פט - תיקו.
+
+step play
+fen = 8/8/3k4/8/8/8/8/K6Q w - - 0 1
+goal = mate
+moves = 20
+graded = 1
+text.en = Give mate within 20 moves.
+text.he = תנו מט תוך 20 מסעים.
+ok.en = Well done.
+ok.he = כל הכבוד.
+
+step move
+fen = 4k3/8/8/4K3/4P3/8/8/8 b - - 0 1
+expect = e8e7
+verify = best
+graded = 1
+text.en = Black to move: draw.
+text.he = שחור משחק: השיגו תיקו.
+ok.en = `Ke7` - the opposition.
+ok.he = `Ke7` - האופוזיציה.
+
+step choice
+graded = 1
+text.en = With king and pawn against king, where should the attacking king stand?
+text.he = במלך ורגלי מול מלך, איפה צריך לעמוד המלך התוקף?
+opt.en = Behind the pawn | In front of the pawn | Far away from the pawn
+opt.he = מאחורי הרגלי | לפני הרגלי | רחוק מהרגלי
+answer = 2
+explain.en = In front of the pawn the king clears the way and fights for the opposition.
+explain.he = לפני הרגלי המלך מפנה את הדרך ונאבק על האופוזיציה.
+
+step play
+fen = 4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1
+goal = draw
+moves = 20
+graded = 1
+text.en = Black to move: hold the rook ending for 20 moves.
+text.he = שחור משחק: החזיקו את סיום הצריחים במשך 20 מסעים.
+ok.en = The Philidor defence.
+ok.he = הגנת פילידור.

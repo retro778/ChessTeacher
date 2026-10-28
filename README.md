@@ -3,7 +3,7 @@
 A personal, offline chess teacher in FreeBASIC — Hebrew and English, from first moves to club level.
 Personal project in a private GitHub repository (`retro778/ChessTeacher`). Code licence: MIT (`LICENSE`); bundled third-party parts keep their own licences (`docs/THIRD_PARTY.md`).
 
-**Status:** version 0.9.0, all nine milestones of the plan done — a bilingual course with eight
+**Status:** version 0.9.1, all nine milestones of the plan done — a bilingual course with eight
 modules (foundations to practical play, placement test, play-out exercises), eight famous games with
 commentary and guess-the-move, daily training plans, games against the computer (10 levels, built-in
 engine or Stockfish) with a teaching mode, game reports with engine analysis, tournaments with a local

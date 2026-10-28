@@ -460,6 +460,9 @@ Do
         If Plat_IsFullscreen() = 0 Then gSet.winW = ww: gSet.winH = wh
     End If
     App_Frame()
+    ' typed text (SDL_TEXTINPUT, any keyboard layout or IME) only while a text field has the focus
+    Static As Long textOn = 0
+    If gUi.textFocus <> textOn Then textOn = gUi.textFocus: Plat_TextInput(textOn)
     Plat_Present(gCv)
     Audio_Update()
     If gQuitReq Then Exit Do

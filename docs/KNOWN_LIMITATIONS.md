@@ -1,4 +1,4 @@
-# Known limitations (version 0.9.0, milestone 9)
+# Known limitations (version 0.9.1, milestone 9)
 
 ## Left out on purpose
 Swiss tournaments (see docs/TOURNAMENTS.md), Chess960, online play, accounts, telemetry. The menu

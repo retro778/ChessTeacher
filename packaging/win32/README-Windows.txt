@@ -1,4 +1,4 @@
-Chess Teacher 0.9.0 for Windows (32-bit, also runs on 64-bit Windows)
+Chess Teacher 0.9.1 for Windows (32-bit, also runs on 64-bit Windows)
 
 Start: chessteacher.exe. Nothing is installed; the folder can be anywhere.
 Your data: %APPDATA%\ChessTeacher (progress, settings, saves, backups).

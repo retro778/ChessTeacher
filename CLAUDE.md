@@ -1,4 +1,9 @@
-# Chess Teacher — notes for Claude Code
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Chess Teacher / מורה לשחמט: offline Hebrew/English chess school in FreeBASIC + SDL2 for Linux x86_64 and
+Windows x86 (32-bit). Do not switch to another primary language without asking the user.
 
 Spec: `prompt.txt`. Plan/status: `docs/PLAN.md`, `docs/PROGRESS.md` (update the checklist and the
 "Next steps" section at the end of every work session). Private project: lives in the PRIVATE GitHub repo retro778/ChessTeacher (user-authorised 2026-10-27);
@@ -7,6 +12,10 @@ Do not modify `../ChessMaster` (the user's separate Beginner Chess app) or conta
 
 ## Build and test
 - Linux: `./build.sh test` (fbc 1.20 at `~/fbdev/bin/fbc`, flags `-w all -gen gcc -O 2 -mt`; keep zero warnings).
+- Single test: copy its `$FBC $FLAGS tests/test_x.bas ... -x tests/test_x` line from `build.sh`, run `./tests/test_x`
+  (tests are plain programs using `Check`/`CheckEq` from `tests/testutil.bi`, printing "N passed, M failed").
+  `test_ai` needs `python3 tests/fake_ai_server.py 18471 &` first; test_course skips its engine checks without
+  an engine in `engines/` (Stockfish is not in git: copy it from the release archive).
 - Windows 32-bit cross-build: `./build.sh win32` → `build/win32/` (fbc32.exe 1.10.1 under wine from `tools/`).
   Run tests there with `cd build/win32/tests && wine ./test_x.exe` (needs data/fonts copied next to the exe,
   `tests/data/*.txt` copied to `build/win32/tests/data`). Windows was only tested under wine.
@@ -23,6 +32,34 @@ Do not modify `../ChessMaster` (the user's separate Beginner Chess app) or conta
   `import -window W` shows the app's content even when it is covered, so screenshots do not prove it is visible.
   `xdotool mousemove --window W x y` then `mousedown 1`/`mouseup 1`; keys only reach it when focused
   (`windowactivate --sync W` then `xdotool key ctrl+q`). Use `--data <scratch dir>` for GUI tests.
+
+## Architecture (big picture)
+- **One program, one compile unit for the GUI:** `chessteacher.bas` `#include`s `src/app_common.bas`,
+  `src/app_engine.bas`, `src/play_tutor.bas` and every `src/scr_*.bas` screen; the main loop dispatches on
+  `gScreen` (`SCR_*` constants in `src/app.bi`) to each screen's `*_Frame()` sub. All other `src/*.bas`
+  modules are separate compile units listed in `build.sh` (groups CORE, TEXT, ENG, LEARN, TOUR, AIM, APP);
+  a new module must be added there (Linux and the `wfbc` win32 lines) **and** to `build.bat`.
+- **GUI-free core vs. screens:** rules/game/pgn, course, tutor, progress, planner, analysis, famous,
+  tournament, rating, ai/http/json/keystore have no UI and are what the tests link against. Screens only
+  call them. Keep it that way so tests stay headless.
+- **Rendering:** everything is drawn by our own code into a software `Canvas` (`gfx.bas`, `Cv_*`), text by
+  our own TrueType rasterizer (`ttf.bas`) + UAX#9 bidi (`bidi.bas`) via `text.bas` (`Txt_*`);
+  `platform.bas` only wraps SDL2 (window, input, `Plat_Present` uploads the canvas as a texture).
+- **UI is immediate mode** (`ui.bas`): widgets are function calls each frame (`Ui_Button(id, ...)` returns
+  clicked), state is keyed by the string id; scaling through `Ui_S()`; scroll areas are
+  `Ui_ScrollBegin(id, x, y, w, h, contentH)` … `Ui_ScrollEnd()` (caller remembers contentH in a `Static`).
+  Never `Exit Sub` between ScrollBegin/End (clip stack).
+- **Headless screenshot mode** (`RunScreenshots` in `chessteacher.bas`) drives every screen with canned
+  state in both languages; add new screens there so the layout audit covers them.
+- **Engines are separate processes over UCI** (`proc.bas` pipes, `uci.bas`, managed in `app_engine.bas`):
+  built-in `ctengine.bas` or Stockfish in `engines/`. `opponent.bas` turns levels/styles into engine settings.
+- **Content is data, not code:** course modules `data/course/*.txt` (format: docs/COURSE_FORMAT.md),
+  famous games `data/games/` (docs/GAMES_FORMAT.md), opening plans `data/openings/plans.txt`,
+  opponents `data/opponents.txt`. `test_course` verifies course answers with Stockfish (`verify=best|sound`),
+  so course edits must keep it passing; `tests/probe` and `tests/fen` help design positions.
+- Run-time data (progress, settings, saves, backups) lives in the data dir (`App_DataDir()`:
+  `~/.local/share/chess-teacher`, `%APPDATA%\ChessTeacher`, `userdata/` with `portable.txt`, or `--data DIR`);
+  resources (data/, fonts/, engines/, lib/) are found next to the executable (`App_ResDir()`).
 
 ## Conventions / gotchas
 - FreeBASIC is case-insensitive: names clash with keywords/functions (seen: `gotO`=GOTO, `inp`=INP,

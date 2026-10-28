@@ -1,7 +1,7 @@
 # Progress checklist
 
 Legend: [x] done and verified · [ ] not done yet · (partial) noted where relevant.
-Last updated: 2026-10-27 (milestone 9 complete, version 0.9.0).
+Last updated: 2026-10-28 (version 0.9.1: text input fix).
 
 ## Milestone 1 — inspection, dependencies, architecture, build  ✅
 - [x] Workspace inspected (empty except `prompt.txt`, `bass.dll`); Beginner Chess (`../ChessMaster`) found but **not modified** and not used as a code base
@@ -131,9 +131,12 @@ Last updated: 2026-10-27 (milestone 9 complete, version 0.9.0).
 - [x] Documentation: `docs/USER_GUIDE.md`, `docs/USER_GUIDE.he.md`, `docs/RELEASE_NOTES.md`, README and KNOWN_LIMITATIONS updated (including the list of what still needs a real Windows PC)
 - [ ] Not done: a test on a real Windows PC; tests against real AI services; a real-window click-through of all screens (headless screenshots were used because the window may be covered by the user's browser)
 
+## After 0.9.0
+- [x] 0.9.1: typed text reached no text field (SDL text input never enabled) - fixed in the main loop, confirmed by the user
+
 ## Next steps (exact)
 All nine milestones of `prompt.txt` are done. Possible follow-ups, only if the user wants them:
-1. Run `dist/ChessTeacher-0.9.0-win32.zip` on a real Windows PC and go through the checklist in
+1. Run `dist/ChessTeacher-0.9.1-win32.zip` on a real Windows PC and go through the checklist in
    `docs/KNOWN_LIMITATIONS.md` ("Still to check on a real Windows PC"); fix what differs from wine.
 2. Try the AI tutor with a real key or a local Ollama model (user's choice; it costs money online).
 3. Content: more engine-checked exercises for interference/defence tactics, more minor-piece endings,

@@ -30,7 +30,7 @@
 #include once "ai_tutor.bi"
 #include once "keystore.bi"
 
-Const APP_VERSION = "0.9.0"
+Const APP_VERSION = "0.9.1"
 
 Const SCR_MENU = 0
 Const SCR_PLAY = 1

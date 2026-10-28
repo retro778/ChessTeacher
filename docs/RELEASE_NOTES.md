@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.9.1 - bug fix
+* Text fields accepted no typed letters (Hebrew or English): SDL text input was switched off at start-up
+  and never switched on. It is now on while a text field has the focus (save-game name, FEN in the
+  position setup, AI tutor settings and questions). Confirmed by the user in the real window.
+* `build.bat` (native Windows build) brought up to date with all modules and the icon; tested with
+  wine's `cmd`.
+
 ## 0.9.0 (milestone 9) - private build
 * Layout audit in the screenshot mode (`--screenshots DIR [WxH] [--uiscale N] [--textscale N]`
   writes `audit.txt` with cut or unreachable text and buttons). Fixed with it: the main menu scrolls

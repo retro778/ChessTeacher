@@ -10,7 +10,10 @@
 | Noto Sans / Noto Sans Hebrew / Mono / Symbols 2 | `fonts/` | SIL OFL 1.1 (`licenses/OFL-1.1.txt`) | the program icon is drawn from the king of Noto Sans Symbols 2 |
 | DejaVu Sans | `fonts/` | Bitstream Vera licence (`licenses/DejaVu-copyright.txt`) | |
 | GNU FreeSerif | `fonts/` | GPL-3+ with font exception (`licenses/FreeFont-copyright.txt`) | |
-| libcurl, libsecret (Linux) / WinHTTP, Credential Manager (Windows) | not shipped (system components, loaded only when the optional AI tutor is used) | curl licence / LGPL-2.1+ / Windows | |
+| libcurl, libsecret (Linux) / WinHTTP, Credential Manager (Windows) | not shipped (system components, loaded only when the optional AI tutor or Play online is used) | curl licence / LGPL-2.1+ / Windows | |
+
+The online server in `server/` (separate archive in the release, not part of the program packages) is the
+Beginner Chess server (MIT); its Python dependencies and their licences are listed in `server/README.md`.
 
 Course texts, famous-game commentary, opening plans and translations were written for this project;
 famous game scores are facts with the sources named in each file (see docs/ASSETS.md).

@@ -1,7 +1,7 @@
-# Known limitations (version 0.9.1, milestone 9)
+# Known limitations (version 0.10.0)
 
 ## Left out on purpose
-Swiss tournaments (see docs/TOURNAMENTS.md), Chess960, online play, accounts, telemetry. The menu
+Swiss tournaments (see docs/TOURNAMENTS.md), Chess960, telemetry. The menu
 only shows features that work.
 
 ## Rules
@@ -32,6 +32,15 @@ only shows features that work.
   proxies, Credential Manager, file paths with Hebrew letters, %APPDATA% location, full screen.
 * The Linux package uses the system SDL2 (`libsdl2-2.0-0`); it was tested on MX Linux (Debian 12 base)
   only. The bundled Stockfish is the official x86-64 (AVX2) build; older CPUs need another binary.
+
+## Online play
+* Tested against a local copy of the server (Linux and wine), in the real window against the local
+  server, and with a short guest-only check against the public server (Linux). Not yet tested: WinHTTP
+  against the public server on real Windows, behind proxies, and a game against the Beginner Chess
+  program itself.
+* Linux needs libcurl 8.11 or newer (WebSocket support); older systems show a clear message.
+* No chat, spectating, correspondence games or password recovery (the server has none).
+* The online rating is the server's; it is separate from the training rating.
 
 ## Engine and computer play
 * The 32-bit Windows Stockfish is a build made here (no official one exists); it was verified

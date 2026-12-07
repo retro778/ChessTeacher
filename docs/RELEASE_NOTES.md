@@ -1,5 +1,20 @@
 # Release notes
 
+## 0.10.0 - online play
+* **Play online** (main menu): live games against people on the Beginner Chess server
+  (`wss://freedomnet.tech/chess/ws`), sharing its lobby, accounts and ratings with the Beginner Chess
+  program. Guest or account (user name + password only; "remember me" keeps a token in the system's
+  credential store), quick match, challenges, clocks, draw offers, resign, cancel, reconnection, claims
+  when the opponent has left, online rating, leaderboard, profile with match history and replay,
+  account deletion. Finished games go to `games/` and the history, with the game report available.
+  Nothing connects before "Play online" is opened. Details: `docs/ONLINE.md`.
+* New modules `net.bas` (WebSocket over libcurl ≥ 8.11 on Linux, WinHTTP on Windows 8+), `online.bas`
+  (protocol), `scr_online.bas` (screens); `tests/test_online` (offline checks, plus live checks against
+  a local server or a guest-only check against the public one).
+* The server is included in `server/` (an unchanged copy of the Beginner Chess server, Python, MIT)
+  with its tests and deployment files, and as a separate archive in the release.
+* Help: the privacy text now says when the program uses the internet.
+
 ## 0.9.1 - bug fix
 * Text fields accepted no typed letters (Hebrew or English): SDL text input was switched off at start-up
   and never switched on. It is now on while a text field has the focus (save-game name, FEN in the

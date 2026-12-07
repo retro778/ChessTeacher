@@ -39,7 +39,7 @@ Sub Menu_Frame()
     ' button height adapts to the window: all buttons and the status text must fit
     Dim As String vtxt = TrF("menu.version", APP_VERSION)
     Dim As Long vh = Ui_TextHeight(vtxt, FS_SMALL, iw)
-    Dim As Long nBtn = 11 + IIf(menuHasAutosave, 1, 0)
+    Dim As Long nBtn = 12 + IIf(menuHasAutosave, 1, 0)
     Dim As Long gap = Ui_S(8)
     Dim As Long bh = (py + availH - Ui_S(20) - vh - Ui_S(12) - y) \ nBtn - gap
     If bh > Ui_S(46) Then bh = Ui_S(46)
@@ -72,6 +72,12 @@ Sub Menu_Frame()
     If Ui_Button("menu.local", ix, y, iw, bh, Tr("menu.local"), BTN_NORMAL, 1, Tr("tip.local")) Then
         Play_StartNew(PM_LOCAL, "")
         App_Go(SCR_PLAY)
+    End If
+    y += bh + gap
+    ' online play: back to a running online game, or into the lobby
+    Dim As Long olGame = IIf(Online_Game()->active AndAlso Online_Game()->status = "active", 1, 0)
+    If Ui_Button("menu.online", ix, y, iw, bh, Tr(IIf(olGame, "menu.onlinegame", "menu.online")), IIf(olGame, BTN_PRIMARY, BTN_NORMAL), 1, Tr("tip.online")) Then
+        If olGame Then App_Go(SCR_ONLINEGAME) Else Online_Enter()
     End If
     y += bh + gap
     If Ui_Button("menu.analysis", ix, y, iw, bh, Tr("menu.analysis"), BTN_NORMAL, 1, Tr("tip.analysis")) Then

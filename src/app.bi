@@ -29,8 +29,9 @@
 #include once "ai.bi"
 #include once "ai_tutor.bi"
 #include once "keystore.bi"
+#include once "online.bi"
 
-Const APP_VERSION = "0.9.1"
+Const APP_VERSION = "0.10.0"
 
 Const SCR_MENU = 0
 Const SCR_PLAY = 1
@@ -48,6 +49,15 @@ Const SCR_GAMEVIEW = 12
 Const SCR_TOURNEYS = 13
 Const SCR_TOURNEYVIEW = 14
 Const SCR_AISET = 15
+Const SCR_ONLINE = 16
+Const SCR_ONLINEGAME = 17
+Const SCR_ONLINEPROFILE = 18
+Const SCR_ONLINELEADERS = 19
+
+' online play (scr_online.bas)
+Declare Sub Online_Enter()
+Declare Sub Online_Pump()
+Declare Sub Online_ShowProfile(ByRef username As String)
 
 Const PM_LOCAL = 0       ' two players on one computer
 Const PM_ANALYSIS = 1    ' free analysis board (variations allowed)

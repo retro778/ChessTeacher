@@ -200,7 +200,8 @@ Function Key_StoreSecure(ByRef provider As String, ByRef secret As String) As Bo
     Key_InvalidateCache()
     If Not Key_SecureAvailable() Then Return False
     Dim As GErrorT Ptr e = 0
-    Dim As String label = "Chess Teacher - " & provider & " API key"
+    ' online play keeps its session token under "online:<server>" (a login, not an API key)
+    Dim As String label = IIf(Left(provider, 7) = "online:", "Chess Teacher - online login (" & Mid(provider, 8) & ")", "Chess Teacher - " & provider & " API key")
     Dim As Long ok = pStore(@schema, @collDefault, StrPtr(label), StrPtr(secret), 0, @e, @attrName, StrPtr(provider), CPtr(Any Ptr, 0))
     DropError(e)
     Return ok <> 0

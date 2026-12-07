@@ -100,6 +100,11 @@ Private Function HistText(ByRef h As HistEntry) As String
     Case "puzzles", "missed", "endgame": Return TrF("hist." & h.kind, Bidi_Iso(h.result & "%"))
     Case "drill": Return TrF("hist.drill", Tut_OpeningName(ValInt(h.detail), lang), Bidi_Iso(h.result & "%"))
     Case "game"
+        ' online games: "online <colour> <opponent>"
+        If Left(h.detail, 7) = "online " Then
+            Dim As Long sp = InStr(8, h.detail, " ")
+            Return TrF("hist.online." & h.result, Bidi_Iso(IIf(sp > 0, Mid(h.detail, sp + 1), "?")))
+        End If
         Dim As Long lvl = ValInt(Mid(h.detail, 8))
         Return TrF("hist.game." & h.result, Bidi_Iso(Str(lvl)))
     Case "analysis": Return Tr("hist.analysis")

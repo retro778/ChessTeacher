@@ -24,6 +24,7 @@
 #include "src/scr_progress.bas"
 #include "src/scr_games.bas"
 #include "src/scr_tourney.bas"
+#include "src/scr_online.bas"
 
 Sub App_Frame()
     ' arrow keys move between buttons on list-like screens
@@ -36,6 +37,8 @@ Sub App_Frame()
     Ui_BeginFrame(gCv, gIn, gNow, gSet.uiScale, gSet.textScale, App_Rtl())
     App_Background()
     If gScreen <> SCR_PLAY AndAlso gScreen <> SCR_ENGINE Then EngMgr_Poll(gNow)
+    ' online play: messages are handled on every screen, so games and challenges are never missed
+    Online_Pump()
     Select Case gScreen
     Case SCR_PLAY: Play_Frame()
     Case SCR_SETTINGS: Settings_Frame()
@@ -52,6 +55,10 @@ Sub App_Frame()
     Case SCR_TOURNEYS: TourneyList_Frame()
     Case SCR_TOURNEYVIEW: TourneyView_Frame()
     Case SCR_AISET: AiSettings_Frame()
+    Case SCR_ONLINE: OnlineLobby_Frame()
+    Case SCR_ONLINEGAME: OnlineGame_Frame()
+    Case SCR_ONLINEPROFILE: OnlineProfile_Frame()
+    Case SCR_ONLINELEADERS: OnlineLeaders_Frame()
     Case Else: Menu_Frame()
     End Select
     ' global shortcuts
@@ -344,6 +351,30 @@ Sub RunScreenshots(ByRef dirPath As String, ByVal w As Long, ByVal h As Long)
         Shot(dirPath, "lesson_openingdrill" & sfx, w, h)
         gScreen = SCR_PROGRESS
         Shot(dirPath, "progress" & sfx, w, h)
+        ' online play with canned server messages (no network is used)
+        Online_ShotLobby()
+        gScreen = SCR_ONLINE
+        Shot(dirPath, "online_lobby" & sfx, w, h)
+        Online_ShotDialog(OD_GUEST)
+        Shot(dirPath, "online_guest" & sfx, w, h)
+        Online_ShotDialog(OD_LOGIN)
+        Shot(dirPath, "online_login" & sfx, w, h)
+        Online_ShotDialog(OD_REGISTER)
+        Shot(dirPath, "online_register" & sfx, w, h)
+        Online_ShotDialog(OD_CHALLENGE)
+        Shot(dirPath, "online_challenge" & sfx, w, h)
+        Online_ShotGame(0)
+        gScreen = SCR_ONLINEGAME
+        Shot(dirPath, "online_game" & sfx, w, h)
+        Online_ShotGame(1)
+        Shot(dirPath, "online_gameover" & sfx, w, h)
+        Online_ShotProfile()
+        gScreen = SCR_ONLINEPROFILE
+        Shot(dirPath, "online_profile" & sfx, w, h)
+        Online_ShotLeaders()
+        gScreen = SCR_ONLINELEADERS
+        Shot(dirPath, "online_leaders" & sfx, w, h)
+        Online_ShotReset()
         ' engine settings
         gScreen = SCR_ENGINE
         RunFrames(0.3, w, h)
@@ -476,6 +507,9 @@ Hist_Save()
 Plan_Save()
 ' an AI request still running is abandoned (its thread ends with the timeout or the program)
 If gAiJob.state = AI_RUNNING Then Ai_Cancel(gAiJob)
+' leave the online server politely (a running game stays on the server for its grace period)
+Online_Disconnect()
+Net_Shutdown()
 EngMgr_Shutdown()
 Audio_Shutdown()
 Plat_Shutdown()

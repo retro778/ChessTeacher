@@ -1,9 +1,9 @@
 # Chess Teacher / מורה לשחמט
 
 A personal, offline chess teacher in FreeBASIC — Hebrew and English, from first moves to club level.
-Personal project in a private GitHub repository (`retro778/ChessTeacher`). Code licence: MIT (`LICENSE`); bundled third-party parts keep their own licences (`docs/THIRD_PARTY.md`).
+Personal project in a public GitHub repository (`retro778/ChessTeacher`). Code licence: MIT (`LICENSE`); bundled third-party parts keep their own licences (`docs/THIRD_PARTY.md`).
 
-**Status:** version 0.9.1, all nine milestones of the plan done — a bilingual course with eight
+**Status:** version 0.10.0, all nine milestones of the plan done, plus live online play (shared with the Beginner Chess server; server code in `server/`, see `docs/ONLINE.md`) — a bilingual course with eight
 modules (foundations to practical play, placement test, play-out exercises), eight famous games with
 commentary and guess-the-move, daily training plans, games against the computer (10 levels, built-in
 engine or Stockfish) with a teaching mode, game reports with engine analysis, tournaments with a local
@@ -11,13 +11,13 @@ training rating, two-player games with clocks, an analysis board, position setup
 tracking with backups, and an optional opt-in AI tutor. User guide: `docs/USER_GUIDE.md`
 (Hebrew: `docs/USER_GUIDE.he.md`); what is not done or not tested: `docs/KNOWN_LIMITATIONS.md`.
 
-## Packages (private)
+## Packages
 
 `./package.sh` (after `./build.sh` and `./build.sh win32`) writes `dist/ChessTeacher-VER-linux64.tar.gz`
 and `dist/ChessTeacher-VER-win32.zip`: complete program folders with engines, fonts, data, the user
 guides and the licences (`docs/THIRD_PARTY.md`). Linux: `chess-teacher.sh` starts it,
 `install-desktop-entry.sh` adds a menu entry, `uninstall.sh` removes it (your data is kept).
-Windows: `chessteacher.exe`; uninstall notes in `README-Windows.txt`. The same archives are attached to the GitHub release (private repository).
+Windows: `chessteacher.exe`; uninstall notes in `README-Windows.txt`. `dist/ChessTeacher-VER-server.tar.gz` holds the online server (`server/`, see `server/README.md`). The same archives are attached to the GitHub releases.
 
 ## Build — Linux x86_64 (MX Linux / Debian)
 

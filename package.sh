@@ -1,12 +1,12 @@
 #!/bin/sh
-# Chess Teacher - makes the two packages in dist/ (attach them to a release of the private repo).
+# Chess Teacher - makes the packages in dist/ (Linux, Windows, online server source); attach them to a GitHub release.
 #   ./package.sh          Linux x86_64 tar.gz and Windows x86 zip
 # Needs a finished ./build.sh and ./build.sh win32.
 set -e
 cd "$(dirname "$0")"
 VER=$(sed -n 's/^Const APP_VERSION = "\(.*\)"/\1/p' src/app.bi)
 OUT=dist
-DOCS="README.md LICENSE docs/USER_GUIDE.md docs/USER_GUIDE.he.md docs/KNOWN_LIMITATIONS.md docs/RELEASE_NOTES.md docs/THIRD_PARTY.md docs/AI.md"
+DOCS="README.md LICENSE docs/USER_GUIDE.md docs/USER_GUIDE.he.md docs/KNOWN_LIMITATIONS.md docs/RELEASE_NOTES.md docs/THIRD_PARTY.md docs/AI.md docs/ONLINE.md"
 rm -rf dist/stage; mkdir -p "$OUT/stage"
 
 # ---------------- Linux ----------------
@@ -34,6 +34,14 @@ cp $DOCS "$W/docs/"; cp -r docs/licenses "$W/docs/"
 cp packaging/win32/README-Windows.txt "$W/"
 (cd "$OUT/stage" && rm -f "../ChessTeacher-$VER-win32.zip" && zip -qr9 "../ChessTeacher-$VER-win32.zip" "ChessTeacher-$VER-win32")
 
+# ---------------- online server (source, separate archive) ----------------
+SV="$OUT/stage/ChessTeacher-$VER-server"
+mkdir -p "$SV"
+cp -r server/. "$SV/"
+find "$SV" -name __pycache__ -prune -exec rm -rf {} + ; rm -rf "$SV/.venv" "$SV/.pytest_cache"
+find "$SV" -name "*.db" -delete
+tar -C "$OUT/stage" -czf "$OUT/ChessTeacher-$VER-server.tar.gz" "ChessTeacher-$VER-server"
+
 rm -rf dist/stage
 ls -la "$OUT"/*.tar.gz "$OUT"/*.zip
-echo "Packages are in $OUT/ (private repository only)."
+echo "Packages are in $OUT/."

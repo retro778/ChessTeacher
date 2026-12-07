@@ -6,8 +6,8 @@ Chess Teacher / מורה לשחמט: offline Hebrew/English chess school in Free
 Windows x86 (32-bit). Do not switch to another primary language without asking the user.
 
 Spec: `prompt.txt`. Plan/status: `docs/PLAN.md`, `docs/PROGRESS.md` (update the checklist and the
-"Next steps" section at the end of every work session). Private project: lives in the PRIVATE GitHub repo retro778/ChessTeacher (user-authorised 2026-10-27);
-never make it public or upload anywhere else.
+"Next steps" section at the end of every work session). The project lives in the GitHub repo retro778/ChessTeacher, made PUBLIC by the user (2026-11-30, confirmed
+2026-12-07); push and release only there, never upload it anywhere else.
 Do not modify `../ChessMaster` (the user's separate Beginner Chess app) or contact its server.
 
 ## Build and test
@@ -22,7 +22,7 @@ Do not modify `../ChessMaster` (the user's separate Beginner Chess app) or conta
 - Visual check: `./chessteacher --screenshots DIR [WxH]` (BMP; convert with ImageMagick, then view). Uses DIR as data dir.
   Add `--uiscale N --textscale N` for large sizes; `DIR/audit.txt` lists cut text / offscreen widgets (keep it empty
   at default sizes). /tmp is a small tmpfs: delete the ~300 MB of BMPs after each run.
-- Packages (private, never upload): `./build.sh test && ./build.sh win32 && ./package.sh` → `dist/`.
+- Packages (attach only to GitHub releases of retro778/ChessTeacher): `./build.sh test && ./build.sh win32 && ./package.sh` → `dist/`.
 - Real window: find the id with `xdotool search --pid $(pgrep -x chessteacher)` — NOT by name: the user's
   browser may have a tab called "Chess Teacher ..." (never click into other windows). Quit with
   `kill -TERM $(pgrep -x chessteacher)`; never `pkill -f chessteacher` (it matches the calling shell).
@@ -40,7 +40,7 @@ Do not modify `../ChessMaster` (the user's separate Beginner Chess app) or conta
   modules are separate compile units listed in `build.sh` (groups CORE, TEXT, ENG, LEARN, TOUR, AIM, APP);
   a new module must be added there (Linux and the `wfbc` win32 lines) **and** to `build.bat`.
 - **GUI-free core vs. screens:** rules/game/pgn, course, tutor, progress, planner, analysis, famous,
-  tournament, rating, ai/http/json/keystore have no UI and are what the tests link against. Screens only
+  tournament, rating, ai/http/json/keystore, net/online have no UI and are what the tests link against. Screens only
   call them. Keep it that way so tests stay headless.
 - **Rendering:** everything is drawn by our own code into a software `Canvas` (`gfx.bas`, `Cv_*`), text by
   our own TrueType rasterizer (`ttf.bas`) + UAX#9 bidi (`bidi.bas`) via `text.bas` (`Txt_*`);
@@ -73,6 +73,10 @@ Do not modify `../ChessMaster` (the user's separate Beginner Chess app) or conta
   Symbols like "|<" in RTL UI need `Bidi_Iso()`; signed numbers too (`+2`).
 - Layout: compute positions in LTR logic and mirror with `Ui_MirX(x, w, containerX, containerW)` when RTL.
   The chessboard itself and the move list are never mirrored.
+- Online play (`net.bas`, `online.bas`, `scr_online.bas`; docs/ONLINE.md) uses the user's Beginner Chess
+  server (shared lobby/accounts). Never change that server or `../ChessMaster`; test against a local copy
+  (`CT_ONLINE_URL=ws://127.0.0.1:18765/chess/ws ./tests/test_online`); on the public server only the
+  guest-only check (`CT_ONLINE_GUESTONLY=1`), rarely. Nothing may connect before the user opens Play online.
 - Saves go through `Store_WriteChecked` / `Store_ReadChecked` (atomic + checksum + .bak).
 - More name clashes: `exePath` (ExePath), `sgn` (Sgn), `cls` (CLS statement). FB threads have a tiny default stack: pass a stack size
   to ThreadCreate for recursive search (ctengine uses 32 MB).

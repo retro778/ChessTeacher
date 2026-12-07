@@ -1,7 +1,7 @@
 # Chess Teacher - user guide
 
-Chess Teacher is a personal chess school for Linux and Windows, in English and Hebrew. It works
-completely offline. (Hebrew guide: `USER_GUIDE.he.md`.)
+Chess Teacher is a personal chess school for Linux and Windows, in English and Hebrew. Everything
+except "Play online" (and the optional AI tutor) works completely offline. (Hebrew guide: `USER_GUIDE.he.md`.)
 
 ## Starting
 * **Linux:** unpack the archive anywhere and run `./chess-teacher.sh` (or `./chessteacher`).
@@ -45,6 +45,22 @@ critical positions; **Explore from here** opens the position on the analysis boa
 Round-robin (once or twice) or knockout with tiebreak games. Your games are real; games between two
 computer characters are simulated and marked ≈. The **training rating** counts only your games without
 help, appears after 5 games and is provisional below 20; it is not a FIDE or online rating.
+
+## Play online
+**Play online** connects to the Beginner Chess game server (`wss://freedomnet.tech/chess/ws`): the same
+lobby, accounts and ratings as the Beginner Chess program, so players of both programs meet.
+* **Guest:** choose a nickname (others see `Guest_<name>`). Guest games are casual and not kept on the server.
+* **Account:** only a user name and a password (no e-mail, so a lost password cannot be recovered).
+  Accounts keep a match history and an online rating (separate from the training rating); rated games
+  are possible between two accounts. "Remember me" keeps a login token, never the password, in the
+  system's credential store. The profile screen can delete the account.
+* **Quick match** pairs you with the next player who wants the same time and bonus; **Challenge**
+  invites a player from the list. Games have clocks; you can offer a draw, resign, or cancel before
+  both sides moved. If the connection drops, the program reconnects and the game continues; if the
+  opponent does not come back, you can claim the win or a draw.
+* Finished games are saved in `games/` and listed in your history; "Analyse game" opens the report.
+* Only your nickname or user name and your moves are sent. **Server address...** can point to another
+  Beginner Chess server. Linux needs libcurl 8.11 or newer; Windows needs Windows 8 or newer.
 
 ## Progress and backups
 **My progress > Create backup** writes one file with everything to the `backups` folder; **Restore**

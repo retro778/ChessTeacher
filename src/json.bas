@@ -260,3 +260,96 @@ Function Json_Escape(ByRef s As String) As String
     Next
     Return r & Chr(34)
 End Function
+
+' ---- convenience accessors ----
+
+Function Json_Kind(ByRef d As JsonDoc, ByVal node As Long) As Long
+    If node < 0 OrElse node >= d.count Then Return -1
+    Return d.nodes(node).kind
+End Function
+
+Function Json_Count(ByRef d As JsonDoc, ByVal node As Long) As Long
+    If node < 0 OrElse node >= d.count Then Return 0
+    If d.nodes(node).kind <> JT_ARR AndAlso d.nodes(node).kind <> JT_OBJ Then Return 0
+    Return d.nodes(node).childCount
+End Function
+
+Function Json_Has(ByRef d As JsonDoc, ByVal obj As Long, ByRef key As String) As Boolean
+    Dim As Long n = Json_Get(d, obj, key)
+    Return n >= 0 AndAlso d.nodes(n).kind <> JT_NULL
+End Function
+
+Function Json_IsNull(ByRef d As JsonDoc, ByVal obj As Long, ByRef key As String) As Boolean
+    Return Not Json_Has(d, obj, key)
+End Function
+
+Function Json_GetStr(ByRef d As JsonDoc, ByVal obj As Long, ByRef key As String, ByRef def As String = "") As String
+    Dim As Long n = Json_Get(d, obj, key)
+    If n < 0 OrElse d.nodes(n).kind <> JT_STR Then Return def
+    Return d.nodes(n).sval
+End Function
+
+Function Json_GetInt(ByRef d As JsonDoc, ByVal obj As Long, ByRef key As String, ByVal def As LongInt = 0) As LongInt
+    Dim As Long n = Json_Get(d, obj, key)
+    If n < 0 OrElse d.nodes(n).kind <> JT_NUM Then Return def
+    Dim As String t = d.nodes(n).sval
+    ' whole numbers exactly; others rounded towards zero
+    If InStr(t, ".") > 0 OrElse InStr(t, "e") > 0 OrElse InStr(t, "E") > 0 Then Return CLngInt(Fix(Val(t)))
+    Return ValLng(t)
+End Function
+
+Function Json_GetBool(ByRef d As JsonDoc, ByVal obj As Long, ByRef key As String, ByVal def As Boolean = False) As Boolean
+    Dim As Long n = Json_Get(d, obj, key)
+    If n < 0 OrElse d.nodes(n).kind <> JT_BOOL Then Return def
+    Return d.nodes(n).sval = "true"
+End Function
+
+' ---- writer ----
+
+Private Sub JW_Key(ByRef w As JsonWriter, ByRef key As String)
+    If w.first(w.depth) = 0 Then w.buf &= ","
+    w.first(w.depth) = 0
+    w.buf &= Json_Escape(key) & ":"
+End Sub
+
+Sub JW_Begin(ByRef w As JsonWriter)
+    w.buf = "{"
+    w.depth = 0
+    w.first(0) = 1
+End Sub
+
+Sub JW_Str(ByRef w As JsonWriter, ByRef key As String, ByRef value As String)
+    JW_Key(w, key)
+    w.buf &= Json_Escape(value)
+End Sub
+
+Sub JW_Int(ByRef w As JsonWriter, ByRef key As String, ByVal value As LongInt)
+    JW_Key(w, key)
+    w.buf &= Str(value)
+End Sub
+
+Sub JW_Bool(ByRef w As JsonWriter, ByRef key As String, ByVal value As Boolean)
+    JW_Key(w, key)
+    w.buf &= IIf(value, "true", "false")
+End Sub
+
+Sub JW_BeginObj(ByRef w As JsonWriter, ByRef key As String)
+    If w.depth >= 15 Then Exit Sub
+    JW_Key(w, key)
+    w.buf &= "{"
+    w.depth += 1
+    w.first(w.depth) = 1
+End Sub
+
+Sub JW_End(ByRef w As JsonWriter)
+    If w.depth <= 0 Then Exit Sub
+    w.buf &= "}"
+    w.depth -= 1
+End Sub
+
+Function JW_Text(ByRef w As JsonWriter) As String
+    While w.depth > 0
+        JW_End(w)
+    Wend
+    Return w.buf & "}"
+End Function

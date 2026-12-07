@@ -45,6 +45,12 @@ Type AppSettings
     studyMinutes As Long     ' daily plan length: 10, 20, 30 or 60
     adaptLevel As Long       ' suggest the computer level from recent results
     ai As AiConfig           ' optional AI tutor (API keys are never stored here)
+    ' online play (the session token of "remember me" is kept in the credential store, never here)
+    onlineServer As String   ' wss:// address of the Beginner Chess server
+    onlineNick As String     ' guest nickname
+    onlineUser As String     ' account name last used
+    onlineMinIdx As Long     ' index into ONLINE_MINUTES (3, 5, 10, 15, 30)
+    onlineIncIdx As Long     ' index into ONLINE_INCREMENTS (0, 2, 5, 10)
 End Type
 
 Extern gSet As AppSettings

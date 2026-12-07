@@ -1,7 +1,7 @@
 # Progress checklist
 
 Legend: [x] done and verified · [ ] not done yet · (partial) noted where relevant.
-Last updated: 2026-10-28 (version 0.9.1: text input fix).
+Last updated: 2026-12-07 (version 0.10.0: online play).
 
 ## Milestone 1 — inspection, dependencies, architecture, build  ✅
 - [x] Workspace inspected (empty except `prompt.txt`, `bass.dll`); Beginner Chess (`../ChessMaster`) found but **not modified** and not used as a code base
@@ -134,9 +134,34 @@ Last updated: 2026-10-28 (version 0.9.1: text input fix).
 ## After 0.9.0
 - [x] 0.9.1: typed text reached no text field (SDL text input never enabled) - fixed in the main loop, confirmed by the user
 
+## 0.10.0 - online play (2026-12-07)
+User's decisions: shared lobby on the Beginner Chess server (`wss://freedomnet.tech/chess/ws`, no
+server changes), full parity with Beginner Chess, tests against a local server copy + one short live
+guest check. Details: `docs/ONLINE.md`.
+- [x] `src/net.bas` (WebSocket: libcurl / WinHTTP), `src/online.bas` (protocol), `src/scr_online.bas`
+      (lobby, game, profile, leaderboard, dialogs), JSON writer/accessors in `src/json.bas`, settings, keystore label
+- [x] Guest and account login, remember me (token in the credential store), register, delete account,
+      quick match, challenges, clocks, draw offer/accept/decline, resign, abort, claims after a disconnect,
+      reconnect, ratings, leaderboard, profile and match history with replay
+- [x] Finished games archived in `games/` and in the history; report and analysis board after the game
+- [x] ~260 new keys in `en.txt`/`he.txt`; Help privacy text and user guides updated
+- [x] Screenshot mode covers 9 online views in both languages; audit empty at 1366x768
+- [x] `tests/test_online`: 51 offline checks; live against a local server 85 + 22 (Linux and wine);
+      GUI click-through against the local server; public server guest-only check 77 + 26
+- [x] Lobby layout fixed for small windows and large interface sizes (column widths from the text,
+      two-line rows when narrow); audit has no online findings at 800x560 … 1920x1080
+- [x] `server/`: copy of the Beginner Chess server (179 pytest tests pass from this tree); version 0.10.0,
+      packages and a server archive by `./package.sh`
+- [ ] Not done: WinHTTP against the public server on a real Windows PC; a game between Chess Teacher
+      and the Beginner Chess program itself
+
 ## Next steps (exact)
-All nine milestones of `prompt.txt` are done. Possible follow-ups, only if the user wants them:
-1. Run `dist/ChessTeacher-0.9.1-win32.zip` on a real Windows PC and go through the checklist in
+All nine milestones of `prompt.txt` are done; online play was added in 0.10.0.
+Possible follow-ups, only if the user wants them:
+0. Online play: play one game against the Beginner Chess program; check on a real Windows PC. Keep
+   `server/` in step with Beginner Chess (copy changes from there, never edit only here).
+   At 800x560 the engine-analysis lines in "play_engineanalysis" are reported as cut (long Stockfish lines).
+1. Run `dist/ChessTeacher-0.10.0-win32.zip` on a real Windows PC and go through the checklist in
    `docs/KNOWN_LIMITATIONS.md` ("Still to check on a real Windows PC"); fix what differs from wine.
 2. Try the AI tutor with a real key or a local Ollama model (user's choice; it costs money online).
 3. Content: more engine-checked exercises for interference/defence tactics, more minor-piece endings,

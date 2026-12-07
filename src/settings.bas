@@ -42,6 +42,11 @@ Sub Settings_Defaults(ByRef s As AppSettings)
     s.playerName = ""
     Ai_Defaults(s.ai)
     s.autoQueen = 0
+    s.onlineServer = "wss://freedomnet.tech/chess/ws"
+    s.onlineNick = ""
+    s.onlineUser = ""
+    s.onlineMinIdx = 2
+    s.onlineIncIdx = 0
 End Sub
 
 Function Ini_Get(ByRef content As String, ByRef key As String, ByRef def As String) As String
@@ -106,6 +111,12 @@ Function Settings_Load(ByRef path As String) As Boolean
         .oppLevel = IniInt(c, "opponent_level", .oppLevel, 1, 10)
         .oppColor = IniInt(c, "opponent_color", .oppColor, 0, 2)
         .playerName = Ini_Get(c, "player_name", "")
+        .onlineServer = Ini_Get(c, "online_server", .onlineServer)
+        If .onlineServer = "" Then .onlineServer = "wss://freedomnet.tech/chess/ws"
+        .onlineNick = Ini_Get(c, "online_nickname", "")
+        .onlineUser = Ini_Get(c, "online_user", "")
+        .onlineMinIdx = IniInt(c, "online_minutes", .onlineMinIdx, 0, 4)
+        .onlineIncIdx = IniInt(c, "online_increment", .onlineIncIdx, 0, 3)
         .ai.enabled = IniInt(c, "ai_enabled", .ai.enabled, 0, 1)
         .ai.provider = IniInt(c, "ai_provider", .ai.provider, 0, AIP_COUNT - 1)
         .ai.timeoutSec = IniInt(c, "ai_timeout", .ai.timeoutSec, 10, 600)
@@ -156,6 +167,11 @@ Function Settings_Save(ByRef path As String) As Boolean
         c &= "opponent_level=" & .oppLevel & !"\n"
         c &= "opponent_color=" & .oppColor & !"\n"
         c &= "player_name=" & .playerName & !"\n"
+        c &= "online_server=" & .onlineServer & !"\n"
+        c &= "online_nickname=" & .onlineNick & !"\n"
+        c &= "online_user=" & .onlineUser & !"\n"
+        c &= "online_minutes=" & .onlineMinIdx & !"\n"
+        c &= "online_increment=" & .onlineIncIdx & !"\n"
         c &= "ai_enabled=" & .ai.enabled & !"\n"
         c &= "ai_provider=" & .ai.provider & !"\n"
         c &= "ai_timeout=" & .ai.timeoutSec & !"\n"

@@ -18,6 +18,7 @@ ENG="src/proc.bas src/uci.bas src/opponent.bas"
 LEARN="src/course.bas src/progress.bas src/tutor.bas src/history.bas src/planner.bas src/backup.bas src/analysis.bas src/famous.bas"
 TOUR="src/tournament.bas src/rating.bas"
 AIM="src/ai.bas src/http.bas src/json.bas src/keystore.bas src/ai_tutor.bas"
+NET="src/net.bas src/online.bas"
 APP="src/platform.bas src/ui.bas src/boardview.bas src/i18n.bas src/storage.bas src/settings.bas src/theme.bas src/audio.bas"
 
 if [ "$1" = "win32" ]; then
@@ -28,7 +29,7 @@ if [ "$1" = "win32" ]; then
     mkdir -p $W/tests/data $W/engines
     wfbc() { WINEDEBUG=-all wine "$FBW" $FLAGS "$@"; }
     echo "Cross-building $W/chessteacher.exe (wine + fbc32)..."
-    wfbc -s gui -p "$SDLW/lib" chessteacher.bas $CORE $TEXT $ENG $LEARN $TOUR $AIM $APP res/chessteacher.rc -x $W/chessteacher.exe
+    wfbc -s gui -p "$SDLW/lib" chessteacher.bas $CORE $TEXT $ENG $LEARN $TOUR $AIM $NET $APP res/chessteacher.rc -x $W/chessteacher.exe
     wfbc tests/test_course.bas $LEARN src/rules.bas src/game.bas src/pgn.bas src/i18n.bas src/storage.bas src/uci.bas src/proc.bas -x $W/tests/test_course.exe
     wfbc tests/test_tutor.bas src/tutor.bas src/rules.bas src/i18n.bas src/storage.bas -x $W/tests/test_tutor.exe
     wfbc tests/test_progress.bas src/progress.bas src/storage.bas -x $W/tests/test_progress.exe
@@ -38,6 +39,7 @@ if [ "$1" = "win32" ]; then
     wfbc tests/test_rating.bas src/rating.bas src/history.bas src/progress.bas src/tournament.bas src/opponent.bas src/uci.bas src/proc.bas src/rules.bas src/storage.bas src/i18n.bas -x $W/tests/test_rating.exe
     wfbc tests/test_json.bas src/json.bas -x $W/tests/test_json.exe
     wfbc tests/test_ai.bas $AIM -x $W/tests/test_ai.exe
+    wfbc tests/test_online.bas $NET src/json.bas -x $W/tests/test_online.exe
     wfbc tests/test_famous.bas src/famous.bas src/pgn.bas src/game.bas src/rules.bas src/storage.bas src/i18n.bas -x $W/tests/test_famous.exe
     wfbc tests/test_analysis.bas $LEARN src/rules.bas src/game.bas src/pgn.bas src/i18n.bas src/storage.bas src/uci.bas src/proc.bas -x $W/tests/test_analysis.exe
     wfbc ctengine.bas src/rules.bas -x $W/engines/ctengine.exe
@@ -63,7 +65,7 @@ if [ "$1" = "win32" ]; then
 fi
 
 echo "Building chessteacher..."
-$FBC $FLAGS chessteacher.bas $CORE $TEXT $ENG $LEARN $TOUR $AIM $APP -x chessteacher
+$FBC $FLAGS chessteacher.bas $CORE $TEXT $ENG $LEARN $TOUR $AIM $NET $APP -x chessteacher
 echo "Building the built-in engine..."
 $FBC $FLAGS ctengine.bas src/rules.bas -x engines/ctengine
 
@@ -85,6 +87,7 @@ $FBC $FLAGS tests/test_tournament.bas src/tournament.bas src/opponent.bas src/uc
 $FBC $FLAGS tests/test_rating.bas src/rating.bas src/history.bas src/progress.bas src/tournament.bas src/opponent.bas src/uci.bas src/proc.bas src/rules.bas src/storage.bas src/i18n.bas -x tests/test_rating
 $FBC $FLAGS tests/test_json.bas src/json.bas -x tests/test_json
 $FBC $FLAGS tests/test_ai.bas $AIM -x tests/test_ai
+$FBC $FLAGS tests/test_online.bas $NET src/json.bas -x tests/test_online
 $FBC $FLAGS tests/test_famous.bas src/famous.bas src/pgn.bas src/game.bas src/rules.bas src/storage.bas src/i18n.bas -x tests/test_famous
 $FBC $FLAGS tests/probe.bas src/uci.bas src/proc.bas src/rules.bas -x tests/probe
 $FBC $FLAGS tests/test_analysis.bas $LEARN src/rules.bas src/game.bas src/pgn.bas src/i18n.bas src/storage.bas src/uci.bas src/proc.bas -x tests/test_analysis
@@ -108,6 +111,9 @@ if [ "$1" = "test" ]; then
     ./tests/test_tournament
     ./tests/test_rating
     ./tests/test_json
+    # online play: offline checks; with CT_ONLINE_URL set (a local Beginner Chess server, see
+    # docs/ONLINE.md) also two clients playing each other - never the public server
+    ./tests/test_online
     # AI requests against a local fake server (no real service is contacted)
     python3 tests/fake_ai_server.py 18471 & FAKE_PID=$!
     sleep 0.5

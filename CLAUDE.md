@@ -2,13 +2,14 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Chess Teacher / מורה לשחמט: offline Hebrew/English chess school in FreeBASIC + SDL2 for Linux x86_64 and
-Windows x86 (32-bit). Do not switch to another primary language without asking the user.
+Chess Teacher / מורה לשחמט: Hebrew/English chess school in FreeBASIC + SDL2 for Linux x86_64 and
+Windows x86 (32-bit). Everything works offline except the opt-in "Play online" and the optional AI tutor. Do not switch to another primary language without asking the user.
 
 Spec: `prompt.txt`. Plan/status: `docs/PLAN.md`, `docs/PROGRESS.md` (update the checklist and the
 "Next steps" section at the end of every work session). The project lives in the GitHub repo retro778/ChessTeacher, made PUBLIC by the user (2026-11-30, confirmed
 2026-12-07); push and release only there, never upload it anywhere else.
-Do not modify `../ChessMaster` (the user's separate Beginner Chess app) or contact its server.
+Do not modify `../ChessMaster` (the user's separate Beginner Chess app). Its server is used only as described
+under "Online play" below.
 
 ## Build and test
 - Linux: `./build.sh test` (fbc 1.20 at `~/fbdev/bin/fbc`, flags `-w all -gen gcc -O 2 -mt`; keep zero warnings).
@@ -22,10 +23,17 @@ Do not modify `../ChessMaster` (the user's separate Beginner Chess app) or conta
 - Visual check: `./chessteacher --screenshots DIR [WxH]` (BMP; convert with ImageMagick, then view). Uses DIR as data dir.
   Add `--uiscale N --textscale N` for large sizes; `DIR/audit.txt` lists cut text / offscreen widgets (keep it empty
   at default sizes). /tmp is a small tmpfs: delete the ~300 MB of BMPs after each run.
-- Packages (attach only to GitHub releases of retro778/ChessTeacher): `./build.sh test && ./build.sh win32 && ./package.sh` → `dist/`.
+- Packages (attach only to GitHub releases of retro778/ChessTeacher): `./build.sh test && ./build.sh win32 && ./package.sh` → `dist/`
+  (Linux tar.gz, Windows zip, `-server.tar.gz`). Version: `APP_VERSION` in `src/app.bi` (package.sh reads it);
+  also bump `packaging/win32/README-Windows.txt`, `docs/RELEASE_NOTES.md`, README status, KNOWN_LIMITATIONS header.
+  Release: tag `vX.Y.Z`, `gh release create` with the three archives (see earlier releases for the notes style).
+- Screenshot audit: no `audit.txt` means a clean run. It catches cut text, not overlapping widgets, so look at
+  the images too. At `--uiscale 160 --textscale 150` labels shortened with "..." are accepted (documented).
 - Real window: find the id with `xdotool search --pid $(pgrep -x chessteacher)` — NOT by name: the user's
   browser may have a tab called "Chess Teacher ..." (never click into other windows). Quit with
-  `kill -TERM $(pgrep -x chessteacher)`; never `pkill -f chessteacher` (it matches the calling shell).
+  `kill -TERM $(pgrep -x chessteacher)`; never `pkill -f`/`pgrep -f` with a pattern that also appears in your
+  own command line (it kills the calling shell; seen with the local server): find the pid with
+  `ps -eo pid,args` and an exact match instead.
   **Before every click:** move the mouse, then check `xdotool getmouselocation --shell` - the WINDOW under
   the pointer must be the app's id. If another window (the user's browser!) covers the app, STOP: do not
   click, do not raise/activate the app over the user's windows; use the headless screenshot mode instead.
@@ -63,7 +71,8 @@ Do not modify `../ChessMaster` (the user's separate Beginner Chess app) or conta
 
 ## Conventions / gotchas
 - FreeBASIC is case-insensitive: names clash with keywords/functions (seen: `gotO`=GOTO, `inp`=INP,
-  `sqR`=SQR, `base`). Var-len strings cannot be initialised in `Dim Shared`. `CUByte(255.5)` rounds to 256 → 0.
+  `sqR`=SQR, `base`). Var-len strings cannot be initialised in `Dim Shared`
+  or `Static` (error 87). There is no `Choose()`; use `IIf`. `CUByte(255.5)` rounds to 256 → 0.
 - Mixing Boolean function results with integer comparisons in AndAlso/OrElse gives warning 38: wrap with CBool().
 - Multi-line macros (BLENDPX) cannot follow a single-line `If ... Then`.
 - On win32, SDL headers pull in windows.bi: avoid Win32 names (MOD_SHIFT etc.; we use KM_SHIFT/KM_CTRL/KM_ALT).
@@ -77,6 +86,15 @@ Do not modify `../ChessMaster` (the user's separate Beginner Chess app) or conta
   server (shared lobby/accounts). Never change that server or `../ChessMaster`; test against a local copy
   (`CT_ONLINE_URL=ws://127.0.0.1:18765/chess/ws ./tests/test_online`); on the public server only the
   guest-only check (`CT_ONLINE_GUESTONLY=1`), rarely. Nothing may connect before the user opens Play online.
+- Online client: `Online_Pump()` runs every frame on every screen (incoming challenges, game start).
+  Live tests: `CT_ONLINE_URL=... ./tests/test_online` starts a `--peer` copy of itself as the opponent; the
+  same `--peer` (with `CT_ONLINE_URL`) serves as a bot for GUI tests (joins a 3+0 quick match). Several server
+  messages may be handled in one `Online_Update`, so tests check state, not only the event order.
+  The server allows 5 `delete_account` per IP and hour (each full run uses 2): restart the local server.
+- `server/` is an unchanged copy of the Beginner Chess server (Python; docs in `server/docs/`). Change it in
+  Beginner Chess first and copy it here. Run its tests with a venv:
+  `pip install -r server/requirements-test.txt`, then `python -m pytest -q -p no:cacheprovider` in `server/`;
+  start it locally with `python -m beginnerchess_server --config <toml>` (port 18765 is what the docs use).
 - Saves go through `Store_WriteChecked` / `Store_ReadChecked` (atomic + checksum + .bak).
 - More name clashes: `exePath` (ExePath), `sgn` (Sgn), `cls` (CLS statement). FB threads have a tiny default stack: pass a stack size
   to ThreadCreate for recursive search (ctengine uses 32 MB).
